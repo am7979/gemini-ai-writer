@@ -52,7 +52,8 @@ function gemini_ai_writer_ajax_generate_content() {
         wp_send_json( $response );
     }
 
-    $api_key = get_option( 'gemini_ai_writer_api_key', '' );
+    $encrypted_api_key = get_option( 'gemini_ai_writer_api_key', '' );
+    $api_key = $encrypted_api_key ? gemini_ai_writer_decrypt( $encrypted_api_key ) : '';
     $instructions = isset( $_POST['prompt_instructions'] ) ? sanitize_textarea_field( trim( $_POST['prompt_instructions'] ) ) : '';
     $content_type = isset( $_POST['gemini_content_type'] ) ? sanitize_text_field( trim( $_POST['gemini_content_type'] ) ) : '';
 
@@ -328,11 +329,12 @@ function gemini_ai_writer_ajax_save_api_key() {
          $response['data'] = __( 'API Key cannot be empty.', 'gemini-ai-writer' );
          wp_send_json( $response );
      }
-     $updated = update_option( 'gemini_ai_writer_api_key', $api_key );
-     if ( $updated !== false || get_option( 'gemini_ai_writer_api_key' ) === $api_key ) {
-         $response['success'] = true;
-         $response['data']    = __( 'API Key saved successfully.', 'gemini-ai-writer' );
-     } else {
+    $encrypted_key = gemini_ai_writer_encrypt( $api_key );
+    $updated = update_option( 'gemini_ai_writer_api_key', $encrypted_key );
+    if ( $updated !== false || get_option( 'gemini_ai_writer_api_key' ) === $encrypted_key ) {
+        $response['success'] = true;
+        $response['data']    = __( 'API Key saved successfully.', 'gemini-ai-writer' );
+    } else {
           $response['data'] = __( 'API Key not saved (value might be the same or database error occurred).', 'gemini-ai-writer' );
      }
      wp_send_json( $response );

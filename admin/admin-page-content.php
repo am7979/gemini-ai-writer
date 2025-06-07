@@ -36,8 +36,9 @@ function gemini_ai_writer_render_settings_page() {
                         </th>
                         <td>
                             <?php
-                            // دریافت کلید API ذخیره شده از دیتابیس وردپرس
-                            $saved_api_key = get_option( 'gemini_ai_writer_api_key', '' );
+                            // دریافت و رمزگشایی کلید API ذخیره شده
+                            $encrypted_api_key = get_option( 'gemini_ai_writer_api_key', '' );
+                            $saved_api_key = $encrypted_api_key ? gemini_ai_writer_decrypt( $encrypted_api_key ) : '';
                             // بررسی اینکه آیا کلیدی ذخیره شده وجود دارد یا خیر
                             $is_api_key_saved = ! empty( $saved_api_key );
 
