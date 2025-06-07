@@ -1,0 +1,35 @@
+# Gemini AI Writer
+
+Gemini AI Writer is a WordPress plugin that lets you generate draft content directly from your dashboard using Google's Gemini API. Generated text is stored as a standard draft post so you can review and edit it before publishing.
+
+## Features
+
+- Secure communication with Gemini API via `wp_remote_post`.
+- API keys are encrypted before being saved in your database.
+- Supports multiple content types including blog posts, product descriptions, brand text, single paragraphs, and more.
+- Dynamic form fields show only the inputs required for the selected content type.
+- Optional Google Search integration to provide the model with fresh results.
+- AJAX based content generation with clear status messages.
+- Generated Markdown content is automatically converted to HTML using Parsedown.
+- Admin list filters and columns help you track AI‑generated posts.
+- Ready for translation – a `.pot` file is provided in the `languages` folder.
+
+## Installation
+
+1. Download the plugin ZIP file.
+2. In your WordPress dashboard go to **Plugins → Add New → Upload Plugin** and select the ZIP file.
+3. Activate the plugin after installation.
+4. Navigate to **Posts → محتوای جدید با AI** and save your Gemini API key.
+5. Choose your desired content type, fill in the fields and generate content.
+
+See `readme.txt` for more detailed Persian instructions.
+
+## Development
+
+Source code is located in this repository. Text prompts for each content type live in `includes/system-instructions/`. JavaScript and CSS assets are under `admin/` and `public/`.
+
+Pull requests are welcome. Please open an issue first to discuss major changes.
+
+## License
+
+Gemini AI Writer is released under the [GPLv2 or later](LICENSE).
