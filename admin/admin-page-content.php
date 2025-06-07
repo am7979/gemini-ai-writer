@@ -30,6 +30,19 @@ function gemini_ai_writer_render_settings_page() {
         <div id="gemini-api-key-section">
             <table class="form-table" role="presentation">
                 <tbody>
+                    <!-- فیلد انتخاب ارائه‌دهنده هوش مصنوعی -->
+                    <tr valign="top">
+                        <th scope="row">
+                            <label for="gemini_ai_provider"><?php _e( 'ارائه‌دهنده هوش مصنوعی', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <select name="gemini_ai_provider" id="gemini_ai_provider">
+                                <option value="google">Google</option>
+                                <option value="coming-soon" disabled><?php _e( 'به زودی مدل‌های جدید اضافه می‌گردد', 'gemini-ai-writer' ); ?></option>
+                            </select>
+                            <p class="description"><?php _e( 'ابتدا ارائه‌دهنده هوش مصنوعی را انتخاب کنید.', 'gemini-ai-writer' ); ?></p>
+                        </td>
+                    </tr>
                     <tr valign="top">
                         <th scope="row">
                             <label for="gemini_api_key"><?php _e( 'کلید API Gemini', 'gemini-ai-writer' ); ?></label>
@@ -75,8 +88,22 @@ function gemini_ai_writer_render_settings_page() {
                                 <?php _e( 'ذخیره کلید API', 'gemini-ai-writer' ); ?>
                             </button>
                             <!-- محلی برای نمایش پیام‌های وضعیت ذخیره API Key توسط JS -->
-                            <span id="gemini-api-key-status"></span>
-                            <p class="description"><?php _e( 'کلید API خود را از Google AI Studio دریافت کنید.', 'gemini-ai-writer' ); ?></p>
+                    <span id="gemini-api-key-status"></span>
+                    <p class="description"><?php _e( 'کلید API خود را از Google AI Studio دریافت کنید.', 'gemini-ai-writer' ); ?></p>
+                        </td>
+                    </tr>
+                    <!-- فیلد انتخاب مدل‌های گوگل -->
+                    <tr valign="top" id="gemini-google-model-row">
+                        <th scope="row">
+                            <label for="gemini_google_model"><?php _e( 'مدل گوگل', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <select name="gemini_google_model" id="gemini_google_model">
+                                <option value="gemini-2.5-flash-preview-05-20">Gemini 2.5 Flash Preview 05-20</option>
+                                <option value="gemini-2.5-pro-preview-03-25">Gemini 2.5 Pro Experimental 03-25</option>
+                                <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+                            </select>
+                            <p class="description"><?php _e( 'مدل مورد نظر از گوگل را انتخاب کنید.', 'gemini-ai-writer' ); ?></p>
                         </td>
                     </tr>
                     <!-- NEW: فیلد استفاده از اینترنت -->
@@ -119,6 +146,7 @@ function gemini_ai_writer_render_settings_page() {
 
             <table class="form-table" role="presentation">
                 <tbody>
+
                     <!-- فیلد انتخاب نوع محتوا (Dropdown) -->
                     <tr valign="top">
                         <th scope="row">
