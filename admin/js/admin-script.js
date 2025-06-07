@@ -96,6 +96,22 @@
             });
         }
 
+        // --- منطق نمایش/پنهان کردن مدل بر اساس ارائه‌دهنده ---
+        var $aiProviderDropdown = $('#gemini_ai_provider');
+        var $googleModelRow = $('#gemini-google-model-row');
+
+        function toggleModelRow() {
+            if ($aiProviderDropdown.val() === 'google') {
+                $googleModelRow.show();
+            } else {
+                $googleModelRow.hide();
+            }
+        }
+        if ($aiProviderDropdown.length) {
+            toggleModelRow();
+            $aiProviderDropdown.on('change', toggleModelRow);
+        }
+
 
         // --- منطق نمایش/پنهان کردن فیلدهای فرم بر اساس نوع محتوا ---
         var $contentTypeDropdown = $('#gemini_content_type');

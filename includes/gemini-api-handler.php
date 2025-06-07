@@ -4,8 +4,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // تغییر در امضای تابع: اضافه کردن $internet_usage_enabled
-function gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request_prompt, $internet_usage_setting = 'enabled' ) { // پیش‌فرض 'enabled'
-    $api_url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' . $api_key;
+function gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request_prompt, $internet_usage_setting = 'enabled', $model = 'gemini-2.0-flash' ) { // پیش‌فرض 'enabled'
+    $safe_model = preg_replace( '/[^a-zA-Z0-9\.\-_]/', '', $model );
+    if ( empty( $safe_model ) ) {
+        $safe_model = 'gemini-2.0-flash';
+    }
+    $api_url = 'https://generativelanguage.googleapis.com/v1beta/models/' . $safe_model . ':generateContent?key=' . $api_key;
 
     $request_data = [
         'contents' => [
