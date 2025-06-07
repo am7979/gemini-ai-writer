@@ -90,3 +90,6 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 == Upgrade Notice ==
 = 1.0.2 =
 این اولین انتشار پایدار افزونه "Gemini AI Writer" است. شامل ویژگی‌های اصلی تولید محتوا، مدیریت API Key، و بهبودهای UI و UX می‌شود. توصیه می‌شود همیشه از آخرین نسخه افزونه‌ها استفاده کنید.
+
+== License ==
+This plugin is released under the GPLv2 or later. See the LICENSE file for the full license text.
