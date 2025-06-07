@@ -59,6 +59,24 @@ function gemini_ai_writer_ajax_generate_content() {
     $ai_provider = isset( $_POST['gemini_ai_provider'] ) ? sanitize_text_field( trim( $_POST['gemini_ai_provider'] ) ) : 'google';
     $google_model = isset( $_POST['gemini_google_model'] ) ? sanitize_text_field( trim( $_POST['gemini_google_model'] ) ) : 'gemini-2.0-flash';
 
+    // Supported Google models
+    $supported_models = [
+        'gemini-2.5-flash-preview-05-20',
+        'gemini-2.5-pro-preview-03-25',
+        'gemini-2.0-flash',
+    ];
+
+    if ( ! in_array( $google_model, $supported_models, true ) ) {
+        $google_model = 'gemini-2.0-flash';
+        if ( is_admin() && current_user_can( 'manage_options' ) ) {
+            add_action( 'admin_notices', function() {
+                echo '<div class="notice notice-warning"><p>';
+                echo __( 'Unsupported model selected. Defaulting to Gemini 2.0 Flash.', 'gemini-ai-writer' );
+                echo '</p></div>';
+            });
+        }
+    }
+
     // NEW: دریافت تنظیمات استفاده از اینترنت
     $internet_usage_setting = get_option( 'gemini_ai_writer_internet_usage', 'enabled' ); // پیش‌فرض 'enabled'
 
