@@ -1,0 +1,653 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-06-07 13:14+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: admin/admin-menu.php:14
+msgid "تولید محتوای جدید با Gemini"
+msgstr ""
+
+#: admin/admin-menu.php:15
+msgid "محتوای جدید با AI"
+msgstr ""
+
+#: admin/admin-menu.php:27
+msgid "همه تولیدات Gemini"
+msgstr ""
+
+#: admin/admin-menu.php:28
+msgid "همه تولیدات AI"
+msgstr ""
+
+#: admin/admin-page-content.php:13
+msgid "شما دسترسی لازم برای مشاهده این صفحه را ندارید."
+msgstr ""
+
+#: admin/admin-page-content.php:27
+msgid "تنظیمات API Gemini"
+msgstr ""
+
+#: admin/admin-page-content.php:28
+msgid "کلید API خود را از Google AI Studio دریافت و در اینجا ذخیره کنید."
+msgstr ""
+
+#: admin/admin-page-content.php:35
+msgid "کلید API Gemini"
+msgstr ""
+
+#: admin/admin-page-content.php:70
+msgid "تغییر کلید"
+msgstr ""
+
+#: admin/admin-page-content.php:74
+msgid "ذخیره کلید API"
+msgstr ""
+
+#: admin/admin-page-content.php:78
+msgid "کلید API خود را از Google AI Studio دریافت کنید."
+msgstr ""
+
+#: admin/admin-page-content.php:84
+msgid "استفاده از اینترنت (Google Search)"
+msgstr ""
+
+#: admin/admin-page-content.php:92
+msgid "فعال"
+msgstr ""
+
+#: admin/admin-page-content.php:93
+msgid "غیرفعال"
+msgstr ""
+
+#: admin/admin-page-content.php:96
+msgid "ذخیره"
+msgstr ""
+
+#: admin/admin-page-content.php:99
+msgid ""
+"فعال کردن این گزینه به Gemini اجازه می‌دهد برای تولید محتوا از Google Search "
+"استفاده کند."
+msgstr ""
+
+#: admin/admin-page-content.php:109
+msgid "تولید محتوای جدید با AI"
+msgstr ""
+
+#: admin/admin-page-content.php:110
+msgid "جزئیات محتوای مورد نظر خود را وارد کنید و روی دکمه تولید کلیک کنید."
+msgstr ""
+
+#: admin/admin-page-content.php:124
+msgid "نوع محتوا"
+msgstr ""
+
+#: admin/admin-page-content.php:129 admin/admin-page-content.php:210
+msgid "انتخاب کنید..."
+msgstr ""
+
+#: admin/admin-page-content.php:130
+msgid "مقاله وبلاگ"
+msgstr ""
+
+#: admin/admin-page-content.php:131
+msgid "دسته بندی بلاگ"
+msgstr ""
+
+#: admin/admin-page-content.php:132
+msgid "محصول"
+msgstr ""
+
+#: admin/admin-page-content.php:133
+msgid "دسته بندی محصول"
+msgstr ""
+
+#: admin/admin-page-content.php:134
+msgid "محتوای برند"
+msgstr ""
+
+#: admin/admin-page-content.php:135
+msgid "تک پاراگراف"
+msgstr ""
+
+#: admin/admin-page-content.php:137
+msgid "نوع محتوایی که می‌خواهید تولید کنید را انتخاب کنید."
+msgstr ""
+
+#: admin/admin-page-content.php:149
+msgid "کلمه کلیدی"
+msgstr ""
+
+#: admin/admin-page-content.php:156
+msgid ""
+"کلمه کلیدی اصلی را وارد کنید. می‌توانید با کاما یا Enter کلمات کلیدی بیشتری "
+"اضافه کنید."
+msgstr ""
+
+#: admin/admin-page-content.php:158
+msgid "عنوان پیشنهادی (اختیاری)"
+msgstr ""
+
+#: admin/admin-page-content.php:160
+msgid ""
+"اگر عنوان خاصی در نظر دارید، اینجا وارد کنید. در غیر این صورت، AI عنوان "
+"مناسبی پیشنهاد می‌دهد."
+msgstr ""
+
+#: admin/admin-page-content.php:161 admin/admin-page-content.php:183
+#: admin/admin-page-content.php:199
+msgid "نام سایت شما (اختیاری)"
+msgstr ""
+
+#: admin/admin-page-content.php:163 admin/admin-page-content.php:185
+#: admin/admin-page-content.php:201
+msgid "نام سایت شما ممکن است برای شخصی‌سازی محتوا مفید باشد."
+msgstr ""
+
+#: admin/admin-page-content.php:171
+msgid "نام محصول"
+msgstr ""
+
+#: admin/admin-page-content.php:173
+msgid "نام کامل محصول مورد نظر."
+msgstr ""
+
+#: admin/admin-page-content.php:175
+msgid "برند محصول"
+msgstr ""
+
+#: admin/admin-page-content.php:177
+msgid "نام برند سازنده محصول."
+msgstr ""
+
+#: admin/admin-page-content.php:178
+msgid "کلمه کلیدی محصول (اختیاری)"
+msgstr ""
+
+#: admin/admin-page-content.php:182
+msgid "کلمات کلیدی مرتبط با محصول (مثلا: ویژگی‌ها، کاربردها)."
+msgstr ""
+
+#: admin/admin-page-content.php:193
+msgid "نام برند"
+msgstr ""
+
+#: admin/admin-page-content.php:195
+msgid "نام برند مورد نظر."
+msgstr ""
+
+#: admin/admin-page-content.php:196
+msgid "نام انگلیسی برند (اختیاری)"
+msgstr ""
+
+#: admin/admin-page-content.php:198
+msgid "نام انگلیسی برند برای دقت بیشتر AI."
+msgstr ""
+
+#: admin/admin-page-content.php:208
+msgid "نوع پاراگراف (اختیاری)"
+msgstr ""
+
+#: admin/admin-page-content.php:211
+msgid "عنوان H2"
+msgstr ""
+
+#: admin/admin-page-content.php:212
+msgid "عنوان H3"
+msgstr ""
+
+#: admin/admin-page-content.php:213
+msgid "عنوان H4"
+msgstr ""
+
+#: admin/admin-page-content.php:214
+msgid "پاراگراف عادی"
+msgstr ""
+
+#: admin/admin-page-content.php:216
+msgid "نوع المان HTML برای پاراگراف تولید شده."
+msgstr ""
+
+#: admin/admin-page-content.php:218
+msgid "عنوان/موضوع پاراگراف"
+msgstr ""
+
+#: admin/admin-page-content.php:220
+msgid "موضوع اصلی یا عنوانی که می‌خواهید پاراگراف در مورد آن باشد."
+msgstr ""
+
+#: admin/admin-page-content.php:221
+msgid "کلمه کلیدی (اختیاری)"
+msgstr ""
+
+#: admin/admin-page-content.php:225
+msgid "کلمات کلیدی مرتبط با موضوع پاراگراف."
+msgstr ""
+
+#: admin/admin-page-content.php:231
+msgid "دستورالعمل اضافی (اختیاری)"
+msgstr ""
+
+#: admin/admin-page-content.php:233
+msgid ""
+"اگر دستور خاصی برای تولید محتوا دارید (مثلا: لحن دوستانه باشد، شامل فلان "
+"کلمات کلیدی باشد)، اینجا بنویسید."
+msgstr ""
+
+#: admin/admin-page-content.php:238 includes/enqueue-scripts.php:74
+msgid "تولید و ذخیره پیش‌نویس"
+msgstr ""
+
+#: admin/handle-form.php:15
+msgid ""
+"Error: Parsedown library not found. Markdown to HTML conversion will be "
+"skipped."
+msgstr ""
+
+#: admin/handle-form.php:42
+msgid "Unknown error during processing."
+msgstr ""
+
+#: admin/handle-form.php:47 admin/handle-form.php:281 admin/handle-form.php:319
+msgid "Security error! Invalid Nonce."
+msgstr ""
+
+#: admin/handle-form.php:51 admin/handle-form.php:286 admin/handle-form.php:323
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: admin/handle-form.php:63
+msgid "Please save your Gemini API Key first."
+msgstr ""
+
+#: admin/handle-form.php:67
+msgid "Please select a content type."
+msgstr ""
+
+#: admin/handle-form.php:84
+#, php-format
+msgid ""
+"System instruction for content type \"%s\" is missing or empty. Please check "
+"the instruction files."
+msgstr ""
+
+#: admin/handle-form.php:92
+msgid "Generate a complete blog post based on the following details."
+msgstr ""
+
+#: admin/handle-form.php:99 admin/handle-form.php:118 admin/handle-form.php:149
+msgid "Please provide keywords for this content type."
+msgstr ""
+
+#: admin/handle-form.php:105
+msgid "AI Blog Post Draft"
+msgstr ""
+
+#: admin/handle-form.php:113
+msgid ""
+"Generate a complete description for a blog category based on the following "
+"details."
+msgstr ""
+
+#: admin/handle-form.php:121
+msgid "AI Blog Category Draft"
+msgstr ""
+
+#: admin/handle-form.php:127
+msgid ""
+"Generate a complete and compelling product description based on the "
+"following details."
+msgstr ""
+
+#: admin/handle-form.php:133
+msgid "Please provide product name and brand."
+msgstr ""
+
+#: admin/handle-form.php:137
+msgid "AI Product Description Draft"
+msgstr ""
+
+#: admin/handle-form.php:145
+msgid ""
+"Generate a complete description for a product category based on the "
+"following details."
+msgstr ""
+
+#: admin/handle-form.php:152
+msgid "AI Product Category Draft"
+msgstr ""
+
+#: admin/handle-form.php:158
+msgid ""
+"Generate complete content about the brand based on the following details."
+msgstr ""
+
+#: admin/handle-form.php:163
+msgid "Please provide the brand name."
+msgstr ""
+
+#: admin/handle-form.php:167
+msgid "AI Brand Content Draft"
+msgstr ""
+
+#: admin/handle-form.php:174
+msgid ""
+"Generate a concise single paragraph or a heading (as specified) based on the "
+"following details."
+msgstr ""
+
+#: admin/handle-form.php:179
+msgid "Please provide the topic/title for the paragraph."
+msgstr ""
+
+#: admin/handle-form.php:186
+#, php-format
+msgid ""
+"Generate a single text suitable for an %s HTML element based on the "
+"following details."
+msgstr ""
+
+#: admin/handle-form.php:188
+msgid "AI Paragraph Draft"
+msgstr ""
+
+#: admin/handle-form.php:194
+msgid "Invalid content type selected."
+msgstr ""
+
+#: admin/handle-form.php:206
+msgid "Additional User Instructions:"
+msgstr ""
+
+#: admin/handle-form.php:235
+msgid ""
+"Warning: Parsedown library not found. Markdown to HTML conversion skipped."
+msgstr ""
+
+#: admin/handle-form.php:249
+msgid "Error saving generated content: "
+msgstr ""
+
+#: admin/handle-form.php:264
+msgid "Content generated and saved successfully."
+msgstr ""
+
+#: admin/handle-form.php:277 admin/handle-form.php:316
+msgid "Unknown error."
+msgstr ""
+
+#: admin/handle-form.php:294
+msgid "Invalid internet usage setting."
+msgstr ""
+
+#: admin/handle-form.php:302
+msgid "ذخیره شد."
+msgstr ""
+
+#: admin/handle-form.php:304
+msgid ""
+"تنظیمات استفاده از اینترنت ذخیره نشد (ممکن است مقدار همان باشد یا خطای "
+"پایگاه داده رخ داده باشد)."
+msgstr ""
+
+#: admin/handle-form.php:328
+msgid "API Key cannot be empty."
+msgstr ""
+
+#: admin/handle-form.php:334
+msgid "API Key saved successfully."
+msgstr ""
+
+#: admin/handle-form.php:336
+msgid "API Key not saved (value might be the same or database error occurred)."
+msgstr ""
+
+#: includes/admin-filters.php:22
+msgid "نمایش همه نوشته‌ها"
+msgstr ""
+
+#: includes/admin-filters.php:23
+msgid "فقط تولید شده با AI"
+msgstr ""
+
+#: includes/admin-filters.php:24
+msgid "فقط نوشته‌های عادی"
+msgstr ""
+
+#: includes/admin-filters.php:93
+msgid "تولید شده با AI"
+msgstr ""
+
+#: includes/cpt-backup.php:14
+msgid "تولیدات Gemini"
+msgstr ""
+
+#: includes/cpt-backup.php:15 includes/cpt-backup.php:41
+msgid "تولید Gemini"
+msgstr ""
+
+#: includes/cpt-backup.php:16
+msgid "آرشیو تولیدات"
+msgstr ""
+
+#: includes/cpt-backup.php:17
+msgid "ویژگی‌های تولید"
+msgstr ""
+
+#: includes/cpt-backup.php:18
+msgid "تولید والد:"
+msgstr ""
+
+#: includes/cpt-backup.php:19
+msgid "همه تولیدات"
+msgstr ""
+
+#: includes/cpt-backup.php:20
+msgid "افزودن تولید Gemini"
+msgstr ""
+
+#: includes/cpt-backup.php:21
+msgid "افزودن تولید"
+msgstr ""
+
+#: includes/cpt-backup.php:22
+msgid "تولید Gemini جدید"
+msgstr ""
+
+#: includes/cpt-backup.php:23
+msgid "ویرایش تولید Gemini"
+msgstr ""
+
+#: includes/cpt-backup.php:24
+msgid "به‌روزرسانی تولید Gemini"
+msgstr ""
+
+#: includes/cpt-backup.php:25
+msgid "مشاهده تولید Gemini"
+msgstr ""
+
+#: includes/cpt-backup.php:26
+msgid "مشاهده تولیدات Gemini"
+msgstr ""
+
+#: includes/cpt-backup.php:27
+msgid "جستجوی تولیدات Gemini"
+msgstr ""
+
+#: includes/cpt-backup.php:28
+msgid "موردی یافت نشد"
+msgstr ""
+
+#: includes/cpt-backup.php:29
+msgid "موردی در سطل زباله یافت نشد"
+msgstr ""
+
+#: includes/cpt-backup.php:30
+msgid "تصویر شاخص"
+msgstr ""
+
+#: includes/cpt-backup.php:31
+msgid "تنظیم تصویر شاخص"
+msgstr ""
+
+#: includes/cpt-backup.php:32
+msgid "حذف تصویر شاخص"
+msgstr ""
+
+#: includes/cpt-backup.php:33
+msgid "استفاده به عنوان تصویر شاخص"
+msgstr ""
+
+#: includes/cpt-backup.php:34
+msgid "درج در تولید"
+msgstr ""
+
+#: includes/cpt-backup.php:35
+msgid "بارگذاری در این تولید"
+msgstr ""
+
+#: includes/cpt-backup.php:36
+msgid "لیست تولیدات Gemini"
+msgstr ""
+
+#: includes/cpt-backup.php:37
+msgid "پیمایش لیست تولیدات"
+msgstr ""
+
+#: includes/cpt-backup.php:38
+msgid "فیلتر لیست تولیدات"
+msgstr ""
+
+#: includes/cpt-backup.php:42
+msgid "محتواهای تولید شده توسط افزونه Gemini AI Writer"
+msgstr ""
+
+#: includes/enqueue-scripts.php:50
+msgid "کپی در کلیپ‌بورد"
+msgstr ""
+
+#: includes/enqueue-scripts.php:51
+msgid "محتوا با موفقیت در کلیپ‌بورد کپی شد."
+msgstr ""
+
+#: includes/enqueue-scripts.php:52
+msgid "خطا در کپی کردن. لطفاً دستی کپی کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:57
+msgid "در حال ذخیره..."
+msgstr ""
+
+#: includes/enqueue-scripts.php:58
+msgid "کلید API ذخیره شد."
+msgstr ""
+
+#: includes/enqueue-scripts.php:59
+msgid "خطا در ذخیره کلید API."
+msgstr ""
+
+#: includes/enqueue-scripts.php:60
+msgid "کلید API نمی‌تواند خالی باشد."
+msgstr ""
+
+#: includes/enqueue-scripts.php:64
+msgid "تنظیمات استفاده از اینترنت ذخیره شد."
+msgstr ""
+
+#: includes/enqueue-scripts.php:65
+msgid "خطا در ذخیره تنظیمات استفاده از اینترنت."
+msgstr ""
+
+#: includes/enqueue-scripts.php:69
+msgid "در حال پردازش..."
+msgstr ""
+
+#: includes/enqueue-scripts.php:71
+msgid "موفقیت! در حال انتقال به صفحه ویرایش..."
+msgstr ""
+
+#: includes/enqueue-scripts.php:72
+msgid "خطا در پردازش:"
+msgstr ""
+
+#: includes/enqueue-scripts.php:73
+msgid "خطای ورودی:"
+msgstr ""
+
+#: includes/enqueue-scripts.php:77
+msgid "لطفا نوع محتوا را انتخاب کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:78
+msgid "لطفا کلمه کلیدی را برای این نوع محتوا وارد کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:79
+msgid "لطفا نام محصول و برند را وارد کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:80
+msgid "لطفا نام برند را وارد کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:81
+msgid "لطفا عنوان یا موضوع پاراگراف را وارد کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:82
+msgid "لطفا کلید API Gemini را ابتدا ذخیره کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:85
+msgid "لینک ویرایش در پاسخ دریافت نشد."
+msgstr ""
+
+#: includes/enqueue-scripts.php:86
+msgid "خطای ناشناخته رخ داد. لطفاً دوباره تلاش کنید."
+msgstr ""
+
+#: includes/gemini-api-handler.php:51
+msgid "Connection error with Gemini API: "
+msgstr ""
+
+#: includes/gemini-api-handler.php:62
+msgid "Unknown error from Gemini API."
+msgstr ""
+
+#: includes/gemini-api-handler.php:69
+#, php-format
+msgid "Gemini API returned HTTP error (Code: %d): %s"
+msgstr ""
+
+#: includes/gemini-api-handler.php:76
+msgid "No content candidates received from Gemini API."
+msgstr ""
+
+#: includes/gemini-api-handler.php:88
+msgid "Content generation stopped due to safety concerns by Gemini API."
+msgstr ""
+
+#: includes/gemini-api-handler.php:92
+#, php-format
+msgid ""
+"Content generation stopped by Gemini API due to: %s, and no text was "
+"produced."
+msgstr ""
+
+#: includes/gemini-api-handler.php:99
+#, php-format
+msgid "Gemini API returned an empty response. Finish Reason: %s."
+msgstr ""
