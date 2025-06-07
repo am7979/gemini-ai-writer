@@ -126,7 +126,7 @@ function gemini_ai_writer_render_settings_page() {
                         </th>
                         <td>
                             <select name="gemini_ai_provider" id="gemini_ai_provider">
-                                <option value="google">Google</option>
+                                <option value="google"><?php esc_html_e( 'Google', 'gemini-ai-writer' ); ?></option>
                                 <option value="coming-soon" disabled><?php _e( 'به زودی مدل‌های جدید اضافه می‌گردد', 'gemini-ai-writer' ); ?></option>
                             </select>
                             <p class="description"><?php _e( 'ابتدا ارائه‌دهنده هوش مصنوعی را انتخاب کنید.', 'gemini-ai-writer' ); ?></p>
@@ -140,9 +140,9 @@ function gemini_ai_writer_render_settings_page() {
                         </th>
                         <td>
                             <select name="gemini_google_model" id="gemini_google_model">
-                                <option value="gemini-2.5-flash-preview-05-20">Gemini 2.5 Flash Preview 05-20</option>
-                                <option value="gemini-2.5-pro-preview-03-25">Gemini 2.5 Pro Experimental 03-25</option>
-                                <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+                                <option value="gemini-2.5-flash-preview-05-20"><?php esc_html_e( 'Gemini 2.5 Flash Preview 05-20', 'gemini-ai-writer' ); ?></option>
+                                <option value="gemini-2.5-pro-preview-03-25"><?php esc_html_e( 'Gemini 2.5 Pro Experimental 03-25', 'gemini-ai-writer' ); ?></option>
+                                <option value="gemini-2.0-flash"><?php esc_html_e( 'Gemini 2.0 Flash', 'gemini-ai-writer' ); ?></option>
                             </select>
                             <p class="description"><?php _e( 'مدل مورد نظر از گوگل را انتخاب کنید.', 'gemini-ai-writer' ); ?></p>
                         </td>
