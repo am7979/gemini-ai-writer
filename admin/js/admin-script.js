@@ -1,11 +1,9 @@
 // admin/js/admin-script.js
-console.log('Gemini AI Writer admin-script.js loaded');
 
 (function($) {
     'use strict';
 
     $(document).ready(function() {
-        console.log('DOM is ready.');
 
         // --- منطق مدیریت فیلد API Key با AJAX ---
         var $apiKeyInput = $('#gemini_api_key');
@@ -105,7 +103,6 @@ console.log('Gemini AI Writer admin-script.js loaded');
 
         function showRelevantFields() {
             var selectedType = $contentTypeDropdown.val();
-            console.log('Content type changed to:', selectedType);
             $allFieldSections.hide(); // اول همه را پنهان کن
 
             if (selectedType === 'blog-post' || selectedType === 'blog-category' || selectedType === 'product-category') {
@@ -130,7 +127,6 @@ console.log('Gemini AI Writer admin-script.js loaded');
             var $hiddenInput = $($input.data('target'));
             var $tagsDisplay = $hiddenInput.prev('.gemini-tags-display');
 
-            console.log('Initializing tag input for:', $input.attr('id'), 'Targeting:', $hiddenInput.attr('id'));
 
             function addTag(tagText) {
                 tagText = tagText.trim();
@@ -138,7 +134,6 @@ console.log('Gemini AI Writer admin-script.js loaded');
 
                 var currentTags = $hiddenInput.val().split(',').map(function(t) { return t.trim(); }).filter(function(t) { return t !== ''; });
                 if (currentTags.includes(tagText)) {
-                    console.log('Tag already exists:', tagText);
                     return;
                 }
 
@@ -155,7 +150,6 @@ console.log('Gemini AI Writer admin-script.js loaded');
                 var updatedTags = $hiddenInput.val() ? $hiddenInput.val().split(',').map(function(t){ return t.trim(); }).filter(function(t){ return t !== ''; }) : [];
                 updatedTags.push(tagText);
                 $hiddenInput.val(updatedTags.join(','));
-                console.log('Tag added:', tagText, 'Hidden value:', $hiddenInput.val());
             }
 
             function removeTag($tagSpan) {
@@ -167,7 +161,6 @@ console.log('Gemini AI Writer admin-script.js loaded');
                     return tag !== tagTextToRemove;
                 });
                 $hiddenInput.val(updatedTags.join(','));
-                console.log('Tag removed:', tagTextToRemove, 'Hidden value:', $hiddenInput.val());
             }
 
             $input.on('keyup', function(e) {
@@ -217,7 +210,6 @@ console.log('Gemini AI Writer admin-script.js loaded');
         // --- جلوگیری از ارسال فرم با Enter وقتی فوکوس روی فیلد تگ است ---
         $('#gemini-generate-form').on('keydown', '.gemini-tag-input', function(e) {
             if (e.keyCode === 13) { // اگر کلید Enter فشرده شد
-                console.log('Enter pressed on a tag input. Preventing form submission only.');
                 e.preventDefault(); // فقط از ارسال فرم جلوگیری کن، رفتار اضافه کردن تگ توسط keyup انجام خواهد شد.
             }
         });
@@ -226,7 +218,6 @@ console.log('Gemini AI Writer admin-script.js loaded');
         // --- منطق دکمه کپی در کلیپ‌بورد (اگر استفاده می‌شود) ---
         var $generatedContentArea = $('#generated-content-area');
         if ($generatedContentArea.length && $generatedContentArea.text().trim() !== '') {
-            console.log('Generated content area found. Adding copy button.');
             var $copyButton = $('<button type="button" class="button copy-to-clipboard-btn">' + (geminiAiWriterAdmin.copyText || 'کپی') + '</button>');
             var $prevH2 = $generatedContentArea.prev('h2');
             if ($prevH2.length) {
@@ -258,8 +249,6 @@ console.log('Gemini AI Writer admin-script.js loaded');
                     $tempTextArea.remove();
                 }
             });
-        } else {
-            console.log('Generated content area not found or empty.');
         }
 
 
@@ -270,7 +259,6 @@ console.log('Gemini AI Writer admin-script.js loaded');
 
         $generateForm.on('submit', function(e) {
             e.preventDefault();
-            console.log('Generate form submitted (via JS)');
 
             var selectedType = $contentTypeDropdown.val();
             var isValid = true;
@@ -327,7 +315,6 @@ console.log('Gemini AI Writer admin-script.js loaded');
             formData += '&action=gemini_generate_content&gemini_generate_nonce=' + geminiAiWriterAdmin.generateContentNonce;
 
             $.post(geminiAiWriterAdmin.adminAjaxUrl, formData, function(response) {
-                console.log('AJAX Generate Content response:', response);
                 if (response.success) {
                     $feedbackArea.text(geminiAiWriterAdmin.redirectingText || 'موفقیت! در حال انتقال...').css('color', 'green');
                     if (response.edit_link) {
