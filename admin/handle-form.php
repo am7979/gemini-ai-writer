@@ -56,6 +56,8 @@ function gemini_ai_writer_ajax_generate_content() {
     $api_key = $encrypted_api_key ? gemini_ai_writer_decrypt( $encrypted_api_key ) : '';
     $instructions = isset( $_POST['prompt_instructions'] ) ? sanitize_textarea_field( trim( $_POST['prompt_instructions'] ) ) : '';
     $content_type = isset( $_POST['gemini_content_type'] ) ? sanitize_text_field( trim( $_POST['gemini_content_type'] ) ) : '';
+    $ai_provider = isset( $_POST['gemini_ai_provider'] ) ? sanitize_text_field( trim( $_POST['gemini_ai_provider'] ) ) : 'google';
+    $google_model = isset( $_POST['gemini_google_model'] ) ? sanitize_text_field( trim( $_POST['gemini_google_model'] ) ) : 'gemini-2.0-flash';
 
     // NEW: دریافت تنظیمات استفاده از اینترنت
     $internet_usage_setting = get_option( 'gemini_ai_writer_internet_usage', 'enabled' ); // پیش‌فرض 'enabled'
@@ -66,6 +68,11 @@ function gemini_ai_writer_ajax_generate_content() {
     }
     if ( empty( $content_type ) ) {
          $response['message'] = __( 'Please select a content type.', 'gemini-ai-writer' ) ;
+         wp_send_json( $response );
+    }
+
+    if ( $ai_provider !== 'google' ) {
+         $response['message'] = __( 'Unsupported AI provider selected.', 'gemini-ai-writer' );
          wp_send_json( $response );
     }
 
@@ -212,8 +219,8 @@ function gemini_ai_writer_ajax_generate_content() {
     // error_log("Gemini System Instruction for {$content_type} from file: " . $system_instruction);
     // error_log("Gemini User Request Prompt for {$content_type}: " . $user_request_prompt);
 
-    // NEW: پاس دادن internet_usage_setting به تابع API
-    $markdown_content_from_api = gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request_prompt, $internet_usage_setting );
+    // NEW: پاس دادن internet_usage_setting و مدل انتخابی به تابع API
+    $markdown_content_from_api = gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request_prompt, $internet_usage_setting, $google_model );
 
     // ... (rest of the function: wp_insert_post, etc. remains the same as your last version)
 
