@@ -22,6 +22,8 @@ define( 'GEMINI_AI_WRITER_VERSION', '1.0.2' );
 define( 'GEMINI_AI_WRITER_PATH', plugin_dir_path( __FILE__ ) );
 define( 'GEMINI_AI_WRITER_URL', plugin_dir_url( __FILE__ ) );
 
+require_once GEMINI_AI_WRITER_PATH . 'includes/encryption.php';
+
 // بارگذاری فایل‌های بخش مدیریت (Admin)
 if ( is_admin() ) {
     require_once GEMINI_AI_WRITER_PATH . 'admin/admin-menu.php';
