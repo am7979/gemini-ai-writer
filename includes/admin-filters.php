@@ -1,0 +1,109 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+
+// includes/admin-filters.php
+/**
+ * اضافه کردن فیلتر سفارشی "تولید شده با AI" به لیست نوشته‌ها در پیشخوان.
+ */
+function gemini_ai_writer_add_generated_filter_dropdown() {
+    // دریافت اطلاعات مربوط به صفحه فعلی مدیریت.
+    $screen = get_current_screen();
+
+    // اطمینان حاصل شود که فقط در صفحه لیست نوشته‌های عادی ('post') نمایش داده شود.
+    // 'edit-post' آی‌دی صفحه لیست نوشته‌های استاندارد وردپرس است.
+    if ( $screen->id === 'edit-post' && $screen->post_type === 'post' ) {
+
+        // مقدار فعلی فیلتر را از URL دریافت می‌کنیم.
+        $current_filter = isset( $_GET['gemini_generated_filter'] ) ? sanitize_text_field( $_GET['gemini_generated_filter'] ) : '';
+        ?>
+        <select name="gemini_generated_filter" id="gemini-generated-filter-dropdown">
+            <option value=""><?php _e( 'نمایش همه نوشته‌ها', 'gemini-ai-writer' ); ?></option>
+            <option value="generated" <?php selected( $current_filter, 'generated' ); ?>><?php _e( 'فقط تولید شده با AI', 'gemini-ai-writer' ); ?></option>
+            <option value="not_generated" <?php selected( $current_filter, 'not_generated' ); ?>><?php _e( 'فقط نوشته‌های عادی', 'gemini-ai-writer' ); ?></option>
+        </select>
+        <?php
+    }
+}
+// اتصال تابع به هوک restrict_manage_posts.
+add_action( 'restrict_manage_posts', 'gemini_ai_writer_add_generated_filter_dropdown' );
+
+
+/**
+ * فیلتر کردن کوئری لیست نوشته‌ها بر اساس فیلتر سفارشی "تولید شده با AI" یا لینک منوی "همه تولیدات".
+ *
+ * @param WP_Query $query آبجکت کوئری وردپرس (passed by reference).
+ */
+function gemini_ai_writer_filter_admin_posts_list( $query ) {
+    // اطمینان حاصل شود که فقط در بخش مدیریت، برای کوئری اصلی، و در صفحه لیست نوشته‌های عادی اجرا می‌شود.
+    // از get_current_screen() برای اطمینان از نوع پست استفاده می‌کنیم.
+    if ( ! is_admin() || ! $query->is_main_query() ) {
+        return;
+    }
+
+    $screen = get_current_screen();
+    if ( $screen && $screen->id === 'edit-post' && $screen->post_type === 'post' ) {
+
+        // --- مدیریت فیلتر سفارشی (منوی کشویی) ---
+        $selected_filter = isset( $_GET['gemini_generated_filter'] ) ? sanitize_text_field( $_GET['gemini_generated_filter'] ) : '';
+
+        if ( ! empty( $selected_filter ) ) {
+            $meta_query = $query->get('meta_query', []);
+            if ( 'generated' === $selected_filter ) {
+                $meta_query[] = [
+                    'key'     => '_generated_by_gemini',
+                    'compare' => 'EXISTS',
+                ];
+            } elseif ( 'not_generated' === $selected_filter ) {
+                 $meta_query[] = [
+                    'key'     => '_generated_by_gemini',
+                    'compare' => 'NOT EXISTS',
+                 ];
+            }
+             $query->set( 'meta_query', $meta_query );
+
+        } else {
+            // --- مدیریت فیلتر برای منوی "همه تولیدات" ---
+            // اگر فیلتر کشویی انتخاب نشده، بررسی می‌کنیم آیا از لینک منوی "همه تولیدات" آمده‌ایم؟
+            // لینک منو شامل meta_key=_generated_by_gemini است.
+            // در این حالت، کوئری نباید تغییر کند چون لینک خودش فیلتر را اعمال کرده است.
+            // اگر پارامتر meta_key=_generated_by_gemini در URL *نیست* (یعنی در لیست عادی "همه نوشته‌ها" هستیم)
+            if ( ! isset( $_GET['meta_key'] ) || '_generated_by_gemini' !== $_GET['meta_key'] ) {
+                 // نوشته‌هایی که توسط افزونه ما تولید شده‌اند را پنهان کن.
+                 $meta_query = $query->get('meta_query', []);
+                 $meta_query[] = [
+                    'key'     => '_generated_by_gemini',
+                    'compare' => 'NOT EXISTS',
+                 ];
+                 $query->set( 'meta_query', $meta_query );
+            }
+             // اگر از لینک منوی "همه تولیدات" آمده باشیم (meta_key=_generated_by_gemini وجود دارد)،
+             // این بخش else اجرا نمی‌شود و کوئری به صورت پیش‌فرض (فیلتر شده) باقی می‌ماند که صحیح است.
+        }
+    }
+}
+// اتصال به هوک pre_get_posts
+add_action( 'pre_get_posts', 'gemini_ai_writer_filter_admin_posts_list' );
+
+// (اختیاری) افزودن ستون "تولید شده با AI" به لیست نوشته‌های عادی
+function gemini_ai_writer_add_generated_column($columns) {
+    $date_column = $columns['date'];
+    unset($columns['date']);
+    $columns['generated_by_ai'] = __('تولید شده با AI', 'gemini-ai-writer');
+    $columns['date'] = $date_column;
+    return $columns;
+}
+add_filter('manage_post_posts_columns', 'gemini_ai_writer_add_generated_column');
+
+function gemini_ai_writer_display_generated_column($column, $post_id) {
+    if ($column === 'generated_by_ai') {
+        $is_generated = get_post_meta($post_id, '_generated_by_gemini', true);
+        if ($is_generated) {
+            echo '<span class="dashicons dashicons-lightbulb" title="' . esc_attr__( 'تولید شده با Gemini AI', 'gemini-ai-writer' ) . '"></span>';
+        }
+    }
+}
+add_action('manage_post_posts_custom_column', 'gemini_ai_writer_display_generated_column', 10, 2);
+
+?>

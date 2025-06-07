@@ -1,0 +1,112 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+
+// تغییر در امضای تابع: اضافه کردن $internet_usage_enabled
+function gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request_prompt, $internet_usage_setting = 'enabled' ) { // پیش‌فرض 'enabled'
+    $api_url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' . $api_key;
+
+    $request_data = [
+        'contents' => [
+            [
+                'parts' => [ ['text' => $user_request_prompt] ]
+            ]
+        ],
+        'systemInstruction' => [
+            'parts' => [ ['text' => $system_instruction] ]
+        ],
+        'generationConfig' => [
+            'temperature' => 0.7,
+            'topK' => 40,
+            'topP' => 0.95,
+            'maxOutputTokens' => 8192, // Generous token limit
+            // 'stopSequences' => ["\n\nHuman:", "\n\nAssistant:"] // Optional: if you see model trying to simulate conversation turns
+        ]
+    ];
+
+    // NEW: شرطی کردن اضافه شدن 'tools' بر اساس تنظیمات $internet_usage_setting
+    if ( $internet_usage_setting === 'enabled' ) {
+        $request_data['tools'] = [
+            [ 'googleSearch' => new stdClass() ]
+        ];
+    }
+
+
+    $request_body = json_encode( $request_data );
+
+    // For debugging, log the exact request body
+    // error_log('Gemini API Request Body: ' . $request_body);
+
+    $response = wp_remote_post( $api_url, [
+        'method'    => 'POST',
+        'headers'   => [ 'Content-Type' => 'application/json', ],
+        'body'      => $request_body,
+        'timeout'   => 180, // Increased timeout
+        'sslverify' => true,
+    ] );
+
+    if ( is_wp_error( $response ) ) {
+        error_log('Gemini API WP_Error: ' . $response->get_error_message());
+        return new WP_Error( 'api_connection_error', __( 'Connection error with Gemini API: ', 'gemini-ai-writer' ) . $response->get_error_message(), ['debug_wp_error_obj' => $response] );
+    }
+
+    $response_code = wp_remote_retrieve_response_code( $response );
+    $response_body = wp_remote_retrieve_body( $response );
+    $decoded_body = json_decode( $response_body, true );
+
+    // Always log the full response body for easier debugging if things go wrong
+    // error_log('Gemini API Full Response (Code: ' . $response_code . '): ' . $response_body);
+
+    if ( $response_code < 200 || $response_code >= 300 ) {
+        $error_message = __( 'Unknown error from Gemini API.', 'gemini-ai-writer' );
+        if ( isset( $decoded_body['error']['message'] ) ) {
+            $error_message = $decoded_body['error']['message'];
+        } elseif ( !empty($response_body) ) {
+             $error_message = wp_strip_all_tags( $response_body );
+        }
+        error_log("Gemini API HTTP Error {$response_code}: {$error_message}. Full Body: {$response_body}");
+        return new WP_Error( 'api_http_error', sprintf( __( 'Gemini API returned HTTP error (Code: %d): %s', 'gemini-ai-writer' ), $response_code, $error_message ), ['debug_response_body' => $response_body] );
+    }
+
+    $candidate = $decoded_body['candidates'][0] ?? null;
+
+    if ( !$candidate ) {
+        error_log("Gemini API Error: No candidates found in response. Full Body: {$response_body}");
+        return new WP_Error( 'api_no_candidates', __( 'No content candidates received from Gemini API.', 'gemini-ai-writer' ), ['debug_response_body' => $response_body] );
+    }
+
+    $finish_reason = $candidate['finishReason'] ?? 'UNKNOWN';
+    $generated_text = $candidate['content']['parts'][0]['text'] ?? '';
+    $trimmed_text = trim( $generated_text );
+
+    if ( $finish_reason !== 'STOP' && $finish_reason !== 'MAX_TOKENS' ) {
+        // Log unusual finish reasons like SAFETY, RECITATION, OTHER
+        $safety_ratings_debug = isset($candidate['safetyRatings']) ? ' SafetyRatings: ' . json_encode($candidate['safetyRatings']) : '';
+        error_log("Gemini API unusual finish reason: {$finish_reason}.{$safety_ratings_debug} Text: {$trimmed_text}. Full Body: {$response_body}");
+        if ( $finish_reason === 'SAFETY' ) {
+             return new WP_Error('api_safety_block', __('Content generation stopped due to safety concerns by Gemini API.', 'gemini-ai-writer') . $safety_ratings_debug, ['debug_response_body' => $response_body, 'finish_reason' => $finish_reason]);
+        }
+        // For other non-STOP reasons, if text is empty, it's an issue.
+        if(empty($trimmed_text)){
+             return new WP_Error('api_finish_reason_other_no_text', sprintf(__('Content generation stopped by Gemini API due to: %s, and no text was produced.', 'gemini-ai-writer'), $finish_reason), ['debug_response_body' => $response_body, 'finish_reason' => $finish_reason]);
+        }
+    }
+
+    if ( empty($trimmed_text) ) {
+        // If text is empty even with a STOP or MAX_TOKENS, it's still problematic
+        error_log("Gemini API Error: Empty text received. Finish Reason: {$finish_reason}. Full Body: {$response_body}");
+        return new WP_Error( 'api_empty_output', sprintf(__( 'Gemini API returned an empty response. Finish Reason: %s.', 'gemini-ai-writer' ), $finish_reason), ['debug_response_body' => $response_body, 'finish_reason' => $finish_reason] );
+    }
+
+    // Check for the "I will give you..." pattern if the finish_reason is STOP but output is still short
+    $introductory_phrase = "متوجه شدم. در اینجا"; // Or a more generic part of it
+    if ( $finish_reason === 'STOP' && strpos($trimmed_text, $introductory_phrase) === 0 && strlen($trimmed_text) < 250 ) {
+        error_log("Gemini API Warning: Output seems to be only an introductory phrase. Finish Reason: {$finish_reason}. Text: {$trimmed_text}. Full Body: {$response_body}");
+        // You might still return this, or treat it as an error if it's consistently too short
+        // For now, we'll let it pass but it has been logged.
+    }
+
+
+    return $trimmed_text;
+}

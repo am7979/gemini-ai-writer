@@ -1,0 +1,90 @@
+/* admin/css/admin-styles.css */
+
+.wrap h1 {
+    margin-bottom: 20px;
+}
+
+.wrap h2 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ccd0d4;
+    padding-bottom: 5px;
+}
+
+.form-table th {
+    width: 200px; /* عرض ثابت برای برچسب‌ها */
+    padding-right: 20px;
+}
+
+.form-table td input[type="text"],
+.form-table td input[type="password"],
+.form-table td textarea {
+    width: 100%;
+    max-width: 450px; /* جلوگیری از بیش از حد عریض شدن */
+}
+
+.form-table td textarea {
+    min-height: 80px;
+}
+
+.form-table p.description {
+    font-size: 0.9em;
+    color: #646970;
+}
+
+/* استایل برای ورودی کلمه کلیدی (برچسب‌ها) */
+.gemini-tag-input {
+    /* می‌توانید استایل این فیلد را تغییر دهید اگر نیاز است */
+}
+
+.gemini-tags-display {
+    margin-top: 5px;
+    border: 1px solid #c3c4c7;
+    padding: 5px;
+    min-height: 30px; /* حداقل ارتفاع */
+    background-color: #fff;
+    line-height: 2; /* فاصله خطی برای نمایش بهتر برچسب‌ها */
+}
+
+.gemini-tag {
+    display: inline-block;
+    background-color: #0073aa; /* رنگ آبی استاندارد وردپرس */
+    color: #fff;
+    padding: 2px 5px;
+    margin: 2px;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+
+.gemini-tag-remove {
+    margin-left: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #ff0000; /* رنگ قرمز برای دکمه حذف */
+}
+
+/* استایل برای دکمه کپی (اگر از آن استفاده می‌کنید) */
+.copy-to-clipboard-btn {
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+/* استایل برای محل نمایش بازخورد پردازش */
+#gemini-processing-feedback {
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    min-height: 1.5em; /* حداقل ارتفاع برای نمایش پیام */
+}
+
+/* استایل برای پیام‌های موفقیت و خطا در بخش بازخورد */
+#gemini-processing-feedback[style*="color: green"] {
+    border-color: green;
+    background-color: #e5f3dd; /* پس زمینه سبز روشن */
+}
+
+#gemini-processing-feedback[style*="color: red"] {
+    border-color: red;
+    background-color: #f9e5e5; /* پس زمینه قرمز روشن */
+}

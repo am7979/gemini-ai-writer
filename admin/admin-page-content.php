@@ -1,0 +1,249 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+// admin/admin-page-content.php
+/**
+ * نمایش محتوای صفحه تنظیمات (فرم تولید محتوا) افزونه Gemini AI Writer
+ */
+function gemini_ai_writer_render_settings_page() {
+    // بررسی سطح دسترسی کاربر. فقط کاربرانی با دسترسی 'manage_options' می‌توانند این صفحه را ببینند.
+    if ( ! current_user_can( 'manage_options' ) ) {
+        // اگر کاربر دسترسی لازم را ندارد، یک پیام خطا نمایش داده و اجرای کد متوقف می‌شود.
+        wp_die( __( 'شما دسترسی لازم برای مشاهده این صفحه را ندارید.', 'gemini-ai-writer' ) );
+    }
+    ?>
+    <div class="wrap">
+        <h1><?php echo esc_html( get_admin_page_title() ); // نمایش عنوان صفحه ادمین (مثلاً "تولید محتوای جدید با Gemini") ?></h1>
+
+        <?php
+        // نمایش پیام‌های ذخیره شده توسط add_settings_error.
+        // این پیام‌ها ممکن است مربوط به موفقیت ذخیره پست، خطاهای API، یا هشدارهای Parsedown باشند.
+        // تابع settings_errors پیام‌ها را نمایش می‌دهد و آنها را از حافظه موقت (transient) پاک می‌کند.
+        settings_errors('gemini_ai_writer_notices');
+        ?>
+
+        <!-- بخش مدیریت API Key و تنظیمات عمومی Gemini -->
+        <h2><?php _e( 'تنظیمات API Gemini', 'gemini-ai-writer' ); ?></h2>
+        <p><?php _e( 'کلید API خود را از Google AI Studio دریافت و در اینجا ذخیره کنید.', 'gemini-ai-writer' ); ?></p>
+
+        <div id="gemini-api-key-section">
+            <table class="form-table" role="presentation">
+                <tbody>
+                    <tr valign="top">
+                        <th scope="row">
+                            <label for="gemini_api_key"><?php _e( 'کلید API Gemini', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <?php
+                            // دریافت کلید API ذخیره شده از دیتابیس وردپرس
+                            $saved_api_key = get_option( 'gemini_ai_writer_api_key', '' );
+                            // بررسی اینکه آیا کلیدی ذخیره شده وجود دارد یا خیر
+                            $is_api_key_saved = ! empty( $saved_api_key );
+
+                            // آرایه‌ای برای نگهداری ویژگی‌های تگ input
+                            $input_attributes = [
+                                'type' => 'password', // استفاده از type="password" برای پنهان کردن مقدار
+                                'id' => 'gemini_api_key', // ID برای استفاده در جاوااسکریپت و label
+                                'name' => 'gemini_api_key', // نام برای ارسال احتمالی (اگرچه با AJAX جداگانه هندل می‌شود)
+                                'value' => esc_attr( $saved_api_key ), // نمایش مقدار ذخیره شده (با esc_attr برای امنیت)
+                                'size' => '50', // اندازه فیلد ورودی
+                                'class' => 'regular-text', // کلاس استاندارد وردپرس برای استایل‌دهی
+                            ];
+
+                            // اگر کلید ذخیره شده است، ویژگی 'readonly' را اضافه کن تا قابل ویرایش نباشد
+                            if ( $is_api_key_saved ) {
+                                // از 'readonly' استفاده می‌کنیم چون 'disabled' مقدار فیلد را ارسال نمی‌کند (در صورت نیاز به ارسال)
+                                $input_attributes['readonly'] = 'readonly';
+                                // می‌توانید در اینجا value را به '********' تغییر دهید اگر نمی‌خواهید کلید در سورس HTML صفحه باشد
+                            }
+
+                            // نمایش تگ input با ویژگی‌های تعریف شده
+                            echo '<input ';
+                            foreach ( $input_attributes as $attr => $value ) {
+                                echo esc_attr( $attr ) . '="' . esc_attr( $value ) . '" ';
+                            }
+                            echo ' />';
+                            ?>
+                            <!-- دکمه "تغییر کلید" که با JS نمایش/پنهان می‌شود -->
+                            <button type="button" class="button" id="gemini-change-api-key-btn" style="<?php echo $is_api_key_saved ? '' : 'display: none;'; ?>">
+                                <?php _e( 'تغییر کلید', 'gemini-ai-writer' ); ?>
+                            </button>
+                            <!-- دکمه "ذخیره کلید API" که با JS نمایش/پنهان می‌شود -->
+                            <button type="button" class="button button-primary" id="gemini-save-api-key-btn" style="<?php echo $is_api_key_saved ? 'display: none;' : ''; ?>">
+                                <?php _e( 'ذخیره کلید API', 'gemini-ai-writer' ); ?>
+                            </button>
+                            <!-- محلی برای نمایش پیام‌های وضعیت ذخیره API Key توسط JS -->
+                            <span id="gemini-api-key-status"></span>
+                            <p class="description"><?php _e( 'کلید API خود را از Google AI Studio دریافت کنید.', 'gemini-ai-writer' ); ?></p>
+                        </td>
+                    </tr>
+                    <!-- NEW: فیلد استفاده از اینترنت -->
+                    <tr valign="top">
+                        <th scope="row">
+                            <label for="gemini_internet_usage"><?php _e( 'استفاده از اینترنت (Google Search)', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <?php
+                            // دریافت مقدار ذخیره شده (پیش‌فرض 'enabled' است)
+                            $internet_usage_setting = get_option( 'gemini_ai_writer_internet_usage', 'enabled' );
+                            ?>
+                            <select name="gemini_internet_usage" id="gemini_internet_usage">
+                                <option value="enabled" <?php selected( $internet_usage_setting, 'enabled' ); ?>><?php _e( 'فعال', 'gemini-ai-writer' ); ?></option>
+                                <option value="disabled" <?php selected( $internet_usage_setting, 'disabled' ); ?>><?php _e( 'غیرفعال', 'gemini-ai-writer' ); ?></option>
+                            </select>
+                            <button type="button" class="button button-primary" id="gemini-save-internet-usage-btn">
+                                <?php _e( 'ذخیره', 'gemini-ai-writer' ); ?>
+                            </button>
+                            <span id="gemini-internet-usage-status"></span>
+                            <p class="description"><?php _e( 'فعال کردن این گزینه به Gemini اجازه می‌دهد برای تولید محتوا از Google Search استفاده کند.', 'gemini-ai-writer' ); ?></p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <hr> <!-- جداکننده بین بخش مدیریت API و فرم تولید محتوا -->
+
+        <!-- فرم اصلی تولید محتوا -->
+        <h2><?php _e( 'تولید محتوای جدید با AI', 'gemini-ai-writer' ); ?></h2>
+        <p><?php _e( 'جزئیات محتوای مورد نظر خود را وارد کنید و روی دکمه تولید کلیک کنید.', 'gemini-ai-writer' ); ?></p>
+
+        <!-- تگ form با ID برای انتخاب در JS. action و method حذف شده‌اند چون ارسال با AJAX هندل می‌شود. -->
+        <form id="gemini-generate-form">
+            <?php
+            // فیلد Nonce برای امنیت فرم. این Nonce در JS نیز برای ارسال درخواست AJAX استفاده می‌شود.
+            wp_nonce_field( 'gemini_generate_action', 'gemini_generate_nonce' );
+            ?>
+
+            <table class="form-table" role="presentation">
+                <tbody>
+                    <!-- فیلد انتخاب نوع محتوا (Dropdown) -->
+                    <tr valign="top">
+                        <th scope="row">
+                            <label for="gemini_content_type"><?php _e( 'نوع محتوا', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <!-- فیلد required در اینجا برای اعتبارسنجی اولیه HTML5 مفید است -->
+                            <select name="gemini_content_type" id="gemini_content_type" required>
+                                <option value=""><?php _e( 'انتخاب کنید...', 'gemini-ai-writer' ); ?></option>
+                                <option value="blog-post"><?php _e( 'مقاله وبلاگ', 'gemini-ai-writer' ); ?></option>
+                                <option value="blog-category"><?php _e( 'دسته بندی بلاگ', 'gemini-ai-writer' ); ?></option>
+                                <option value="product"><?php _e( 'محصول', 'gemini-ai-writer' ); ?></option>
+                                <option value="product-category"><?php _e( 'دسته بندی محصول', 'gemini-ai-writer' ); ?></option>
+                                <option value="brand-content"><?php _e( 'محتوای برند', 'gemini-ai-writer' ); ?></option>
+                                <option value="single-paragraph"><?php _e( 'تک پاراگراف', 'gemini-ai-writer' ); ?></option>
+                            </select>
+                            <p class="description"><?php _e( 'نوع محتوایی که می‌خواهید تولید کنید را انتخاب کنید.', 'gemini-ai-writer' ); ?></p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- بخش‌های داینامیک برای فیلدهای هر نوع محتوا -->
+
+            <!-- فیلدهای مربوط به مقاله وبلاگ، دسته بندی بلاگ، دسته بندی محصول -->
+            <!-- این بخش با JS نمایش/پنهان می‌شود -->
+            <div id="gemini-fields-blog-like" class="gemini-content-fields" style="display: none;">
+                 <table class="form-table" role="presentation"><tbody>
+                     <tr valign="top"><th scope="row"><label for="blog_keyword_input"><?php _e( 'کلمه کلیدی', 'gemini-ai-writer' ); ?></label></th><td>
+                         <!-- input برای تایپ کردن کلمه کلیدی. کلاس gemini-tag-input و data-target برای JS مدیریت برچسب‌ها -->
+                         <input type="text" id="blog_keyword_input" class="regular-text gemini-tag-input" data-target="#blog_keywords_hidden" />
+                         <!-- Div برای نمایش برچسب‌ها -->
+                         <div class="gemini-tags-display" id="blog_keywords_display"></div>
+                         <!-- Hidden input برای نگهداری کلمات کلیدی به صورت کاما جدا شده برای ارسال به سرور -->
+                         <input type="hidden" name="blog_keywords" id="blog_keywords_hidden" value="" />
+                         <p class="description"><?php _e( 'کلمه کلیدی اصلی را وارد کنید. می‌توانید با کاما یا Enter کلمات کلیدی بیشتری اضافه کنید.', 'gemini-ai-writer' ); ?></p>
+                     </td></tr>
+                     <tr valign="top"><th scope="row"><label for="blog_suggested_title"><?php _e( 'عنوان پیشنهادی (اختیاری)', 'gemini-ai-writer' ); ?></label></th><td>
+                         <input type="text" id="blog_suggested_title" name="blog_suggested_title" value="" size="50" class="regular-text" />
+                         <p class="description"><?php _e( 'اگر عنوان خاصی در نظر دارید، اینجا وارد کنید. در غیر این صورت، AI عنوان مناسبی پیشنهاد می‌دهد.', 'gemini-ai-writer' ); ?></p></td></tr>
+                     <tr valign="top"><th scope="row"><label for="site_name"><?php _e( 'نام سایت شما (اختیاری)', 'gemini-ai-writer' ); ?></label></th><td>
+                         <input type="text" id="site_name" name="site_name" value="<?php echo esc_attr( get_bloginfo('name') ); // نمایش نام سایت پیش‌فرض ?>" size="50" class="regular-text" />
+                         <p class="description"><?php _e( 'نام سایت شما ممکن است برای شخصی‌سازی محتوا مفید باشد.', 'gemini-ai-writer' ); ?></p></td></tr>
+                 </tbody></table>
+            </div>
+
+            <!-- فیلدهای مربوط به محصول -->
+             <div id="gemini-fields-product" class="gemini-content-fields" style="display: none;">
+                 <table class="form-table" role="presentation"><tbody>
+                     <!-- حذف ویژگی required -->
+                     <tr valign="top"><th scope="row"><label for="product_name"><?php _e( 'نام محصول', 'gemini-ai-writer' ); ?></label></th><td>
+                         <input type="text" id="product_name" name="product_name" value="" size="50" class="regular-text" />
+                         <p class="description"><?php _e( 'نام کامل محصول مورد نظر.', 'gemini-ai-writer' ); ?></p></td></tr>
+                      <!-- حذف ویژگی required -->
+                     <tr valign="top"><th scope="row"><label for="brand_name"><?php _e( 'برند محصول', 'gemini-ai-writer' ); ?></label></th><td>
+                         <input type="text" id="brand_name" name="brand_name" value="" size="50" class="regular-text" />
+                         <p class="description"><?php _e( 'نام برند سازنده محصول.', 'gemini-ai-writer' ); ?></p></td></tr>
+                     <tr valign="top"><th scope="row"><label for="product_keyword_input"><?php _e( 'کلمه کلیدی محصول (اختیاری)', 'gemini-ai-writer' ); ?></label></th><td>
+                         <input type="text" id="product_keyword_input" class="regular-text gemini-tag-input" data-target="#product_keywords_hidden" />
+                          <div class="gemini-tags-display" id="product_keywords_display"></div>
+                          <input type="hidden" name="product_keywords" id="product_keywords_hidden" value="" />
+                         <p class="description"><?php _e( 'کلمات کلیدی مرتبط با محصول (مثلا: ویژگی‌ها، کاربردها).', 'gemini-ai-writer' ); ?></p></td></tr>
+                     <tr valign="top"><th scope="row"><label for="product_site_name"><?php _e( 'نام سایت شما (اختیاری)', 'gemini-ai-writer' ); ?></label></th><td>
+                         <input type="text" id="product_site_name" name="product_site_name" value="<?php echo esc_attr( get_bloginfo('name') ); ?>" size="50" class="regular-text" />
+                         <p class="description"><?php _e( 'نام سایت شما ممکن است برای شخصی‌سازی محتوا مفید باشد.', 'gemini-ai-writer' ); ?></p></td></tr>
+                 </tbody></table>
+            </div>
+
+             <!-- فیلدهای مربوط به محتوای برند -->
+             <div id="gemini-fields-brand" class="gemini-content-fields" style="display: none;">
+                 <table class="form-table" role="presentation"><tbody>
+                      <!-- حذف ویژگی required -->
+                     <tr valign="top"><th scope="row"><label for="brand_content_name"><?php _e( 'نام برند', 'gemini-ai-writer' ); ?></label></th><td>
+                         <input type="text" id="brand_content_name" name="brand_content_name" value="" size="50" class="regular-text" />
+                         <p class="description"><?php _e( 'نام برند مورد نظر.', 'gemini-ai-writer' ); ?></p></td></tr>
+                      <tr valign="top"><th scope="row"><label for="brand_english_name"><?php _e( 'نام انگلیسی برند (اختیاری)', 'gemini-ai-writer' ); ?></label></th><td>
+                         <input type="text" id="brand_english_name" name="brand_english_name" value="" size="50" class="regular-text" />
+                         <p class="description"><?php _e( 'نام انگلیسی برند برای دقت بیشتر AI.', 'gemini-ai-writer' ); ?></p></td></tr>
+                      <tr valign="top"><th scope="row"><label for="brand_site_name"><?php _e( 'نام سایت شما (اختیاری)', 'gemini-ai-writer' ); ?></label></th><td>
+                         <input type="text" id="brand_site_name" name="brand_site_name" value="<?php echo esc_attr( get_bloginfo('name') ); ?>" size="50" class="regular-text" />
+                         <p class="description"><?php _e( 'نام سایت شما ممکن است برای شخصی‌سازی محتوا مفید باشد.', 'gemini-ai-writer' ); ?></p></td></tr>
+                 </tbody></table>
+            </div>
+
+             <!-- فیلدهای مربوط به تک پاراگراف -->
+             <div id="gemini-fields-single-paragraph" class="gemini-content-fields" style="display: none;">
+                 <table class="form-table" role="presentation"><tbody>
+                      <tr valign="top"><th scope="row"><label for="paragraph_type"><?php _e( 'نوع پاراگراف (اختیاری)', 'gemini-ai-writer' ); ?></label></th><td>
+                         <select name="paragraph_type" id="paragraph_type">
+                              <option value=""><?php _e( 'انتخاب کنید...', 'gemini-ai-writer' ); ?></option>
+                              <option value="h2"><?php _e( 'عنوان H2', 'gemini-ai-writer' ); ?></option>
+                              <option value="h3"><?php _e( 'عنوان H3', 'gemini-ai-writer' ); ?></option>
+                              <option value="h4"><?php _e( 'عنوان H4', 'gemini-ai-writer' ); ?></option>
+                              <option value="paragraph"><?php _e( 'پاراگراف عادی', 'gemini-ai-writer' ); ?></option>
+                         </select>
+                         <p class="description"><?php _e( 'نوع المان HTML برای پاراگراف تولید شده.', 'gemini-ai-writer' ); ?></p></td></tr>
+                       <!-- حذف ویژگی required -->
+                        <tr valign="top"><th scope="row"><label for="paragraph_title"><?php _e( 'عنوان/موضوع پاراگراف', 'gemini-ai-writer' ); ?></label></th><td>
+                         <input type="text" id="paragraph_title" name="paragraph_title" value="" size="50" class="regular-text" />
+                         <p class="description"><?php _e( 'موضوع اصلی یا عنوانی که می‌خواهید پاراگراف در مورد آن باشد.', 'gemini-ai-writer' ); ?></p></td></tr>
+                         <tr valign="top"><th scope="row"><label for="paragraph_keyword_input"><?php _e( 'کلمه کلیدی (اختیاری)', 'gemini-ai-writer' ); ?></label></th><td>
+                         <input type="text" id="paragraph_keyword_input" class="regular-text gemini-tag-input" data-target="#paragraph_keywords_hidden" />
+                         <div class="gemini-tags-display" id="paragraph_keywords_display"></div>
+                         <input type="hidden" name="paragraph_keywords" id="paragraph_keywords_hidden" value="" />
+                         <p class="description"><?php _e( 'کلمات کلیدی مرتبط با موضوع پاراگراف.', 'gemini-ai-writer' ); ?></p></td></tr>
+                 </tbody></table>
+            </div>
+
+            <!-- فیلد دستورالعمل اضافی (اختیاری و عمومی) -->
+            <table class="form-table" role="presentation"><tbody>
+                <tr valign="top"><th scope="row"><label for="prompt_instructions"><?php _e( 'دستورالعمل اضافی (اختیاری)', 'gemini-ai-writer' ); ?></label></th><td>
+                    <textarea id="prompt_instructions" name="prompt_instructions" rows="4" cols="50" class="large-text code"></textarea>
+                    <p class="description"><?php _e( 'اگر دستور خاصی برای تولید محتوا دارید (مثلا: لحن دوستانه باشد، شامل فلان کلمات کلیدی باشد)، اینجا بنویسید.', 'gemini-ai-writer' ); ?></p></td></tr>
+            </tbody></table>
+
+            <?php
+            // دکمه ارسال فرم (با ID برای انتخاب با JS). این دکمه فرم را با AJAX ارسال می‌کند نه به صورت استاندارد.
+            submit_button( __( 'تولید و ذخیره پیش‌نویس', 'gemini-ai-writer' ), 'primary', 'generate_content_button' );
+            ?>
+
+            <!-- محل نمایش بازخورد پردازش در حین اجرای AJAX -->
+            <div id="gemini-processing-feedback" style="margin-top: 20px; font-weight: bold;"></div>
+
+        </form>
+
+        <?php /* ... (بقیه کدها) ... */ ?>
+    </div><!-- .wrap -->
+    <?php
+}

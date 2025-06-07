@@ -1,0 +1,99 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+
+// includes/enqueue-scripts.php
+/**
+ * بارگذاری اسکریپت‌ها و استایل‌های بخش مدیریت.
+ * این تابع فقط در صفحه فرم تولید محتوا اجرا می‌شود.
+ *
+ * @param string $hook_suffix The current admin page hook suffix.
+ */
+function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
+
+    // hook_suffix برای زیرمنوی "محتوای جدید با AI".
+    $target_hook_suffix_for_generate_page = 'posts_page_gemini-ai-writer-generate';
+
+    // فقط اگر hook_suffix صفحه جاری با hook_suffix صفحه فرم تولید ما یکسان بود،
+    // فایل‌های JS و CSS را بارگذاری کن.
+    if ( $target_hook_suffix_for_generate_page !== $hook_suffix ) {
+        return; // از تابع خارج شو اگر در صفحه مورد نظر نیستیم
+    }
+
+    // بارگذاری CSS ادمین
+    wp_enqueue_style(
+        'gemini-ai-writer-admin-styles', // نام منحصر به فرد
+        GEMINI_AI_WRITER_URL . 'admin/css/admin-styles.css', // مسیر فایل
+        [], // وابستگی‌ها
+        GEMINI_AI_WRITER_VERSION // ورژن
+    );
+
+    // بارگذاری JS ادمین
+    wp_enqueue_script(
+        'gemini-ai-writer-admin-script', // نام منحصر به فرد
+        GEMINI_AI_WRITER_URL . 'admin/js/admin-script.js', // مسیر فایل
+        ['jquery'], // وابستگی‌ها (jQuery برای سادگی)
+        GEMINI_AI_WRITER_VERSION, // ورژن
+        true // بارگذاری در فوتر (توصیه می‌شود)
+    );
+
+    // ارسال داده‌ها به JS (ترجمه‌ها، URL ادمین Ajax، Nonces، پیام‌های وضعیت)
+    wp_localize_script(
+        'gemini-ai-writer-admin-script', // باید با نام (handle) اسکریپت بالا یکی باشد
+        'geminiAiWriterAdmin',          // نام آبجکت جاوااسکریپت
+        [
+            // --- پیام‌های عمومی ---
+            'adminAjaxUrl'      => admin_url( 'admin-ajax.php' ),
+
+            // --- پیام‌های مربوط به کپی ---
+            'copyText'          => __( 'کپی در کلیپ‌بورد', 'gemini-ai-writer' ),
+            'copiedSuccessText' => __( 'محتوا با موفقیت در کلیپ‌بورد کپی شد.', 'gemini-ai-writer' ),
+            'copiedFailedText'  => __( 'خطا در کپی کردن. لطفاً دستی کپی کنید.', 'gemini-ai-writer' ),
+            // 'copiedText'        => __( 'کپی شد!', 'gemini-ai-writer' ), // این دیگر مستقیماً استفاده نمی‌شود، اما می‌تواند بماند
+
+            // --- پیام‌های مربوط به مدیریت API Key ---
+            'saveApiKeyNonce'   => wp_create_nonce( 'gemini-save-api-key-nonce' ),
+            'savingText'        => __( 'در حال ذخیره...', 'gemini-ai-writer' ),
+            'apiKeySavedText'   => __( 'کلید API ذخیره شد.', 'gemini-ai-writer' ),
+            'apiKeySaveErrorText' => __( 'خطا در ذخیره کلید API.', 'gemini-ai-writer' ),
+            'apiKeyEmptyText'   => __( 'کلید API نمی‌تواند خالی باشد.', 'gemini-ai-writer' ),
+
+            // --- NEW: پیام‌ها و Nonce برای تنظیمات استفاده از اینترنت ---
+            'saveInternetUsageNonce' => wp_create_nonce( 'gemini-save-internet-usage-nonce' ),
+            'internetUsageSavedText' => __( 'تنظیمات استفاده از اینترنت ذخیره شد.', 'gemini-ai-writer' ),
+            'internetUsageSaveErrorText' => __( 'خطا در ذخیره تنظیمات استفاده از اینترنت.', 'gemini-ai-writer' ),
+
+            // --- پیام‌ها و Nonce برای فرم تولید محتوا (AJAX) ---
+            'generateContentNonce' => wp_create_nonce( 'gemini_generate_action' ),
+            'processingText'        => __( 'در حال پردازش...', 'gemini-ai-writer' ),
+            // 'sendingToApiText'      => __( 'در حال ارسال به Gemini API...', 'gemini-ai-writer' ), // اختیاری، اگر در JS استفاده شود
+            'redirectingText'       => __( 'موفقیت! در حال انتقال به صفحه ویرایش...', 'gemini-ai-writer' ),
+            'processingErrorText'   => __( 'خطا در پردازش:', 'gemini-ai-writer' ),
+            'validationErrorText'   => __( 'خطای ورودی:', 'gemini-ai-writer' ),
+            'generateButtonDefaultText' => __( 'تولید و ذخیره پیش‌نویس', 'gemini-ai-writer' ), // متن اصلی دکمه
+
+            // --- پیام‌های اعتبارسنجی فرم جدید ---
+            'selectContentTypeText'     => __( 'لطفا نوع محتوا را انتخاب کنید.', 'gemini-ai-writer' ),
+            'keywordsRequiredText'      => __( 'لطفا کلمه کلیدی را برای این نوع محتوا وارد کنید.', 'gemini-ai-writer' ),
+            'productNameBrandRequiredText' => __( 'لطفا نام محصول و برند را وارد کنید.', 'gemini-ai-writer' ),
+            'brandNameRequiredText'     => __( 'لطفا نام برند را وارد کنید.', 'gemini-ai-writer' ),
+            'paragraphTitleRequiredText' => __( 'لطفا عنوان یا موضوع پاراگراف را وارد کنید.', 'gemini-ai-writer' ),
+            'apiKeyRequiredText'        => __( 'لطفا کلید API Gemini را ابتدا ذخیره کنید.', 'gemini-ai-writer' ),
+
+            // --- پیام‌های خطای دیگر ---
+            'noEditLinkText'            => __( 'لینک ویرایش در پاسخ دریافت نشد.', 'gemini-ai-writer' ),
+            'unknownErrorText'          => __( 'خطای ناشناخته رخ داد. لطفاً دوباره تلاش کنید.', 'gemini-ai-writer' ),
+        ]
+    );
+}
+add_action( 'admin_enqueue_scripts', 'gemini_ai_writer_admin_enqueue_scripts' );
+
+/*
+// --- فایل‌های public فعلا نیازی نیستند ---
+function gemini_ai_writer_public_enqueue_scripts() {
+    // ...
+}
+// add_action( 'wp_enqueue_scripts', 'gemini_ai_writer_public_enqueue_scripts' );
+*/
+?>

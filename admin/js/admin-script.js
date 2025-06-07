@@ -1,0 +1,352 @@
+// admin/js/admin-script.js
+console.log('Gemini AI Writer admin-script.js loaded');
+
+(function($) {
+    'use strict';
+
+    $(document).ready(function() {
+        console.log('DOM is ready.');
+
+        // --- منطق مدیریت فیلد API Key با AJAX ---
+        var $apiKeyInput = $('#gemini_api_key');
+        var $changeButton = $('#gemini-change-api-key-btn');
+        var $saveButton = $('#gemini-save-api-key-btn');
+        var $statusSpan = $('#gemini-api-key-status');
+
+        if ($apiKeyInput.length) {
+            if ($apiKeyInput.val().trim() !== '') {
+                $apiKeyInput.prop('readonly', true);
+                $changeButton.show();
+                $saveButton.hide();
+                if (geminiAiWriterAdmin && geminiAiWriterAdmin.apiKeySavedText) {
+                    $statusSpan.text(geminiAiWriterAdmin.apiKeySavedText).css('color', 'green');
+                }
+            } else {
+                $apiKeyInput.prop('readonly', false);
+                $changeButton.hide();
+                $saveButton.show();
+                $statusSpan.text('');
+            }
+        }
+
+        if ($changeButton.length) {
+            $changeButton.on('click', function() {
+                $apiKeyInput.prop('readonly', false).val('').focus();
+                $(this).hide();
+                $saveButton.show();
+                $statusSpan.text('');
+            });
+        }
+
+        if ($saveButton.length) {
+            $saveButton.on('click', function() {
+                var apiKey = $apiKeyInput.val().trim();
+                if (apiKey === '') {
+                    $statusSpan.text(geminiAiWriterAdmin.apiKeyEmptyText || 'کلید API نمی‌تواند خالی باشد.').css('color', 'red');
+                    return;
+                }
+                $statusSpan.text(geminiAiWriterAdmin.savingText || 'در حال ذخیره...').css('color', 'blue');
+                $(this).prop('disabled', true);
+
+                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                    action: 'gemini_save_api_key',
+                    api_key: apiKey,
+                    nonce: geminiAiWriterAdmin.saveApiKeyNonce
+                }, function(response) {
+                    if (response.success) {
+                        $statusSpan.text(response.data || geminiAiWriterAdmin.apiKeySavedText || 'کلید API ذخیره شد.').css('color', 'green');
+                        $apiKeyInput.prop('readonly', true);
+                        $changeButton.show();
+                        $saveButton.hide().prop('disabled', false);
+                    } else {
+                        $statusSpan.text((response.data || geminiAiWriterAdmin.apiKeySaveErrorText || 'خطا در ذخیره.') ).css('color', 'red');
+                        $saveButton.prop('disabled', false);
+                    }
+                }).fail(function() {
+                    $statusSpan.text(geminiAiWriterAdmin.apiKeySaveErrorText || 'خطای ارتباطی در ذخیره.').css('color', 'red');
+                    $saveButton.prop('disabled', false);
+                });
+            });
+        }
+
+        // --- NEW: منطق مدیریت فیلد استفاده از اینترنت با AJAX ---
+        var $internetUsageDropdown = $('#gemini_internet_usage');
+        var $saveInternetButton = $('#gemini-save-internet-usage-btn');
+        var $internetUsageStatusSpan = $('#gemini-internet-usage-status');
+
+        if ($saveInternetButton.length) {
+            $saveInternetButton.on('click', function() {
+                var internetUsage = $internetUsageDropdown.val();
+                $internetUsageStatusSpan.text(geminiAiWriterAdmin.savingText || 'در حال ذخیره...').css('color', 'blue');
+                $(this).prop('disabled', true);
+
+                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                    action: 'gemini_save_internet_setting',
+                    internet_usage: internetUsage,
+                    nonce: geminiAiWriterAdmin.saveInternetUsageNonce
+                }, function(response) {
+                    if (response.success) {
+                        $internetUsageStatusSpan.text(response.data || geminiAiWriterAdmin.internetUsageSavedText || 'تنظیمات ذخیره شد.').css('color', 'green');
+                    } else {
+                        $internetUsageStatusSpan.text((response.data || geminiAiWriterAdmin.internetUsageSaveErrorText || 'خطا در ذخیره.') ).css('color', 'red');
+                    }
+                    $saveInternetButton.prop('disabled', false);
+                }).fail(function() {
+                    $internetUsageStatusSpan.text(geminiAiWriterAdmin.internetUsageSaveErrorText || 'خطای ارتباطی در ذخیره.').css('color', 'red');
+                    $saveInternetButton.prop('disabled', false);
+                });
+            });
+        }
+
+
+        // --- منطق نمایش/پنهان کردن فیلدهای فرم بر اساس نوع محتوا ---
+        var $contentTypeDropdown = $('#gemini_content_type');
+        var $allFieldSections = $('.gemini-content-fields');
+
+        function showRelevantFields() {
+            var selectedType = $contentTypeDropdown.val();
+            console.log('Content type changed to:', selectedType);
+            $allFieldSections.hide(); // اول همه را پنهان کن
+
+            if (selectedType === 'blog-post' || selectedType === 'blog-category' || selectedType === 'product-category') {
+                $('#gemini-fields-blog-like').show();
+            } else if (selectedType === 'product') {
+                $('#gemini-fields-product').show();
+            } else if (selectedType === 'brand-content') {
+                $('#gemini-fields-brand').show();
+            } else if (selectedType === 'single-paragraph') {
+                $('#gemini-fields-single-paragraph').show();
+            }
+        }
+        if ($contentTypeDropdown.length) {
+             showRelevantFields();
+             $contentTypeDropdown.on('change', showRelevantFields);
+        }
+
+
+        // --- منطق ورودی کلمه کلیدی (برچسب‌ها) ---
+        $('.gemini-tag-input').each(function() {
+            var $input = $(this);
+            var $hiddenInput = $($input.data('target'));
+            var $tagsDisplay = $hiddenInput.prev('.gemini-tags-display');
+
+            console.log('Initializing tag input for:', $input.attr('id'), 'Targeting:', $hiddenInput.attr('id'));
+
+            function addTag(tagText) {
+                tagText = tagText.trim();
+                if (tagText === '') return;
+
+                var currentTags = $hiddenInput.val().split(',').map(function(t) { return t.trim(); }).filter(function(t) { return t !== ''; });
+                if (currentTags.includes(tagText)) {
+                    console.log('Tag already exists:', tagText);
+                    return;
+                }
+
+                var $tagSpan = $('<span class="gemini-tag">').text(tagText);
+                var $removeButton = $('<span class="gemini-tag-remove">x</span>');
+
+                $removeButton.on('click', function() {
+                    removeTag($tagSpan);
+                });
+
+                $tagSpan.append($removeButton);
+                $tagsDisplay.append($tagSpan);
+
+                var updatedTags = $hiddenInput.val() ? $hiddenInput.val().split(',').map(function(t){ return t.trim(); }).filter(function(t){ return t !== ''; }) : [];
+                updatedTags.push(tagText);
+                $hiddenInput.val(updatedTags.join(','));
+                console.log('Tag added:', tagText, 'Hidden value:', $hiddenInput.val());
+            }
+
+            function removeTag($tagSpan) {
+                var tagTextToRemove = $tagSpan.text().slice(0, -1).trim();
+                $tagSpan.remove();
+
+                var currentTags = $hiddenInput.val().split(',').map(function(t) { return t.trim(); }).filter(function(t) { return t !== ''; });
+                var updatedTags = currentTags.filter(function(tag) {
+                    return tag !== tagTextToRemove;
+                });
+                $hiddenInput.val(updatedTags.join(','));
+                console.log('Tag removed:', tagTextToRemove, 'Hidden value:', $hiddenInput.val());
+            }
+
+            $input.on('keyup', function(e) {
+                if (e.keyCode === 13 || e.key === ',') { // Enter or Comma character
+                    e.preventDefault(); // Prevent default behavior (like submitting form for Enter)
+
+                    var value = $input.val();
+                    var tagToAdd = '';
+
+                    if (e.key === ',') {
+                        tagToAdd = value.slice(0, -1).trim(); // Text before comma
+                    } else { // Enter key
+                        tagToAdd = value.trim();
+                    }
+
+                    if (tagToAdd !== '') {
+                        addTag(tagToAdd);
+                        $input.val('');
+                    } else if (e.key === ',' && value === ',') {
+                        $input.val(''); // Clear if only comma was typed
+                    }
+                }
+            });
+
+            $input.on('blur', function() {
+                var value = $input.val();
+                if (value.endsWith(',')) {
+                    value = value.slice(0, -1);
+                }
+                var tagText = value.trim();
+                if (tagText !== '') {
+                    addTag(tagText);
+                    $input.val('');
+                }
+            });
+
+            if ($hiddenInput.val() && $hiddenInput.val().trim() !== '') {
+                var initialTags = $hiddenInput.val().split(',').map(function(t) { return t.trim(); }).filter(function(t) { return t !== ''; });
+                $tagsDisplay.empty();
+                initialTags.forEach(function(tag) {
+                    addTag(tag);
+                });
+            }
+        });
+
+
+        // --- جلوگیری از ارسال فرم با Enter وقتی فوکوس روی فیلد تگ است ---
+        $('#gemini-generate-form').on('keydown', '.gemini-tag-input', function(e) {
+            if (e.keyCode === 13) { // اگر کلید Enter فشرده شد
+                console.log('Enter pressed on a tag input. Preventing form submission only.');
+                e.preventDefault(); // فقط از ارسال فرم جلوگیری کن، رفتار اضافه کردن تگ توسط keyup انجام خواهد شد.
+            }
+        });
+
+
+        // --- منطق دکمه کپی در کلیپ‌بورد (اگر استفاده می‌شود) ---
+        var $generatedContentArea = $('#generated-content-area');
+        if ($generatedContentArea.length && $generatedContentArea.text().trim() !== '') {
+            console.log('Generated content area found. Adding copy button.');
+            var $copyButton = $('<button type="button" class="button copy-to-clipboard-btn">' + (geminiAiWriterAdmin.copyText || 'کپی') + '</button>');
+            var $prevH2 = $generatedContentArea.prev('h2');
+            if ($prevH2.length) {
+                $prevH2.append($copyButton);
+            } else {
+                 $generatedContentArea.before($copyButton);
+            }
+
+            $copyButton.on('click', function() {
+                var textToCopy = $generatedContentArea.text();
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(textToCopy).then(function() {
+                        alert(geminiAiWriterAdmin.copiedSuccessText || 'کپی شد!');
+                    }, function(err) {
+                        alert(geminiAiWriterAdmin.copiedFailedText || 'خطا در کپی.');
+                        console.error('Async: Could not copy text: ', err);
+                    });
+                } else {
+                    var $tempTextArea = $('<textarea>');
+                    $('body').append($tempTextArea);
+                    $tempTextArea.val(textToCopy).select();
+                    try {
+                        document.execCommand('copy');
+                        alert(geminiAiWriterAdmin.copiedSuccessText || 'کپی شد!');
+                    } catch (err) {
+                        alert(geminiAiWriterAdmin.copiedFailedText || 'خطا در کپی.');
+                        console.error('Fallback: Oops, unable to copy', err);
+                    }
+                    $tempTextArea.remove();
+                }
+            });
+        } else {
+            console.log('Generated content area not found or empty.');
+        }
+
+
+        // --- منطق هندل کردن فرم تولید محتوا با AJAX ---
+        var $generateForm = $('#gemini-generate-form');
+        var $generateButton = $('#generate_content_button'); // ID دکمه submit
+        var $feedbackArea = $('#gemini-processing-feedback');
+
+        $generateForm.on('submit', function(e) {
+            e.preventDefault();
+            console.log('Generate form submitted (via JS)');
+
+            var selectedType = $contentTypeDropdown.val();
+            var isValid = true;
+            var errorMessage = '';
+
+            // 1. چک کردن انتخاب نوع محتوا
+            if (selectedType === '') {
+                errorMessage = (geminiAiWriterAdmin.validationErrorText || 'خطای ورودی:') + ' ' + (geminiAiWriterAdmin.selectContentTypeText || 'لطفا نوع محتوا را انتخاب کنید.');
+                isValid = false;
+            } else {
+                // 2. اعتبارسنجی فیلدهای اجباری بر اساس نوع محتوا
+                if (selectedType === 'blog-post' || selectedType === 'blog-category' || selectedType === 'product-category') {
+                    if ($('#blog_keywords_hidden').val().trim() === '') {
+                        errorMessage = (geminiAiWriterAdmin.validationErrorText || 'خطای ورودی:') + ' ' + (geminiAiWriterAdmin.keywordsRequiredText || 'لطفا کلمه کلیدی را برای این نوع محتوا وارد کنید.');
+                        isValid = false;
+                    }
+                } else if (selectedType === 'product') {
+                    if ($('#product_name').val().trim() === '' || $('#brand_name').val().trim() === '') {
+                        errorMessage = (geminiAiWriterAdmin.validationErrorText || 'خطای ورودی:') + ' ' + (geminiAiWriterAdmin.productNameBrandRequiredText || 'لطفا نام محصول و برند را وارد کنید.');
+                        isValid = false;
+                    }
+                } else if (selectedType === 'brand-content') {
+                    if ($('#brand_content_name').val().trim() === '') {
+                        errorMessage = (geminiAiWriterAdmin.validationErrorText || 'خطای ورودی:') + ' ' + (geminiAiWriterAdmin.brandNameRequiredText || 'لطفا نام برند را وارد کنید.');
+                        isValid = false;
+                    }
+                } else if (selectedType === 'single-paragraph') {
+                    if ($('#paragraph_title').val().trim() === '') {
+                        errorMessage = (geminiAiWriterAdmin.validationErrorText || 'خطای ورودی:') + ' ' + (geminiAiWriterAdmin.paragraphTitleRequiredText || 'لطفا عنوان یا موضوع پاراگراف را وارد کنید.');
+                        isValid = false;
+                    }
+                }
+            }
+
+            // 3. چک کردن API Key
+            if (isValid && ($apiKeyInput.val().trim() === '' || !$apiKeyInput.prop('readonly'))) {
+                errorMessage = (geminiAiWriterAdmin.validationErrorText || 'خطای ورودی:') + ' ' + (geminiAiWriterAdmin.apiKeyRequiredText || 'لطفا کلید API Gemini را ابتدا ذخیره کنید.');
+                isValid = false;
+            }
+
+            if (!isValid) {
+                $feedbackArea.text(errorMessage).css('color', 'red').show();
+                // مطمئن شوید دکمه ارسال اگر غیرفعال شده بود، دوباره فعال شود
+                $generateButton.prop('disabled', false).val(geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس');
+                return;
+            }
+
+            // غیرفعال کردن دکمه و نمایش پیام پردازش
+            // $generateButton.prop('disabled', true).val(geminiAiWriterAdmin.processingText || 'در حال پردازش...'); // .val() برای input type=submit
+            $generateButton.prop('disabled', true).text(geminiAiWriterAdmin.processingText || 'در حال پردازش...'); // .text() برای button
+            $feedbackArea.text(geminiAiWriterAdmin.processingText || 'در حال پردازش...').css('color', 'blue').show();
+
+            var formData = $generateForm.serialize();
+            formData += '&action=gemini_generate_content&gemini_generate_nonce=' + geminiAiWriterAdmin.generateContentNonce;
+
+            $.post(geminiAiWriterAdmin.adminAjaxUrl, formData, function(response) {
+                console.log('AJAX Generate Content response:', response);
+                if (response.success) {
+                    $feedbackArea.text(geminiAiWriterAdmin.redirectingText || 'موفقیت! در حال انتقال...').css('color', 'green');
+                    if (response.edit_link) {
+                        window.location.href = response.edit_link;
+                    } else {
+                        $feedbackArea.text((geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + (geminiAiWriterAdmin.noEditLinkText || 'لینک ویرایش دریافت نشد.')).css('color', 'red');
+                        $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس');
+                    }
+                } else {
+                    $feedbackArea.text((geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + (response.message || (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته.'))).css('color', 'red');
+                    $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس');
+                }
+            }).fail(function(jqXHR, textStatus, errorThrown) {
+                console.error('AJAX Generate Content failed:', textStatus, errorThrown, jqXHR);
+                $feedbackArea.text((geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + errorThrown).css('color', 'red');
+                $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس');
+            });
+        });
+
+    }); // End document ready
+
+})(jQuery);
