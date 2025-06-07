@@ -96,6 +96,22 @@
             });
         }
 
+        // --- منطق نمایش/پنهان کردن مدل بر اساس ارائه‌دهنده ---
+        var $aiProviderDropdown = $('#gemini_ai_provider');
+        var $googleModelRow = $('#gemini-google-model-row');
+
+        function toggleModelRow() {
+            if ($aiProviderDropdown.val() === 'google') {
+                $googleModelRow.show();
+            } else {
+                $googleModelRow.hide();
+            }
+        }
+        if ($aiProviderDropdown.length) {
+            toggleModelRow();
+            $aiProviderDropdown.on('change', toggleModelRow);
+        }
+
 
         // --- منطق نمایش/پنهان کردن فیلدهای فرم بر اساس نوع محتوا ---
         var $contentTypeDropdown = $('#gemini_content_type');
@@ -312,6 +328,8 @@
             $feedbackArea.text(geminiAiWriterAdmin.processingText || 'در حال پردازش...').css('color', 'blue').show();
 
             var formData = $generateForm.serialize();
+            formData += '&gemini_ai_provider=' + encodeURIComponent($('#gemini_ai_provider').val());
+            formData += '&gemini_google_model=' + encodeURIComponent($('#gemini_google_model').val());
             formData += '&action=gemini_generate_content&gemini_generate_nonce=' + geminiAiWriterAdmin.generateContentNonce;
 
             $.post(geminiAiWriterAdmin.adminAjaxUrl, formData, function(response) {
