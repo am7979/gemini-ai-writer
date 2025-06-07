@@ -328,6 +328,8 @@
             $feedbackArea.text(geminiAiWriterAdmin.processingText || 'در حال پردازش...').css('color', 'blue').show();
 
             var formData = $generateForm.serialize();
+            formData += '&gemini_ai_provider=' + encodeURIComponent($('#gemini_ai_provider').val());
+            formData += '&gemini_google_model=' + encodeURIComponent($('#gemini_google_model').val());
             formData += '&action=gemini_generate_content&gemini_generate_nonce=' + geminiAiWriterAdmin.generateContentNonce;
 
             $.post(geminiAiWriterAdmin.adminAjaxUrl, formData, function(response) {
