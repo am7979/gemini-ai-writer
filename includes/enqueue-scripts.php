@@ -21,6 +21,16 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
 
     // اگر در هیچ یک از صفحات هدف نبودیم، فایل‌ها را بارگذاری نکن
     if ( ! $is_generate_page && ! $is_product_list_page ) {
+        if ( defined( 'GEMINI_AI_WRITER_DEBUG' ) && GEMINI_AI_WRITER_DEBUG ) {
+            error_log( 'Gemini AI Writer: scripts skipped on page ' . $hook_suffix );
+            if ( current_user_can( 'manage_options' ) ) {
+                add_action( 'admin_notices', function() use ( $hook_suffix ) {
+                    echo '<div class="notice notice-info"><p>';
+                    echo sprintf( __( 'Gemini AI Writer scripts were skipped on this page (%s).', 'gemini-ai-writer' ), esc_html( $hook_suffix ) );
+                    echo '</p></div>';
+                } );
+            }
+        }
         return;
     }
 
