@@ -292,13 +292,30 @@
                 console.log('[Gemini AI Writer] .gemini-product-action clicked', { mode: mode, id: id });
             }
 
+            $('#gemini-product-modal-overlay').remove();
+
+            if (mode === 'rewrite') {
+                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                    action: 'gemini_generate_product_content',
+                    product_id: id,
+                    mode: 'rewrite',
+                    nonce: geminiAiWriterAdmin.generateProductContentNonce
+                }, function(response) {
+                    $(document).trigger('gemini_product_generation_response', response);
+                }).fail(function(jqXHR, textStatus, errorThrown) {
+                    $(document).trigger('gemini_product_generation_response', {
+                        success: false,
+                        message: (geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + errorThrown
+                    });
+                });
+                return;
+            }
+
             var $trigger = $('.gemini-generate-product[data-id="' + id + '"]');
             var sku = $trigger.data('sku') || id;
             var name = $trigger.data('name') || '';
             var brand = $trigger.data('brand') || '';
             var identifierReadonly = ($trigger.data('sku') && $trigger.data('sku').toString().trim() !== '') ? ' readonly' : '';
-
-            $('#gemini-product-modal-overlay').remove();
 
             var detailHtml = '<div id="gemini-product-detail-overlay" class="gemini-product-modal-overlay">' +
                 '<div id="gemini-product-detail-modal" class="gemini-product-modal">' +
@@ -307,7 +324,7 @@
                 '<label>' + (geminiAiWriterAdmin.brandNameLabel || 'برند') + '<br><input type="text" name="brand_name" value="' + brand + '" class="regular-text" required></label>' +
                 '<label>' + (geminiAiWriterAdmin.identifierLabel || 'شناسه/SKU') + '<br><input type="text" name="product_identifier" value="' + sku + '" class="regular-text"' + identifierReadonly + '></label>' +
                 '<label>' + (geminiAiWriterAdmin.productKeywordsLabel || 'کلمه کلیدی محصول (اختیاری)') + '<br><input type="text" name="product_keywords" class="regular-text"></label>' +
-                '<label>' + (geminiAiWriterAdmin.siteNameLabel || 'نام سایت شما (اختیاری)') + '<br><input type="text" name="product_site_name" value="' + (geminiAiWriterAdmin.defaultSiteName || '') + '" class="regular-text"></label>' +
+                '<label>' + (geminiAiWriterAdmin.siteNameLabel || 'نام سایت شما(اختیاری)') + '<br><input type="text" name="product_site_name" value="' + (geminiAiWriterAdmin.defaultSiteName || '') + '" class="regular-text"></label>' +
                 '<label>' + (geminiAiWriterAdmin.extraInstructionsLabel || 'دستورالعمل اضافی (اختیاری)') + '<br><textarea name="prompt_instructions" rows="3" class="large-text code"></textarea></label>' +
                 '<input type="hidden" name="gemini_content_type" value="product">' +
                 '<input type="hidden" name="gemini_generate_nonce" value="' + geminiAiWriterAdmin.generateContentNonce + '">' +
