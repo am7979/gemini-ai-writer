@@ -147,15 +147,23 @@
     width: auto;
 }
 
+.gemini-product-modal form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+}
+
 .gemini-product-modal form label {
     display: block;
     margin-bottom: 10px;
 }
 
 .gemini-product-modal input,
-.gemini-product-modal textarea {
+.gemini-product-modal textarea,
+.gemini-product-modal select {
     width: 100%;
     padding: 6px;
+    margin-top: 6px;
     margin-bottom: 12px;
     box-sizing: border-box;
     text-align: right;
