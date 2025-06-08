@@ -179,6 +179,12 @@
             var $hiddenInput = $($input.data('target'));
             var $tagsDisplay = $hiddenInput.prev('.gemini-tags-display');
 
+            $input.on('keydown', function(e) {
+                if (e.keyCode === 13) { // Enter key
+                    e.preventDefault();
+                }
+            });
+
 
             function addTag(tagText) {
                 tagText = tagText.trim();
@@ -420,9 +426,9 @@
 
 
         // --- جلوگیری از ارسال فرم با Enter وقتی فوکوس روی فیلد تگ است ---
-        $('#gemini-generate-form').on('keydown', '.gemini-tag-input', function(e) {
-            if (e.keyCode === 13) { // اگر کلید Enter فشرده شد
-                e.preventDefault(); // فقط از ارسال فرم جلوگیری کن، رفتار اضافه کردن تگ توسط keyup انجام خواهد شد.
+        $('#gemini-generate-form, #gemini-product-detail-form').on('keydown', '.gemini-tag-input', function(e) {
+            if (e.keyCode === 13) {
+                e.preventDefault();
             }
         });
 
