@@ -286,6 +286,7 @@
             var sku = $trigger.data('sku') || id;
             var name = $trigger.data('name') || '';
             var brand = $trigger.data('brand') || '';
+            var identifierReadonly = ($trigger.data('sku') && $trigger.data('sku').toString().trim() !== '') ? ' readonly' : '';
 
             $('#gemini-product-modal-overlay').remove();
 
@@ -294,7 +295,7 @@
                 '<form id="gemini-product-detail-form">' +
                 '<label>' + (geminiAiWriterAdmin.productNameLabel || 'نام محصول') + '<br><input type="text" name="product_name" value="' + name + '" class="regular-text" required></label>' +
                 '<label>' + (geminiAiWriterAdmin.brandNameLabel || 'برند') + '<br><input type="text" name="brand_name" value="' + brand + '" class="regular-text" required></label>' +
-                '<label>' + (geminiAiWriterAdmin.identifierLabel || 'شناسه/SKU') + '<br><input type="text" name="product_identifier" value="' + sku + '" class="regular-text"></label>' +
+                '<label>' + (geminiAiWriterAdmin.identifierLabel || 'شناسه/SKU') + '<br><input type="text" name="product_identifier" value="' + sku + '" class="regular-text"' + identifierReadonly + '></label>' +
                 '<label>' + (geminiAiWriterAdmin.productKeywordsLabel || 'کلمه کلیدی محصول (اختیاری)') + '<br><input type="text" name="product_keywords" class="regular-text"></label>' +
                 '<label>' + (geminiAiWriterAdmin.siteNameLabel || 'نام سایت شما (اختیاری)') + '<br><input type="text" name="product_site_name" value="' + (geminiAiWriterAdmin.defaultSiteName || '') + '" class="regular-text"></label>' +
                 '<label>' + (geminiAiWriterAdmin.extraInstructionsLabel || 'دستورالعمل اضافی (اختیاری)') + '<br><textarea name="prompt_instructions" rows="3" class="large-text code"></textarea></label>' +
