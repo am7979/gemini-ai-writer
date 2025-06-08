@@ -132,14 +132,7 @@ function gemini_ai_writer_filter_admin_products_list( $query ) {
             }
             $query->set( 'meta_query', $meta_query );
         } else {
-            if ( ! isset( $_GET['meta_key'] ) || '_generated_by_gemini' !== $_GET['meta_key'] ) {
-                $meta_query = $query->get( 'meta_query', [] );
-                $meta_query[] = [
-                    'key'     => '_generated_by_gemini',
-                    'compare' => 'NOT EXISTS',
-                ];
-                $query->set( 'meta_query', $meta_query );
-            }
+            // "نمایش همه محصولات" انتخاب شده است، بنابراین هیچ فیلتری اعمال نمی‌شود.
         }
     }
 }
