@@ -281,16 +281,67 @@
             e.preventDefault();
             var mode = $(this).data('mode');
             var id = $(this).data('id');
-            var data = {
-                action: 'gemini_generate_product_content',
-                nonce: geminiAiWriterAdmin.generateProductContentNonce,
-                product_id: id,
-                mode: mode
-            };
 
-            $.post(geminiAiWriterAdmin.adminAjaxUrl, data).always(function(resp) {
-                $(document.body).trigger('gemini_product_generation_response', [resp]);
+            var $trigger = $('.gemini-generate-product[data-id="' + id + '"]');
+            var sku = $trigger.data('sku') || id;
+            var name = $trigger.data('name') || '';
+            var brand = $trigger.data('brand') || '';
+
+            $('#gemini-product-modal-overlay').remove();
+
+            var detailHtml = '<div id="gemini-product-detail-overlay" class="gemini-product-modal-overlay">' +
+                '<div id="gemini-product-detail-modal" class="gemini-product-modal">' +
+                '<form id="gemini-product-detail-form">' +
+                '<label>' + (geminiAiWriterAdmin.productNameLabel || 'نام محصول') + '<br><input type="text" name="product_name" value="' + name + '" class="regular-text" required></label>' +
+                '<label>' + (geminiAiWriterAdmin.brandNameLabel || 'برند') + '<br><input type="text" name="brand_name" value="' + brand + '" class="regular-text" required></label>' +
+                '<label>' + (geminiAiWriterAdmin.identifierLabel || 'شناسه/SKU') + '<br><input type="text" name="product_identifier" value="' + sku + '" class="regular-text"></label>' +
+                '<label>' + (geminiAiWriterAdmin.productKeywordsLabel || 'کلمه کلیدی محصول (اختیاری)') + '<br><input type="text" name="product_keywords" class="regular-text"></label>' +
+                '<label>' + (geminiAiWriterAdmin.siteNameLabel || 'نام سایت شما (اختیاری)') + '<br><input type="text" name="product_site_name" value="' + (geminiAiWriterAdmin.defaultSiteName || '') + '" class="regular-text"></label>' +
+                '<label>' + (geminiAiWriterAdmin.extraInstructionsLabel || 'دستورالعمل اضافی (اختیاری)') + '<br><textarea name="prompt_instructions" rows="3" class="large-text code"></textarea></label>' +
+                '<input type="hidden" name="gemini_content_type" value="product">' +
+                '<input type="hidden" name="gemini_generate_nonce" value="' + geminiAiWriterAdmin.generateContentNonce + '">' +
+                '<button type="submit" class="button button-primary gemini-product-detail-submit">' + (geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس') + '</button>' +
+                '<button class="gemini-product-close" type="button">×</button>' +
+                '</form></div></div>';
+
+            $('body').append(detailHtml);
+        });
+
+        $(document).on('submit', '#gemini-product-detail-form', function(e) {
+            e.preventDefault();
+            var $form = $(this);
+            var $btn = $form.find('.gemini-product-detail-submit');
+            var $feedback = $('#gemini-product-detail-feedback');
+            if (!$feedback.length) {
+                $feedback = $('<div id="gemini-product-detail-feedback" style="margin-top:10px;"></div>').appendTo($form);
+            }
+            $btn.prop('disabled', true).text(geminiAiWriterAdmin.processingText || 'در حال پردازش...');
+            $feedback.text(geminiAiWriterAdmin.processingText || 'در حال پردازش...').css('color','blue');
+
+            var formData = $form.serialize();
+            formData += '&action=gemini_generate_content';
+            formData += '&gemini_ai_provider=' + encodeURIComponent($('#gemini_ai_provider').val());
+            formData += '&gemini_google_model=' + encodeURIComponent($('#gemini_google_model').val());
+
+            $.post(geminiAiWriterAdmin.adminAjaxUrl, formData, function(response) {
+                if (response.success && response.edit_link) {
+                    window.location.href = response.edit_link;
+                } else {
+                    $feedback.text((geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + (response.message || geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته.')).css('color','red');
+                    $btn.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس');
+                }
+            }).fail(function(jqXHR, textStatus, errorThrown) {
+                $feedback.text((geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + errorThrown).css('color','red');
+                $btn.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس');
             });
+        });
+
+        $(document).on('click', '.gemini-product-close, #gemini-product-detail-overlay', function() {
+            $('#gemini-product-detail-overlay').remove();
+        });
+
+        $(document).on('click', '#gemini-product-detail-modal', function(e) {
+            e.stopPropagation();
         });
 
         $(document).on('gemini_product_generation_response', function(e, resp) {

@@ -177,7 +177,15 @@ add_action('manage_product_posts_custom_column', 'gemini_ai_writer_display_gener
  */
 function gemini_ai_writer_product_row_actions( $actions, $post ) {
     if ( 'product' === $post->post_type ) {
-        $link  = '<a href="#" class="gemini-generate-product" data-id="' . absint( $post->ID ) . '">';
+        $product    = wc_get_product( $post->ID );
+        $sku        = $product ? $product->get_sku() : '';
+        $brand_name = get_post_meta( $post->ID, '_gemini_brand_name', true );
+
+        $link  = '<a href="#" class="gemini-generate-product" ';
+        $link .= 'data-id="' . absint( $post->ID ) . '" ';
+        $link .= 'data-sku="' . esc_attr( $sku ) . '" ';
+        $link .= 'data-name="' . esc_attr( $post->post_title ) . '" ';
+        $link .= 'data-brand="' . esc_attr( $brand_name ) . '">';
         $link .= esc_html__( 'تولید یا بازنویسی با AI', 'gemini-ai-writer' ) . '</a>';
         $actions['gemini_generate_product'] = $link;
     }
