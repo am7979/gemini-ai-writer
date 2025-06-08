@@ -272,6 +272,8 @@ function gemini_ai_writer_ajax_generate_content() {
         } else {
             error_log(__( 'Warning: Parsedown library not found. Markdown to HTML conversion skipped.', 'gemini-ai-writer' ));
         }
+        // Sanitize generated HTML before saving
+        $html_content = wp_kses_post( $html_content );
 
         if ( $content_type === 'blog-category' ) {
             if ( $category_mode === 'existing' && $existing_category > 0 ) {
@@ -570,6 +572,8 @@ function gemini_ai_writer_ajax_generate_product_content() {
     } else {
         error_log( __( 'Warning: Parsedown library not found. Markdown to HTML conversion skipped.', 'gemini-ai-writer' ) );
     }
+    // Sanitize generated HTML before updating the product
+    $html_content = wp_kses_post( $html_content );
 
     $post_update = [
         'ID'           => $product_id,
