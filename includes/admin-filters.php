@@ -44,7 +44,6 @@ function gemini_ai_writer_add_generated_filter_dropdown_products() {
             <option value="not_generated" <?php selected( $current_filter, 'not_generated' ); ?>><?php _e( 'فقط محصولات عادی', 'gemini-ai-writer' ); ?></option>
         </select>
         <?php
-        echo '<p class="description">' . __( 'بعد از ساخت محصول با AI، قیمت و سایر ویژگی‌ها را به‌صورت دستی تکمیل کنید.', 'gemini-ai-writer' ) . '</p>';
     }
 }
 add_action( 'restrict_manage_posts', 'gemini_ai_writer_add_generated_filter_dropdown_products' );
