@@ -6,7 +6,7 @@
     $(document).ready(function() {
 
         if (geminiAiWriterAdmin && geminiAiWriterAdmin.debug) {
-            console.log('[Gemini AI Writer] admin script loaded');
+            console.log('[MohtavaKav] admin script loaded');
         }
 
         // --- منطق مدیریت فیلد API Key با AJAX ---
@@ -314,7 +314,7 @@
             e.preventDefault();
             var productId = $(this).data('id');
             if (geminiAiWriterAdmin && geminiAiWriterAdmin.debug) {
-                console.log('[Gemini AI Writer] .gemini-generate-product clicked', productId);
+                console.log('[MohtavaKav] .gemini-generate-product clicked', productId);
             }
 
             var modalHtml = '<div id="gemini-product-modal-overlay" class="gemini-product-modal-overlay">' +
@@ -345,7 +345,7 @@
             var mode = $(this).data('mode');
             var id = $(this).data('id');
             if (geminiAiWriterAdmin && geminiAiWriterAdmin.debug) {
-                console.log('[Gemini AI Writer] .gemini-product-action clicked', { mode: mode, id: id });
+                console.log('[MohtavaKav] .gemini-product-action clicked', { mode: mode, id: id });
             }
 
             $('#gemini-product-modal-overlay').remove();
@@ -416,7 +416,7 @@
             e.preventDefault();
             var $form = $(this);
             if (geminiAiWriterAdmin && geminiAiWriterAdmin.debug) {
-                console.log('[Gemini AI Writer] #gemini-product-detail-form submitted');
+                console.log('[MohtavaKav] #gemini-product-detail-form submitted');
             }
             var $btn = $form.find('.gemini-product-detail-submit');
             var $feedback = $('#gemini-product-detail-feedback');
@@ -491,7 +491,7 @@
                         alert(geminiAiWriterAdmin.copiedSuccessText || 'کپی شد!');
                     }, function(err) {
                         alert(geminiAiWriterAdmin.copiedFailedText || 'خطا در کپی.');
-                        console.error('[Gemini AI Writer] Async: Could not copy text: ', err);
+                        console.error('[MohtavaKav] Async: Could not copy text: ', err);
                     });
                 } else {
                     var $tempTextArea = $('<textarea>');
@@ -502,7 +502,7 @@
                         alert(geminiAiWriterAdmin.copiedSuccessText || 'کپی شد!');
                     } catch (err) {
                         alert(geminiAiWriterAdmin.copiedFailedText || 'خطا در کپی.');
-                        console.error('[Gemini AI Writer] Fallback: Oops, unable to copy', err);
+                        console.error('[MohtavaKav] Fallback: Oops, unable to copy', err);
                     }
                     $tempTextArea.remove();
                 }
@@ -518,7 +518,7 @@
         $generateForm.on('submit', function(e) {
             e.preventDefault();
             if (geminiAiWriterAdmin && geminiAiWriterAdmin.debug) {
-                console.log('[Gemini AI Writer] #gemini-generate-form submitted');
+                console.log('[MohtavaKav] #gemini-generate-form submitted');
             }
 
             var selectedType = $contentTypeDropdown.val();
@@ -625,7 +625,7 @@
                     $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس');
                 }
             }).fail(function(jqXHR, textStatus, errorThrown) {
-                console.error('[Gemini AI Writer] AJAX Generate Content failed:', textStatus, errorThrown, jqXHR);
+                console.error('[MohtavaKav] AJAX Generate Content failed:', textStatus, errorThrown, jqXHR);
                 $feedbackArea.text((geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + errorThrown).css('color', 'red');
                 $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس');
             });

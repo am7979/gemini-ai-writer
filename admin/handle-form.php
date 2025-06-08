@@ -31,7 +31,7 @@ function gemini_ai_writer_get_system_instruction_from_file( $content_type_slug )
         $instruction = file_get_contents( $file_path );
         return $instruction ? trim( $instruction ) : '';
     }
-    error_log( 'Gemini AI Writer: System instruction file not found for ' . $content_type_slug . ' at ' . $file_path );
+    error_log( 'MohtavaKav: System instruction file not found for ' . $content_type_slug . ' at ' . $file_path );
     return ''; // Return empty or a default fallback if file not found
 }
 

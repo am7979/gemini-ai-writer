@@ -1,6 +1,6 @@
-=== Gemini AI Writer ===
+=== محتواکاو (MohtavaKav) ===
 Contributors: (نام کاربری وردپرس.org شما، اگر در آینده به مخزن وردپرس اضافه می‌کنید)
-Donate Link: https://your-website.com/donate (اختیاری: لینک صفحه حمایت مالی شما)
+Donate Link: https://sinsatech.com/donate (اختیاری: لینک صفحه حمایت مالی شما)
 Tags: ai, artificial intelligence, content generation, content writer, wordpress, gemini api, google ai, blog post, product description, seo content, prompt engineering, writing assistant, draft, content creation, farsiyab
 Requires at least: 5.9
 Tested up to: 6.5.2
@@ -10,9 +10,11 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 // This should be the last line of the header.
 
 == Description ==
-**تولید محتوا با Gemini برای وردپرس (Gemini AI Writer)**
+**محتواکاو (MohtavaKav)**
 
-افزونه "Gemini AI Writer" ابزاری قدرتمند و کاربرپسند را در پیشخوان وردپرس فراهم می‌کند تا مدیران سایت، نویسندگان و بازاریابان محتوا بتوانند با بهره‌گیری از قابلیت‌های پیشرفته مدل‌های زبانی بزرگ گوگل (از طریق Gemini API)، محتوای متنی متنوع، با کیفیت و بهینه شده برای موتورهای جستجو تولید کنند.
+افزونه "MohtavaKav" ابزاری قدرتمند و کاربرپسند را در پیشخوان وردپرس فراهم می‌کند تا مدیران سایت، نویسندگان و بازاریابان محتوا بتوانند با بهره‌گیری از قابلیت‌های پیشرفته مدل‌های زبانی بزرگ گوگل (از طریق Gemini API)، محتوای متنی متنوع، با کیفیت و بهینه شده برای موتورهای جستجو تولید کنند.
+
+این افزونه توسط سین‌سا تِک توسعه یافته است.
 
 این محتوا می‌تواند شامل مقالات وبلاگ، توضیحات محصولات، توضیحات دسته‌بندی، محتوای برندینگ و پاراگراف‌های خاص باشد. تمامی محتوای تولید شده به صورت پیش‌نویس در بخش نوشته‌های استاندارد وردپرس ذخیره می‌شود؛ این امر به شما امکان می‌دهد تا از تمام قابلیت‌های ویرایشگر گوتنبرگ، متاباکس‌های افزونه‌های سئو (مانند Rank Math یا Yoast SEO) و سایر امکانات وردپرس برای تکمیل و انتشار آن استفاده کنید.
 
@@ -97,7 +99,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 == Upgrade Notice ==
 = 1.0.2 =
-این اولین انتشار پایدار افزونه "Gemini AI Writer" است. شامل ویژگی‌های اصلی تولید محتوا، مدیریت API Key، و بهبودهای UI و UX می‌شود. توصیه می‌شود همیشه از آخرین نسخه افزونه‌ها استفاده کنید.
+این اولین انتشار پایدار افزونه "MohtavaKav" است. شامل ویژگی‌های اصلی تولید محتوا، مدیریت API Key، و بهبودهای UI و UX می‌شود. توصیه می‌شود همیشه از آخرین نسخه افزونه‌ها استفاده کنید.
 
 == License ==
 This plugin is released under the GPLv2 or later. See the LICENSE file for the full license text.

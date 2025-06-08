@@ -1,11 +1,11 @@
 <?php
 /*
-Plugin Name: تولید محتوا با Gemini
-Plugin URI: https://your-website.com/plugins/gemini-content-generator
+Plugin Name: محتواکاو (MohtavaKav)
+Plugin URI: https://sinsatech.com/plugins/mohtavakav
 Description: این افزونه با استفاده از Gemini API برای شما محتوا تولید می‌کند و آن را به عنوان یک نوشته استاندارد وردپرس ذخیره می‌کند.
 Version: 1.0.2
-Author: نام شما یا شرکت شما
-Author URI: https://your-website.com
+Author: سین‌سا تِک
+Author URI: https://sinsatech.com
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: gemini-ai-writer
