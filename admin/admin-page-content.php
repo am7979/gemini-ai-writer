@@ -36,10 +36,10 @@ function gemini_ai_writer_render_settings_page() {
                     <!-- فیلد انتخاب ارائه‌دهنده هوش مصنوعی -->
                     <tr valign="top">
                         <th scope="row">
-                            <label for="gemini_ai_provider"><?php _e( 'ارائه‌دهنده هوش مصنوعی', 'gemini-ai-writer' ); ?></label>
+                            <label for="gemini_ai_provider_setting"><?php _e( 'ارائه‌دهنده هوش مصنوعی', 'gemini-ai-writer' ); ?></label>
                         </th>
                         <td>
-                            <select name="gemini_ai_provider" id="gemini_ai_provider">
+                            <select name="gemini_ai_provider_setting" id="gemini_ai_provider_setting">
                                 <option value="google">Google</option>
                                 <option value="coming-soon" disabled><?php _e( 'به زودی مدل‌های جدید اضافه می‌گردد', 'gemini-ai-writer' ); ?></option>
                             </select>
@@ -96,12 +96,12 @@ function gemini_ai_writer_render_settings_page() {
                         </td>
                     </tr>
                     <!-- فیلد انتخاب مدل‌های گوگل -->
-                    <tr valign="top" id="gemini-google-model-row">
+                    <tr valign="top" id="gemini-google-model-row-setting">
                         <th scope="row">
-                            <label for="gemini_google_model"><?php _e( 'مدل گوگل', 'gemini-ai-writer' ); ?></label>
+                            <label for="gemini_google_model_setting"><?php _e( 'مدل گوگل', 'gemini-ai-writer' ); ?></label>
                         </th>
                         <td>
-                            <select name="gemini_google_model" id="gemini_google_model">
+                            <select name="gemini_google_model_setting" id="gemini_google_model_setting">
                                 <option value="gemini-2.5-flash-preview-05-20">Gemini 2.5 Flash Preview 05-20</option>
                                 <option value="gemini-2.5-pro-preview-03-25">Gemini 2.5 Pro Experimental 03-25</option>
                                 <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
@@ -112,21 +112,21 @@ function gemini_ai_writer_render_settings_page() {
                     <!-- NEW: فیلد استفاده از اینترنت -->
                     <tr valign="top">
                         <th scope="row">
-                            <label for="gemini_internet_usage"><?php _e( 'استفاده از اینترنت (Google Search)', 'gemini-ai-writer' ); ?></label>
+                            <label for="gemini_internet_usage_setting"><?php _e( 'استفاده از اینترنت (Google Search)', 'gemini-ai-writer' ); ?></label>
                         </th>
                         <td>
                             <?php
                             // دریافت مقدار ذخیره شده (پیش‌فرض 'enabled' است)
                             $internet_usage_setting = get_option( 'gemini_ai_writer_internet_usage', 'enabled' );
                             ?>
-                            <select name="gemini_internet_usage" id="gemini_internet_usage">
+                            <select name="gemini_internet_usage_setting" id="gemini_internet_usage_setting">
                                 <option value="enabled" <?php selected( $internet_usage_setting, 'enabled' ); ?>><?php _e( 'فعال', 'gemini-ai-writer' ); ?></option>
                                 <option value="disabled" <?php selected( $internet_usage_setting, 'disabled' ); ?>><?php _e( 'غیرفعال', 'gemini-ai-writer' ); ?></option>
                             </select>
-                            <button type="button" class="button button-primary" id="gemini-save-internet-usage-btn">
+                            <button type="button" class="button button-primary" id="gemini-save-internet-usage-btn-setting">
                                 <?php _e( 'ذخیره', 'gemini-ai-writer' ); ?>
                             </button>
-                            <span id="gemini-internet-usage-status"></span>
+                            <span id="gemini-internet-usage-status-setting"></span>
                             <p class="description"><?php _e( 'فعال کردن این گزینه به Gemini اجازه می‌دهد برای تولید محتوا از Google Search استفاده کند.', 'gemini-ai-writer' ); ?></p>
                         </td>
                     </tr>
@@ -158,6 +158,47 @@ function gemini_ai_writer_render_settings_page() {
 
             <table class="form-table" role="presentation">
                 <tbody>
+                    <!-- فیلد انتخاب ارائه‌دهنده هوش مصنوعی -->
+                    <tr valign="top">
+                        <th scope="row">
+                            <label for="gemini_ai_provider"><?php _e( 'ارائه‌دهنده هوش مصنوعی', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <select name="gemini_ai_provider" id="gemini_ai_provider">
+                                <option value="google">Google</option>
+                                <option value="coming-soon" disabled><?php _e( 'به زودی مدل‌های جدید اضافه می‌گردد', 'gemini-ai-writer' ); ?></option>
+                            </select>
+                            <p class="description"><?php _e( 'ابتدا ارائه‌دهنده هوش مصنوعی را انتخاب کنید.', 'gemini-ai-writer' ); ?></p>
+                        </td>
+                    </tr>
+                    <!-- فیلد انتخاب مدل‌های گوگل -->
+                    <tr valign="top" id="gemini-google-model-row">
+                        <th scope="row">
+                            <label for="gemini_google_model"><?php _e( 'مدل گوگل', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <select name="gemini_google_model" id="gemini_google_model">
+                                <option value="gemini-2.5-flash-preview-05-20">Gemini 2.5 Flash Preview 05-20</option>
+                                <option value="gemini-2.5-pro-preview-03-25">Gemini 2.5 Pro Experimental 03-25</option>
+                                <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+                            </select>
+                            <p class="description"><?php _e( 'مدل مورد نظر از گوگل را انتخاب کنید.', 'gemini-ai-writer' ); ?></p>
+                        </td>
+                    </tr>
+                    <!-- فیلد استفاده از اینترنت برای این تولید -->
+                    <tr valign="top">
+                        <th scope="row">
+                            <label for="gemini_internet_usage"><?php _e( 'استفاده از اینترنت (Google Search)', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <?php $internet_usage_setting = get_option( 'gemini_ai_writer_internet_usage', 'enabled' ); ?>
+                            <select name="gemini_internet_usage" id="gemini_internet_usage">
+                                <option value="enabled" <?php selected( $internet_usage_setting, 'enabled' ); ?>><?php _e( 'فعال', 'gemini-ai-writer' ); ?></option>
+                                <option value="disabled" <?php selected( $internet_usage_setting, 'disabled' ); ?>><?php _e( 'غیرفعال', 'gemini-ai-writer' ); ?></option>
+                            </select>
+                            <p class="description"><?php _e( 'فعال کردن این گزینه به Gemini اجازه می‌دهد برای تولید محتوا از Google Search استفاده کند.', 'gemini-ai-writer' ); ?></p>
+                        </td>
+                    </tr>
                     <!-- فیلد انتخاب نوع محتوا (Dropdown) -->
                     <tr valign="top">
                         <th scope="row">

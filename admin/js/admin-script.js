@@ -75,9 +75,9 @@
         }
 
         // --- NEW: منطق مدیریت فیلد استفاده از اینترنت با AJAX ---
-        var $internetUsageDropdown = $('#gemini_internet_usage');
-        var $saveInternetButton = $('#gemini-save-internet-usage-btn');
-        var $internetUsageStatusSpan = $('#gemini-internet-usage-status');
+        var $internetUsageDropdown = $('#gemini_internet_usage_setting');
+        var $saveInternetButton = $('#gemini-save-internet-usage-btn-setting');
+        var $internetUsageStatusSpan = $('#gemini-internet-usage-status-setting');
 
         if ($saveInternetButton.length) {
             $saveInternetButton.on('click', function() {
