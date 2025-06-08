@@ -172,8 +172,10 @@
 
 
         // --- منطق ورودی کلمه کلیدی (برچسب‌ها) ---
-        $('.gemini-tag-input').each(function() {
-            var $input = $(this);
+        function initGeminiTagInput($input) {
+            if ($input.data('geminiTagsInit')) {
+                return;
+            }
             var $hiddenInput = $($input.data('target'));
             var $tagsDisplay = $hiddenInput.prev('.gemini-tags-display');
 
@@ -254,6 +256,11 @@
                     addTag(tag);
                 });
             }
+            $input.data('geminiTagsInit', true);
+        }
+
+        $('.gemini-tag-input').each(function() {
+            initGeminiTagInput($(this));
         });
 
         // --- Generate or rewrite WooCommerce product content ---
@@ -330,7 +337,9 @@
                 '<label>' + (geminiAiWriterAdmin.productNameLabel || 'نام محصول') + '<br><input type="text" name="product_name" value="' + name + '" class="regular-text" required></label>' +
                 '<label>' + (geminiAiWriterAdmin.brandNameLabel || 'برند') + '<br><input type="text" name="brand_name" value="' + brand + '" class="regular-text" required></label>' +
                 '<label>' + (geminiAiWriterAdmin.identifierLabel || 'شناسه/SKU') + '<br><input type="text" name="product_identifier" value="' + sku + '" class="regular-text"' + identifierReadonly + '></label>' +
-                '<label>' + (geminiAiWriterAdmin.productKeywordsLabel || 'کلمه کلیدی محصول (اختیاری)') + '<br><input type="text" name="product_keywords" class="regular-text"></label>' +
+                '<label>' + (geminiAiWriterAdmin.productKeywordsLabel || 'کلمه کلیدی محصول (اختیاری)') + '<br><input type="text" id="product_keyword_input_modal" class="regular-text gemini-tag-input" data-target="#product_keywords_hidden_modal"></label>' +
+                '<div class="gemini-tags-display" id="product_keywords_display_modal"></div>' +
+                '<input type="hidden" name="product_keywords" id="product_keywords_hidden_modal" value="" />' +
                 '<label>' + (geminiAiWriterAdmin.siteNameLabel || 'نام سایت شما(اختیاری)') + '<br><input type="text" name="product_site_name" value="' + (geminiAiWriterAdmin.defaultSiteName || '') + '" class="regular-text"></label>' +
                 '<label>' + (geminiAiWriterAdmin.aiProviderLabel || 'ارائه‌دهنده هوش مصنوعی') + '<br>' +
                     '<select name="gemini_ai_provider" id="gemini_ai_provider">' +
@@ -354,6 +363,7 @@
                 '</form></div></div>';
 
             $('body').append(detailHtml);
+            initGeminiTagInput($('#product_keyword_input_modal'));
         });
 
         $(document).on('submit', '#gemini-product-detail-form', function(e) {
