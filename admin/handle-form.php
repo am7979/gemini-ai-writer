@@ -166,6 +166,7 @@ function gemini_ai_writer_ajax_generate_content() {
             $brand_name = isset($_POST['brand_name']) ? sanitize_text_field(trim($_POST['brand_name'])) : '';
             $product_keywords_str = isset($_POST['product_keywords']) ? sanitize_text_field(trim($_POST['product_keywords'])) : '';
             $product_site_name = isset($_POST['product_site_name']) ? sanitize_text_field(trim($_POST['product_site_name'])) : '';
+            $product_identifier = isset($_POST['product_identifier']) ? sanitize_text_field(trim($_POST['product_identifier'])) : '';
              if (empty($product_name) || empty($brand_name)) { $validation_error = __( 'Please provide product name and brand.', 'gemini-ai-writer' ); break; }
             $user_request_prompt_details = "Product Name: {$product_name}\nBrand: {$brand_name}";
             if (!empty($product_keywords_str)) { $user_request_prompt_details .= "\nProduct Keywords/Features: {$product_keywords_str}"; }
@@ -175,6 +176,7 @@ function gemini_ai_writer_ajax_generate_content() {
             $meta_data_to_save['_gemini_brand_name'] = $brand_name;
             $meta_data_to_save['_gemini_product_keywords'] = $product_keywords_str;
             $meta_data_to_save['_gemini_product_site_name'] = $product_site_name;
+            $meta_data_to_save['_gemini_product_identifier'] = $product_identifier;
             break;
 
         case 'product-category':
@@ -301,6 +303,50 @@ function gemini_ai_writer_ajax_generate_content() {
                     $response['edit_link'] = get_edit_term_link( $cat_id, 'category', '' );
                     wp_send_json( $response );
                 }
+            }
+        } elseif ( $content_type === 'product' && class_exists( 'WooCommerce' ) ) {
+            $new_post_data = [
+                'post_title'   => wp_strip_all_tags( $generated_post_title ),
+                'post_content' => $html_content,
+                'post_status'  => 'draft',
+                'post_type'    => 'product',
+                'post_author'  => get_current_user_id(),
+            ];
+
+            $post_id = 0;
+            if ( ! empty( $product_identifier ) ) {
+                if ( is_numeric( $product_identifier ) ) {
+                    $post_id = absint( $product_identifier );
+                } else {
+                    $post_id = wc_get_product_id_by_sku( $product_identifier );
+                }
+            }
+
+            if ( $post_id ) {
+                $new_post_data['ID'] = $post_id;
+                $post_id = wp_update_post( $new_post_data, true );
+            } else {
+                $post_id = wp_insert_post( $new_post_data, true );
+                if ( ! is_wp_error( $post_id ) && ! empty( $product_identifier ) ) {
+                    update_post_meta( $post_id, '_sku', $product_identifier );
+                }
+            }
+
+            if ( is_wp_error( $post_id ) ) {
+                $response['message'] = __( 'Error saving generated content: ', 'gemini-ai-writer' ) . $post_id->get_error_message() ;
+                wp_send_json( $response );
+            } else {
+                update_post_meta( $post_id, '_generated_by_gemini', true );
+                update_post_meta( $post_id, '_gemini_content_type', $content_type );
+                foreach ( $meta_data_to_save as $meta_key => $meta_value ) {
+                    if ( ! empty( $meta_value ) || ( is_numeric( $meta_value ) && $meta_value === 0 ) ) {
+                        update_post_meta( $post_id, $meta_key, $meta_value );
+                    }
+                }
+                $response['success'] = true;
+                $response['message'] = __( 'Content generated and saved successfully.', 'gemini-ai-writer' );
+                $response['edit_link'] = get_edit_post_link( $post_id, 'raw' );
+                wp_send_json( $response );
             }
         } else {
             $new_post_data = [
