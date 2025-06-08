@@ -152,6 +152,7 @@ function gemini_ai_writer_render_settings_page() {
                             <label for="gemini_content_type"><?php _e( 'نوع محتوا', 'gemini-ai-writer' ); ?></label>
                         </th>
                         <td>
+                            <?php $woocommerce_active = class_exists( 'WooCommerce' ); ?>
                             <!-- فیلد required در اینجا برای اعتبارسنجی اولیه HTML5 مفید است -->
                             <select name="gemini_content_type" id="gemini_content_type" required>
                                 <option value=""><?php _e( 'انتخاب کنید...', 'gemini-ai-writer' ); ?></option>
@@ -170,8 +171,6 @@ function gemini_ai_writer_render_settings_page() {
                     </tr>
                 </tbody>
             </table>
-            <?php $woocommerce_active = class_exists('WooCommerce'); ?>
-
             <!-- بخش‌های داینامیک برای فیلدهای هر نوع محتوا -->
 
 
