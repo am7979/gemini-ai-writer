@@ -141,12 +141,22 @@ function gemini_ai_writer_ajax_generate_content() {
 
             $keywords_str = isset($_POST['blog_keywords']) ? sanitize_text_field(trim($_POST['blog_keywords'])) : '';
             $site_name = isset($_POST['site_name']) ? sanitize_text_field(trim($_POST['site_name'])) : '';
+            $category_mode = isset($_POST['blog_category_mode']) ? sanitize_text_field($_POST['blog_category_mode']) : 'new';
+            $category_name = isset($_POST['blog_category_name']) ? sanitize_text_field(trim($_POST['blog_category_name'])) : '';
+            $category_slug = isset($_POST['blog_category_slug']) ? sanitize_title(trim($_POST['blog_category_slug'])) : '';
+            $category_parent = isset($_POST['blog_category_parent']) ? intval($_POST['blog_category_parent']) : 0;
+            $existing_category = isset($_POST['existing_blog_category']) ? intval($_POST['existing_blog_category']) : 0;
             if (empty($keywords_str)) { $validation_error = __( 'Please provide keywords for this content type.', 'gemini-ai-writer' ); break; }
             $user_request_prompt_details = "Category Topic (based on keywords): {$keywords_str}";
             if (!empty($site_name)) { $user_request_prompt_details .= "\nTarget Website Name (for context): {$site_name}"; }
             $generated_post_title = __( 'AI Blog Category Draft', 'gemini-ai-writer' ) . ' - ' . $keywords_str;
             $meta_data_to_save['_gemini_keywords'] = $keywords_str;
             $meta_data_to_save['_gemini_site_name'] = $site_name;
+            $meta_data_to_save['_gemini_category_mode'] = $category_mode;
+            $meta_data_to_save['_gemini_category_name'] = $category_name;
+            $meta_data_to_save['_gemini_category_slug'] = $category_slug;
+            $meta_data_to_save['_gemini_category_parent'] = $category_parent;
+            $meta_data_to_save['_gemini_existing_category'] = $existing_category;
             break;
 
         case 'product':
@@ -261,35 +271,64 @@ function gemini_ai_writer_ajax_generate_content() {
             error_log(__( 'Warning: Parsedown library not found. Markdown to HTML conversion skipped.', 'gemini-ai-writer' ));
         }
 
-        $new_post_data = [
-            'post_title'   => wp_strip_all_tags( $generated_post_title ),
-            'post_content' => $html_content,
-            'post_status'  => 'draft',
-            'post_type'    => 'post',
-            'post_author'  => get_current_user_id(),
-        ];
-
-        $post_id = wp_insert_post( $new_post_data, true );
-
-        if ( is_wp_error( $post_id ) ) {
-            $response['message'] = __( 'Error saving generated content: ', 'gemini-ai-writer' ) . $post_id->get_error_message() ;
-            wp_send_json( $response );
-        } else {
-            update_post_meta( $post_id, '_generated_by_gemini', true );
-            update_post_meta( $post_id, '_gemini_content_type', $content_type );
-            foreach ($meta_data_to_save as $meta_key => $meta_value) {
-                 if (!empty($meta_value) || (is_numeric($meta_value) && $meta_value === 0) ) {
-                     update_post_meta( $post_id, $meta_key, $meta_value );
-                 }
+        if ( $content_type === 'blog-category' ) {
+            if ( $category_mode === 'existing' && $existing_category > 0 ) {
+                $term_result = wp_update_term( $existing_category, 'category', [ 'description' => $html_content ] );
+                if ( is_wp_error( $term_result ) ) {
+                    $response['message'] = __( 'Error updating category: ', 'gemini-ai-writer' ) . $term_result->get_error_message();
+                    wp_send_json( $response );
+                } else {
+                    $response['success'] = true;
+                    $response['message'] = __( 'Category updated successfully.', 'gemini-ai-writer' );
+                    $response['edit_link'] = get_edit_term_link( $existing_category, 'category', '' );
+                    wp_send_json( $response );
+                }
+            } else {
+                $args = [
+                    'cat_name' => $category_name,
+                    'category_description' => $html_content,
+                    'category_nicename' => $category_slug,
+                    'category_parent' => $category_parent,
+                ];
+                $cat_id = wp_insert_category( $args );
+                if ( is_wp_error( $cat_id ) || empty( $cat_id ) ) {
+                    $message = is_wp_error( $cat_id ) ? $cat_id->get_error_message() : __( 'Unknown error creating category.', 'gemini-ai-writer' );
+                    $response['message'] = __( 'Error creating category: ', 'gemini-ai-writer' ) . $message;
+                    wp_send_json( $response );
+                } else {
+                    $response['success'] = true;
+                    $response['message'] = __( 'Category created successfully.', 'gemini-ai-writer' );
+                    $response['edit_link'] = get_edit_term_link( $cat_id, 'category', '' );
+                    wp_send_json( $response );
+                }
             }
-            // Optionally save full prompts for debugging
-            // update_post_meta( $post_id, '_gemini_system_instruction_sent', $system_instruction );
-            // update_post_meta( $post_id, '_gemini_user_request_sent', $user_request_prompt );
+        } else {
+            $new_post_data = [
+                'post_title'   => wp_strip_all_tags( $generated_post_title ),
+                'post_content' => $html_content,
+                'post_status'  => 'draft',
+                'post_type'    => 'post',
+                'post_author'  => get_current_user_id(),
+            ];
 
-            $response['success'] = true;
-            $response['message'] = __( 'Content generated and saved successfully.', 'gemini-ai-writer' );
-            $response['edit_link'] = get_edit_post_link( $post_id, 'raw' );
-            wp_send_json( $response );
+            $post_id = wp_insert_post( $new_post_data, true );
+
+            if ( is_wp_error( $post_id ) ) {
+                $response['message'] = __( 'Error saving generated content: ', 'gemini-ai-writer' ) . $post_id->get_error_message() ;
+                wp_send_json( $response );
+            } else {
+                update_post_meta( $post_id, '_generated_by_gemini', true );
+                update_post_meta( $post_id, '_gemini_content_type', $content_type );
+                foreach ($meta_data_to_save as $meta_key => $meta_value) {
+                     if (!empty($meta_value) || (is_numeric($meta_value) && $meta_value === 0) ) {
+                         update_post_meta( $post_id, $meta_key, $meta_value );
+                     }
+                }
+                $response['success'] = true;
+                $response['message'] = __( 'Content generated and saved successfully.', 'gemini-ai-writer' );
+                $response['edit_link'] = get_edit_post_link( $post_id, 'raw' );
+                wp_send_json( $response );
+            }
         }
     }
 }

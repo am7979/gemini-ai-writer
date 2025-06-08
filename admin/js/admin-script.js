@@ -116,6 +116,10 @@
         // --- منطق نمایش/پنهان کردن فیلدهای فرم بر اساس نوع محتوا ---
         var $contentTypeDropdown = $('#gemini_content_type');
         var $allFieldSections = $('.gemini-content-fields');
+        var $blogCategoryOptions = $('#gemini-fields-blog-category-extra');
+        var $blogCategoryMode = $('#blog_category_mode');
+        var $blogCatNewFields = $('.gemini-cat-new');
+        var $blogCatExistingField = $('.gemini-cat-existing');
 
         function showRelevantFields() {
             var selectedType = $contentTypeDropdown.val();
@@ -123,6 +127,11 @@
 
             if (selectedType === 'blog-post' || selectedType === 'blog-category' || selectedType === 'product-category') {
                 $('#gemini-fields-blog-like').show();
+                if (selectedType === 'blog-category') {
+                    $blogCategoryOptions.show();
+                } else {
+                    $blogCategoryOptions.hide();
+                }
             } else if (selectedType === 'product') {
                 $('#gemini-fields-product').show();
             } else if (selectedType === 'brand-content') {
@@ -134,6 +143,20 @@
         if ($contentTypeDropdown.length) {
              showRelevantFields();
              $contentTypeDropdown.on('change', showRelevantFields);
+        }
+
+        function toggleBlogCategoryAction() {
+            if ($blogCategoryMode.val() === 'existing') {
+                $blogCatExistingField.show();
+                $blogCatNewFields.hide();
+            } else {
+                $blogCatNewFields.show();
+                $blogCatExistingField.hide();
+            }
+        }
+        if ($blogCategoryMode.length) {
+            toggleBlogCategoryAction();
+            $blogCategoryMode.on('change', toggleBlogCategoryAction);
         }
 
 
@@ -290,6 +313,20 @@
                     if ($('#blog_keywords_hidden').val().trim() === '') {
                         errorMessage = (geminiAiWriterAdmin.validationErrorText || 'خطای ورودی:') + ' ' + (geminiAiWriterAdmin.keywordsRequiredText || 'لطفا کلمه کلیدی را برای این نوع محتوا وارد کنید.');
                         isValid = false;
+                    }
+                    if (isValid && selectedType === 'blog-category') {
+                        if ($('#blog_category_mode').val() === 'new') {
+                            if ($('#blog_category_name').val().trim() === '') {
+                                errorMessage = (geminiAiWriterAdmin.validationErrorText || 'خطای ورودی:') + ' ' + (geminiAiWriterAdmin.categoryNameRequiredText || 'لطفا نام دسته را وارد کنید.');
+                                isValid = false;
+                            }
+                        } else {
+                            var exVal = $('#existing_blog_category').val();
+                            if (!exVal || exVal === '0') {
+                                errorMessage = (geminiAiWriterAdmin.validationErrorText || 'خطای ورودی:') + ' ' + (geminiAiWriterAdmin.existingCategoryRequiredText || 'لطفا یک دسته موجود را انتخاب کنید.');
+                                isValid = false;
+                            }
+                        }
                     }
                 } else if (selectedType === 'product') {
                     if ($('#product_name').val().trim() === '' || $('#brand_name').val().trim() === '') {
