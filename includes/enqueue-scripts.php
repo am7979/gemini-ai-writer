@@ -19,8 +19,22 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
     // صفحه فهرست محصولات ووکامرس
     $is_product_list_page = ( 'edit.php' === $hook_suffix && isset( $_GET['post_type'] ) && 'product' === $_GET['post_type'] );
 
+    // صفحه ویرایش یک محصول یا افزودن محصول جدید
+    $is_product_single_page = (
+        (
+            'post.php' === $hook_suffix &&
+            isset( $_GET['post'] ) &&
+            'product' === get_post_type( absint( $_GET['post'] ) )
+        ) ||
+        (
+            'post-new.php' === $hook_suffix &&
+            isset( $_GET['post_type'] ) &&
+            'product' === $_GET['post_type']
+        )
+    );
+
     // اگر در هیچ یک از صفحات هدف نبودیم، فایل‌ها را بارگذاری نکن
-    if ( ! $is_generate_page && ! $is_product_list_page ) {
+    if ( ! $is_generate_page && ! $is_product_list_page && ! $is_product_single_page ) {
         if ( defined( 'GEMINI_AI_WRITER_DEBUG' ) && GEMINI_AI_WRITER_DEBUG ) {
             error_log( 'Gemini AI Writer: scripts skipped on page ' . $hook_suffix );
             if ( current_user_can( 'manage_options' ) ) {
