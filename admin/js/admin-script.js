@@ -291,7 +291,15 @@
             $.post(geminiAiWriterAdmin.adminAjaxUrl, data).always(function(resp) {
                 $(document.body).trigger('gemini_product_generation_response', [resp]);
             });
+        });
 
+        $(document).on('gemini_product_generation_response', function(e, resp) {
+            if (resp && resp.message) {
+                alert(resp.message);
+            }
+            if (resp && resp.success && resp.edit_link) {
+                window.location.href = resp.edit_link;
+            }
             $('#gemini-product-modal-overlay').remove();
         });
 
