@@ -1,6 +1,6 @@
-# Gemini AI Writer
+# MohtavaKav
 
-Gemini AI Writer is a WordPress plugin that lets you generate draft content directly from your dashboard using Google's Gemini API. Generated text is stored as a standard draft post so you can review and edit it before publishing.
+MohtavaKav is a WordPress plugin by [Sinsatech](https://sinsatech.com) that lets you generate draft content directly from your dashboard using Google's Gemini API. Generated text is stored as a standard draft post so you can review and edit it before publishing.
 
 ## Features
 
@@ -46,7 +46,7 @@ Set the constant `GEMINI_AI_WRITER_DEBUG` to `true` to enable verbose logs. Admi
 define( 'GEMINI_AI_WRITER_DEBUG', true );
 ```
 
-2. Reload the admin page and open your browser's developer tools console. All debug messages are prefixed with `[Gemini AI Writer]` so you can easily tell them apart from logs created by other plugins.
+2. Reload the admin page and open your browser's developer tools console. All debug messages are prefixed with `[MohtavaKav]` so you can easily tell them apart from logs created by other plugins.
 
 ## Third-party libraries
 
@@ -54,4 +54,4 @@ This plugin bundles [Parsedown](https://github.com/erusev/parsedown) for convert
 
 ## License
 
-Gemini AI Writer is released under the [GPLv2 or later](LICENSE).
+MohtavaKav is released under the [GPLv2 or later](LICENSE).
