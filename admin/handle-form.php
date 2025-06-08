@@ -450,3 +450,33 @@ function gemini_ai_writer_ajax_save_api_key() {
      wp_send_json( $response );
 }
 add_action( 'wp_ajax_gemini_save_api_key', 'gemini_ai_writer_ajax_save_api_key' );
+
+/**
+ * AJAX handler to generate or rewrite product content.
+ */
+function gemini_ai_writer_ajax_generate_product_content() {
+    $response = [
+        'success' => false,
+        'data'    => __( 'Unknown error.', 'gemini-ai-writer' ),
+    ];
+
+    if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'gemini_generate_product_content' ) ) {
+        $response['data'] = __( 'Security error! Invalid Nonce.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    if ( ! current_user_can( 'manage_options' ) ) {
+        $response['data'] = __( 'You do not have permission to perform this action.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    $product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
+    $mode       = isset( $_POST['mode'] ) ? sanitize_text_field( $_POST['mode'] ) : '';
+
+    // Placeholder: actual generation or rewrite logic should be implemented here.
+
+    $response['success'] = true;
+    $response['data']    = __( 'Processing started.', 'gemini-ai-writer' );
+    wp_send_json( $response );
+}
+add_action( 'wp_ajax_gemini_generate_product_content', 'gemini_ai_writer_ajax_generate_product_content' );

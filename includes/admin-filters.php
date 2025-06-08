@@ -168,4 +168,22 @@ function gemini_ai_writer_display_generated_column($column, $post_id) {
 add_action('manage_post_posts_custom_column', 'gemini_ai_writer_display_generated_column', 10, 2);
 add_action('manage_product_posts_custom_column', 'gemini_ai_writer_display_generated_column', 10, 2);
 
+/**
+ * Add custom "Generate with AI" action link to WooCommerce products list.
+ *
+ * @param array   $actions Existing row actions.
+ * @param WP_Post $post    Current post object.
+ *
+ * @return array Modified actions array.
+ */
+function gemini_ai_writer_product_row_actions( $actions, $post ) {
+    if ( 'product' === $post->post_type ) {
+        $link  = '<a href="#" class="gemini-generate-product" data-id="' . absint( $post->ID ) . '">';
+        $link .= esc_html__( 'تولید یا بازنویسی با AI', 'gemini-ai-writer' ) . '</a>';
+        $actions['gemini_generate_product'] = $link;
+    }
+    return $actions;
+}
+add_filter( 'post_row_actions', 'gemini_ai_writer_product_row_actions', 10, 2 );
+
 ?>

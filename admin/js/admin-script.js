@@ -252,6 +252,48 @@
             }
         });
 
+        // --- Generate or rewrite WooCommerce product content ---
+        $(document).on('click', '.gemini-generate-product', function(e) {
+            e.preventDefault();
+            var productId = $(this).data('id');
+
+            var modalHtml = '<div id="gemini-product-modal-overlay" class="gemini-product-modal-overlay">' +
+                '<div id="gemini-product-modal" class="gemini-product-modal">' +
+                '<p>' + (geminiAiWriterAdmin.chooseProductActionText || 'یک گزینه را انتخاب کنید:') + '</p>' +
+                '<button class="gemini-product-action" data-mode="new" data-id="' + productId + '">' + (geminiAiWriterAdmin.newContentText || 'تولید محتوای جدید') + '</button>' +
+                '<button class="gemini-product-action" data-mode="rewrite" data-id="' + productId + '">' + (geminiAiWriterAdmin.rewriteContentText || 'بازنویسی محتوای فعلی') + '</button>' +
+                '<button class="gemini-product-close" type="button">×</button>' +
+                '</div></div>';
+
+            $('body').append(modalHtml);
+        });
+
+        $(document).on('click', '.gemini-product-close, #gemini-product-modal-overlay', function() {
+            $('#gemini-product-modal-overlay').remove();
+        });
+
+        $(document).on('click', '#gemini-product-modal', function(e) {
+            e.stopPropagation();
+        });
+
+        $(document).on('click', '.gemini-product-action', function(e) {
+            e.preventDefault();
+            var mode = $(this).data('mode');
+            var id = $(this).data('id');
+            var data = {
+                action: 'gemini_generate_product_content',
+                nonce: geminiAiWriterAdmin.generateProductContentNonce,
+                product_id: id,
+                mode: mode
+            };
+
+            $.post(geminiAiWriterAdmin.adminAjaxUrl, data).always(function(resp) {
+                $(document.body).trigger('gemini_product_generation_response', [resp]);
+            });
+
+            $('#gemini-product-modal-overlay').remove();
+        });
+
 
         // --- جلوگیری از ارسال فرم با Enter وقتی فوکوس روی فیلد تگ است ---
         $('#gemini-generate-form').on('keydown', '.gemini-tag-input', function(e) {
