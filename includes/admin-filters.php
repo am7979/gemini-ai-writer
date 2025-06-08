@@ -196,8 +196,11 @@ function gemini_ai_writer_product_row_actions( $actions, $post ) {
     return $actions;
 }
 
-if ( class_exists( 'WooCommerce' ) || function_exists( 'wc_get_product' ) ) {
-    add_filter( 'post_row_actions', 'gemini_ai_writer_product_row_actions', 10, 2 );
+function gemini_ai_writer_maybe_add_product_row_actions() {
+    if ( class_exists( 'WooCommerce' ) || function_exists( 'wc_get_product' ) ) {
+        add_filter( 'post_row_actions', 'gemini_ai_writer_product_row_actions', 10, 2 );
+    }
 }
+add_action( 'admin_init', 'gemini_ai_writer_maybe_add_product_row_actions' );
 
 ?>
