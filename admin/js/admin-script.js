@@ -42,6 +42,9 @@
 
         if ($saveButton.length) {
             $saveButton.on('click', function() {
+                if (!$apiKeyInput.length) {
+                    return;
+                }
                 var apiKey = $apiKeyInput.val().trim();
                 if (apiKey === '') {
                     $statusSpan.text(geminiAiWriterAdmin.apiKeyEmptyText || 'کلید API نمی‌تواند خالی باشد.').css('color', 'red');
@@ -589,7 +592,11 @@
             }
 
             // 3. چک کردن API Key
-            if (isValid && ($apiKeyInput.val().trim() === '' || !$apiKeyInput.prop('readonly'))) {
+            if (
+                isValid &&
+                $apiKeyInput.length &&
+                ($apiKeyInput.val().trim() === '' || !$apiKeyInput.prop('readonly'))
+            ) {
                 errorMessage = (geminiAiWriterAdmin.validationErrorText || 'خطای ورودی:') + ' ' + (geminiAiWriterAdmin.apiKeyRequiredText || 'لطفا کلید API Gemini را ابتدا ذخیره کنید.');
                 isValid = false;
             }
