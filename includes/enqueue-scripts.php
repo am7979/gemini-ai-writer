@@ -12,9 +12,20 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
 
-    // hook_suffix برای زیرمنوی "محتوای جدید با AI".
+    // hook_suffix برای صفحات افزونه
     $target_hook_suffix_for_generate_page = 'posts_page_gemini-ai-writer-generate';
-    $is_generate_page = ( $target_hook_suffix_for_generate_page === $hook_suffix );
+    $target_hook_suffix_for_main_page     = 'toplevel_page_gemini-ai-writer';
+    $target_hook_suffix_for_product_page  = 'product_page_gemini-ai-writer-product';
+
+    $is_generate_page = in_array(
+        $hook_suffix,
+        [
+            $target_hook_suffix_for_generate_page,
+            $target_hook_suffix_for_main_page,
+            $target_hook_suffix_for_product_page,
+        ],
+        true
+    );
 
     // صفحه فهرست محصولات ووکامرس
     $is_product_list_page = ( 'edit.php' === $hook_suffix && isset( $_GET['post_type'] ) && 'product' === $_GET['post_type'] );
@@ -46,6 +57,11 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             }
         }
         return;
+    }
+
+    // برای نمایش ادیتور در صفحات تولید محتوا
+    if ( $is_generate_page ) {
+        wp_enqueue_editor();
     }
 
     // بارگذاری CSS ادمین

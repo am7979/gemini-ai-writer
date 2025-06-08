@@ -753,3 +753,7 @@ msgstr ""
 #: admin/admin-page-content.php:382 admin/admin-page-content.php:401
 msgid "Brand taxonomy not found."
 msgstr ""
+
+#: admin/handle-form.php
+msgid "Paragraph generated successfully."
+msgstr ""

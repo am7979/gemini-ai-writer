@@ -613,12 +613,26 @@
 
             $.post(geminiAiWriterAdmin.adminAjaxUrl, formData, function(response) {
                 if (response.success) {
-                    $feedbackArea.text(geminiAiWriterAdmin.redirectingText || 'موفقیت! در حال انتقال...').css('color', 'green');
-                    if (response.edit_link) {
-                        window.location.href = response.edit_link;
-                    } else {
-                        $feedbackArea.text((geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + (geminiAiWriterAdmin.noEditLinkText || 'لینک ویرایش دریافت نشد.')).css('color', 'red');
+                    if (response.content_html) {
+                        $feedbackArea.text('موفقیت!').css('color', 'green');
+                        var $area = $('#generated-content-area');
+                        var $textarea = $('<textarea id="gemini-generated-editor"></textarea>');
+                        $area.html($textarea);
+                        $textarea.val(response.content_html);
+                        if (window.wp && wp.editor && wp.editor.initialize) {
+                            wp.editor.initialize('gemini-generated-editor', { tinymce: true, quicktags: true });
+                        } else if (typeof tinymce !== 'undefined') {
+                            tinymce.init({ selector: '#gemini-generated-editor' });
+                        }
                         $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس');
+                    } else {
+                        $feedbackArea.text(geminiAiWriterAdmin.redirectingText || 'موفقیت! در حال انتقال...').css('color', 'green');
+                        if (response.edit_link) {
+                            window.location.href = response.edit_link;
+                        } else {
+                            $feedbackArea.text((geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + (geminiAiWriterAdmin.noEditLinkText || 'لینک ویرایش دریافت نشد.')).css('color', 'red');
+                            $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس');
+                        }
                     }
                 } else {
                     $feedbackArea.text((geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + (response.message || (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته.'))).css('color', 'red');
