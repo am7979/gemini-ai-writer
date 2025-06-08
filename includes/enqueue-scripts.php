@@ -71,6 +71,7 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             'generateContentNonce' => wp_create_nonce( 'gemini_generate_action' ),
             'generateProductContentNonce' => wp_create_nonce( 'gemini_generate_product_content' ),
             'processingText'        => __( 'در حال پردازش...', 'gemini-ai-writer' ),
+            'defaultSiteName'      => get_bloginfo( 'name' ),
             // 'sendingToApiText'      => __( 'در حال ارسال به Gemini API...', 'gemini-ai-writer' ), // اختیاری، اگر در JS استفاده شود
             'redirectingText'       => __( 'موفقیت! در حال انتقال به صفحه ویرایش...', 'gemini-ai-writer' ),
             'processingErrorText'   => __( 'خطا در پردازش:', 'gemini-ai-writer' ),
