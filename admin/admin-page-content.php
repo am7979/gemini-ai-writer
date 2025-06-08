@@ -189,7 +189,61 @@ function gemini_ai_writer_render_settings_page() {
                      <tr valign="top"><th scope="row"><label for="site_name"><?php _e( 'نام سایت شما (اختیاری)', 'gemini-ai-writer' ); ?></label></th><td>
                          <input type="text" id="site_name" name="site_name" value="<?php echo esc_attr( get_bloginfo('name') ); // نمایش نام سایت پیش‌فرض ?>" size="50" class="regular-text" />
                          <p class="description"><?php _e( 'نام سایت شما ممکن است برای شخصی‌سازی محتوا مفید باشد.', 'gemini-ai-writer' ); ?></p></td></tr>
-                 </tbody></table>
+                </tbody></table>
+            </div>
+
+            <!-- گزینه‌های اضافی برای نوع محتوا: دسته‌بندی بلاگ -->
+            <div id="gemini-fields-blog-category-extra" class="gemini-content-fields" style="display:none;">
+                <table class="form-table" role="presentation"><tbody>
+                    <tr valign="top">
+                        <th scope="row"><label for="blog_category_mode"><?php _e( 'عملیات دسته‌بندی', 'gemini-ai-writer' ); ?></label></th>
+                        <td>
+                            <select name="blog_category_mode" id="blog_category_mode">
+                                <option value="new"><?php _e( 'ایجاد دسته جدید', 'gemini-ai-writer' ); ?></option>
+                                <option value="existing"><?php _e( 'افزودن به دسته‌های موجود', 'gemini-ai-writer' ); ?></option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr valign="top" class="gemini-cat-new">
+                        <th scope="row"><label for="blog_category_name"><?php _e( 'نام دسته جدید', 'gemini-ai-writer' ); ?></label></th>
+                        <td><input type="text" id="blog_category_name" name="blog_category_name" value="" class="regular-text" /></td>
+                    </tr>
+                    <tr valign="top" class="gemini-cat-new">
+                        <th scope="row"><label for="blog_category_slug"><?php _e( 'نامک (اختیاری)', 'gemini-ai-writer' ); ?></label></th>
+                        <td><input type="text" id="blog_category_slug" name="blog_category_slug" value="" class="regular-text" /></td>
+                    </tr>
+                    <tr valign="top" class="gemini-cat-new">
+                        <th scope="row"><label for="blog_category_parent"><?php _e( 'دسته مادر', 'gemini-ai-writer' ); ?></label></th>
+                        <td>
+                            <?php
+                            wp_dropdown_categories([
+                                'taxonomy' => 'category',
+                                'hide_empty' => false,
+                                'name' => 'blog_category_parent',
+                                'id'   => 'blog_category_parent',
+                                'orderby' => 'name',
+                                'show_option_none' => __( 'هیچ کدام', 'gemini-ai-writer' ),
+                                'option_none_value' => '0',
+                            ]);
+                            ?>
+                        </td>
+                    </tr>
+                    <tr valign="top" class="gemini-cat-existing">
+                        <th scope="row"><label for="existing_blog_category"><?php _e( 'انتخاب دسته موجود', 'gemini-ai-writer' ); ?></label></th>
+                        <td>
+                            <?php
+                            wp_dropdown_categories([
+                                'taxonomy' => 'category',
+                                'hide_empty' => false,
+                                'name' => 'existing_blog_category',
+                                'id'   => 'existing_blog_category',
+                                'orderby' => 'name',
+                                'show_option_none' => __( 'انتخاب کنید...', 'gemini-ai-writer' ),
+                            ]);
+                            ?>
+                        </td>
+                    </tr>
+                </tbody></table>
             </div>
 
             <!-- فیلدهای مربوط به محصول -->

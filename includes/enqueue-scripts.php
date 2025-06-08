@@ -79,6 +79,8 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             'productNameBrandRequiredText' => __( 'لطفا نام محصول و برند را وارد کنید.', 'gemini-ai-writer' ),
             'brandNameRequiredText'     => __( 'لطفا نام برند را وارد کنید.', 'gemini-ai-writer' ),
             'paragraphTitleRequiredText' => __( 'لطفا عنوان یا موضوع پاراگراف را وارد کنید.', 'gemini-ai-writer' ),
+            'categoryNameRequiredText'  => __( 'لطفا نام دسته را وارد کنید.', 'gemini-ai-writer' ),
+            'existingCategoryRequiredText' => __( 'لطفا یک دسته موجود را انتخاب کنید.', 'gemini-ai-writer' ),
             'apiKeyRequiredText'        => __( 'لطفا کلید API Gemini را ابتدا ذخیره کنید.', 'gemini-ai-writer' ),
 
             // --- پیام‌های خطای دیگر ---
