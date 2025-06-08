@@ -456,27 +456,145 @@ add_action( 'wp_ajax_gemini_save_api_key', 'gemini_ai_writer_ajax_save_api_key' 
  */
 function gemini_ai_writer_ajax_generate_product_content() {
     $response = [
-        'success' => false,
-        'data'    => __( 'Unknown error.', 'gemini-ai-writer' ),
+        'success'   => false,
+        'message'   => __( 'Unknown error.', 'gemini-ai-writer' ),
+        'edit_link' => '',
     ];
 
     if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'gemini_generate_product_content' ) ) {
-        $response['data'] = __( 'Security error! Invalid Nonce.', 'gemini-ai-writer' );
+        $response['message'] = __( 'Security error! Invalid Nonce.', 'gemini-ai-writer' );
         wp_send_json( $response );
     }
 
     if ( ! current_user_can( 'manage_options' ) ) {
-        $response['data'] = __( 'You do not have permission to perform this action.', 'gemini-ai-writer' );
+        $response['message'] = __( 'You do not have permission to perform this action.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    if ( ! class_exists( 'WooCommerce' ) ) {
+        $response['message'] = __( 'WooCommerce is required for this action.', 'gemini-ai-writer' );
         wp_send_json( $response );
     }
 
     $product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
-    $mode       = isset( $_POST['mode'] ) ? sanitize_text_field( $_POST['mode'] ) : '';
+    $mode       = isset( $_POST['mode'] ) ? sanitize_text_field( $_POST['mode'] ) : 'new';
 
-    // Placeholder: actual generation or rewrite logic should be implemented here.
+    if ( ! $product_id ) {
+        $response['message'] = __( 'Invalid product ID.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
 
-    $response['success'] = true;
-    $response['data']    = __( 'Processing started.', 'gemini-ai-writer' );
+    $product = wc_get_product( $product_id );
+    if ( ! $product ) {
+        $response['message'] = __( 'Product not found.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    $encrypted_api_key = get_option( 'gemini_ai_writer_api_key', '' );
+    $api_key = $encrypted_api_key ? gemini_ai_writer_decrypt( $encrypted_api_key ) : '';
+    if ( empty( $api_key ) ) {
+        $response['message'] = __( 'Please save your Gemini API Key first.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    $google_model           = 'gemini-2.0-flash';
+    $internet_usage_setting = get_option( 'gemini_ai_writer_internet_usage', 'enabled' );
+
+    $product_name        = get_post_meta( $product_id, '_gemini_product_name', true );
+    $brand_name          = get_post_meta( $product_id, '_gemini_brand_name', true );
+    $product_keywords    = get_post_meta( $product_id, '_gemini_product_keywords', true );
+    $product_site_name   = get_post_meta( $product_id, '_gemini_product_site_name', true );
+    $product_identifier  = $product->get_sku();
+
+    if ( empty( $product_name ) ) {
+        $product_name = $product->get_name();
+    }
+
+    if ( empty( $product_site_name ) ) {
+        $product_site_name = get_bloginfo( 'name' );
+    }
+
+    $meta_data_to_save = [
+        '_gemini_product_name'       => $product_name,
+        '_gemini_brand_name'        => $brand_name,
+        '_gemini_product_keywords'  => $product_keywords,
+        '_gemini_product_site_name' => $product_site_name,
+        '_gemini_product_identifier' => $product_identifier,
+    ];
+
+    $system_instruction = gemini_ai_writer_get_system_instruction_from_file( 'product' );
+    if ( empty( $system_instruction ) ) {
+        $response['message'] = __( 'System instruction for product is missing or empty.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    if ( 'rewrite' === $mode ) {
+        $prompt_goal_for_user_request = __( 'Rewrite the following product description based on the provided details.', 'gemini-ai-writer' );
+        $existing_description        = strip_tags( $product->get_description() );
+    } else {
+        $prompt_goal_for_user_request = __( 'Generate a complete and compelling product description based on the following details.', 'gemini-ai-writer' );
+        $existing_description        = '';
+    }
+
+    $user_request_prompt_details = "Product Name: {$product_name}";
+    if ( ! empty( $brand_name ) ) {
+        $user_request_prompt_details .= "\nBrand: {$brand_name}";
+    }
+    if ( ! empty( $product_keywords ) ) {
+        $user_request_prompt_details .= "\nProduct Keywords/Features: {$product_keywords}";
+    }
+    if ( ! empty( $product_site_name ) ) {
+        $user_request_prompt_details .= "\nTarget Website Name (for context): {$product_site_name}";
+    }
+    if ( ! empty( $existing_description ) ) {
+        $user_request_prompt_details .= "\nExisting Description: {$existing_description}";
+    }
+
+    $user_request_prompt = $prompt_goal_for_user_request . "\n\n" . "Details:\n" . $user_request_prompt_details;
+
+    $markdown_content_from_api = gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request_prompt, $internet_usage_setting, $google_model );
+
+    if ( is_wp_error( $markdown_content_from_api ) ) {
+        $response['message'] = $markdown_content_from_api->get_error_message();
+        $error_data = $markdown_content_from_api->get_error_data();
+        if ( is_array( $error_data ) && isset( $error_data['debug_response_body'] ) ) {
+            error_log( 'Gemini API Error - Full Response Body: ' . $error_data['debug_response_body'] );
+        }
+        wp_send_json( $response );
+    }
+
+    $html_content = $markdown_content_from_api;
+    if ( class_exists( 'Parsedown' ) ) {
+        $Parsedown    = new Parsedown();
+        $html_content = $Parsedown->text( $markdown_content_from_api );
+    } else {
+        error_log( __( 'Warning: Parsedown library not found. Markdown to HTML conversion skipped.', 'gemini-ai-writer' ) );
+    }
+
+    $post_update = [
+        'ID'           => $product_id,
+        'post_content' => $html_content,
+    ];
+
+    $post_id = wp_update_post( $post_update, true );
+
+    if ( is_wp_error( $post_id ) ) {
+        $response['message'] = __( 'Error saving generated content: ', 'gemini-ai-writer' ) . $post_id->get_error_message();
+        wp_send_json( $response );
+    }
+
+    update_post_meta( $product_id, '_generated_by_gemini', true );
+    update_post_meta( $product_id, '_gemini_content_type', 'product' );
+    foreach ( $meta_data_to_save as $meta_key => $meta_value ) {
+        if ( ! empty( $meta_value ) ) {
+            update_post_meta( $product_id, $meta_key, $meta_value );
+        }
+    }
+
+    $response['success']   = true;
+    $response['message']   = __( 'Content generated and saved successfully.', 'gemini-ai-writer' );
+    $response['edit_link'] = get_edit_post_link( $product_id, 'raw' );
+
     wp_send_json( $response );
 }
 add_action( 'wp_ajax_gemini_generate_product_content', 'gemini_ai_writer_ajax_generate_product_content' );
