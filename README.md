@@ -48,6 +48,10 @@ define( 'GEMINI_AI_WRITER_DEBUG', true );
 
 2. Reload the admin page and open your browser's developer tools console. All debug messages are prefixed with `[Gemini AI Writer]` so you can easily tell them apart from logs created by other plugins.
 
+## Third-party libraries
+
+This plugin bundles [Parsedown](https://github.com/erusev/parsedown) for converting Markdown output into HTML. Parsedown is released under the MIT License. A copy of the license is provided in `includes/lib/Parsedown-LICENSE.txt`.
+
 ## License
 
 Gemini AI Writer is released under the [GPLv2 or later](LICENSE).
