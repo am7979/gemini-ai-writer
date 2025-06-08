@@ -162,11 +162,15 @@ function gemini_ai_writer_render_settings_page() {
                                 <option value="brand-content"><?php _e( 'محتوای برند', 'gemini-ai-writer' ); ?></option>
                                 <option value="single-paragraph"><?php _e( 'تک پاراگراف', 'gemini-ai-writer' ); ?></option>
                             </select>
+                            <p id="woocommerce-status" style="display:none;color:<?php echo $woocommerce_active ? 'green' : 'red'; ?>;font-size:smaller;">
+                                <?php echo $woocommerce_active ? 'ووکامرس به درستی روی وردپرس شما نصب است.' : 'ووکامرس در وردپرس شما نصب نیست و محتوای تولید شده برای محصول به عنوان یک نوشته پیش‌نویس ذخیره می‌شود.'; ?>
+                            </p>
                             <p class="description"><?php _e( 'نوع محتوایی که می‌خواهید تولید کنید را انتخاب کنید.', 'gemini-ai-writer' ); ?></p>
                         </td>
                     </tr>
                 </tbody>
             </table>
+            <?php $woocommerce_active = class_exists('WooCommerce'); ?>
 
             <!-- بخش‌های داینامیک برای فیلدهای هر نوع محتوا -->
 

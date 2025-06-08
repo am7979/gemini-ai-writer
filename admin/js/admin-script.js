@@ -120,6 +120,7 @@
         var $blogCategoryMode = $('#blog_category_mode');
         var $blogCatNewFields = $('.gemini-cat-new');
         var $blogCatExistingField = $('.gemini-cat-existing');
+        var $wooStatus = $('#woocommerce-status');
 
         function showRelevantFields() {
             var selectedType = $contentTypeDropdown.val();
@@ -132,12 +133,18 @@
                 } else {
                     $blogCategoryOptions.hide();
                 }
+                $wooStatus.hide();
             } else if (selectedType === 'product') {
                 $('#gemini-fields-product').show();
+                $wooStatus.show();
             } else if (selectedType === 'brand-content') {
                 $('#gemini-fields-brand').show();
+                $wooStatus.hide();
             } else if (selectedType === 'single-paragraph') {
                 $('#gemini-fields-single-paragraph').show();
+                $wooStatus.hide();
+            } else {
+                $wooStatus.hide();
             }
         }
         if ($contentTypeDropdown.length) {
