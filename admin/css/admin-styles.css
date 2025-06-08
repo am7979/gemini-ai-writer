@@ -165,6 +165,18 @@
     grid-column: 1 / -1;
 }
 
+.gemini-field-product-name {
+    grid-column: 1 / -1;
+}
+
+.gemini-field-internet-usage {
+    grid-column: 1 / 2;
+}
+
+.gemini-field-extra-instructions {
+    grid-column: 2 / 4;
+}
+
 .gemini-product-modal form label,
 #gemini-product-detail-modal form label {
     display: block;
