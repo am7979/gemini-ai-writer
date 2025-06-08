@@ -262,6 +262,13 @@ function gemini_ai_writer_render_settings_page() {
                      <tr valign="top"><th scope="row"><label for="brand_name"><?php _e( 'برند محصول', 'gemini-ai-writer' ); ?></label></th><td>
                          <input type="text" id="brand_name" name="brand_name" value="" size="50" class="regular-text" />
                          <p class="description"><?php _e( 'نام برند سازنده محصول.', 'gemini-ai-writer' ); ?></p></td></tr>
+                     <tr valign="top">
+                         <th scope="row"><label for="product_identifier"><?php _e('شناسه محصول یا SKU','gemini-ai-writer'); ?></label></th>
+                         <td>
+                             <input type="text" id="product_identifier" name="product_identifier" value="" class="regular-text" />
+                             <p class="description"><?php _e('اگر محصولی از قبل دارید شناسه یا SKU را وارد کنید؛ در غیر این صورت می‌توانید برای محصول جدید همین جا SKU تعیین کنید.','gemini-ai-writer'); ?></p>
+                         </td>
+                     </tr>
                      <tr valign="top"><th scope="row"><label for="product_keyword_input"><?php _e( 'کلمه کلیدی محصول (اختیاری)', 'gemini-ai-writer' ); ?></label></th><td>
                          <input type="text" id="product_keyword_input" class="regular-text gemini-tag-input" data-target="#product_keywords_hidden" />
                           <div class="gemini-tags-display" id="product_keywords_display"></div>
