@@ -5,6 +5,10 @@
 
     $(document).ready(function() {
 
+        if (geminiAiWriterAdmin && geminiAiWriterAdmin.debug) {
+            console.log('Gemini AI Writer admin script loaded');
+        }
+
         // --- منطق مدیریت فیلد API Key با AJAX ---
         var $apiKeyInput = $('#gemini_api_key');
         var $changeButton = $('#gemini-change-api-key-btn');
@@ -256,6 +260,9 @@
         $(document).on('click', '.gemini-generate-product', function(e) {
             e.preventDefault();
             var productId = $(this).data('id');
+            if (geminiAiWriterAdmin && geminiAiWriterAdmin.debug) {
+                console.log('.gemini-generate-product clicked', productId);
+            }
 
             var modalHtml = '<div id="gemini-product-modal-overlay" class="gemini-product-modal-overlay">' +
                 '<div id="gemini-product-modal" class="gemini-product-modal">' +
@@ -281,6 +288,9 @@
             e.preventDefault();
             var mode = $(this).data('mode');
             var id = $(this).data('id');
+            if (geminiAiWriterAdmin && geminiAiWriterAdmin.debug) {
+                console.log('.gemini-product-action clicked', { mode: mode, id: id });
+            }
 
             var $trigger = $('.gemini-generate-product[data-id="' + id + '"]');
             var sku = $trigger.data('sku') || id;
@@ -311,6 +321,9 @@
         $(document).on('submit', '#gemini-product-detail-form', function(e) {
             e.preventDefault();
             var $form = $(this);
+            if (geminiAiWriterAdmin && geminiAiWriterAdmin.debug) {
+                console.log('#gemini-product-detail-form submitted');
+            }
             var $btn = $form.find('.gemini-product-detail-submit');
             var $feedback = $('#gemini-product-detail-feedback');
             if (!$feedback.length) {
@@ -408,6 +421,9 @@
 
         $generateForm.on('submit', function(e) {
             e.preventDefault();
+            if (geminiAiWriterAdmin && geminiAiWriterAdmin.debug) {
+                console.log('#gemini-generate-form submitted');
+            }
 
             var selectedType = $contentTypeDropdown.val();
             var isValid = true;
