@@ -24,6 +24,12 @@ Gemini AI Writer is a WordPress plugin that lets you generate draft content dire
 
 See `readme.txt` for more detailed Persian instructions.
 
+## WooCommerce Product Support
+
+If WooCommerce is active, any content generated for the **product** type will be
+created as a draft WooCommerce product. This lets you use AI‑generated text
+directly within your store catalog.
+
 ## Development
 
 Source code is located in this repository. Text prompts for each content type live in `includes/system-instructions/`. JavaScript and CSS assets are under `admin/` and `public/`.
