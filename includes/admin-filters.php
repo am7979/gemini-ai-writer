@@ -177,7 +177,11 @@ add_action('manage_product_posts_custom_column', 'gemini_ai_writer_display_gener
  */
 function gemini_ai_writer_product_row_actions( $actions, $post ) {
     if ( 'product' === $post->post_type ) {
-        $product    = wc_get_product( $post->ID );
+        if ( ! class_exists( 'WooCommerce' ) && ! function_exists( 'wc_get_product' ) ) {
+            return $actions;
+        }
+
+        $product    = function_exists( 'wc_get_product' ) ? wc_get_product( $post->ID ) : null;
         $sku        = $product ? $product->get_sku() : '';
         $brand_name = get_post_meta( $post->ID, '_gemini_brand_name', true );
 
@@ -191,6 +195,9 @@ function gemini_ai_writer_product_row_actions( $actions, $post ) {
     }
     return $actions;
 }
-add_filter( 'post_row_actions', 'gemini_ai_writer_product_row_actions', 10, 2 );
+
+if ( class_exists( 'WooCommerce' ) || function_exists( 'wc_get_product' ) ) {
+    add_filter( 'post_row_actions', 'gemini_ai_writer_product_row_actions', 10, 2 );
+}
 
 ?>
