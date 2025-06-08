@@ -36,6 +36,18 @@ Source code is located in this repository. Text prompts for each content type li
 
 Pull requests are welcome. Please open an issue first to discuss major changes.
 
+## Debugging
+
+Set the constant `GEMINI_AI_WRITER_DEBUG` to `true` to enable verbose logs:
+
+1. Edit `my-gemini-content-generator.php` (or define the constant in `wp-config.php` before the plugin loads) and change:
+
+```php
+define( 'GEMINI_AI_WRITER_DEBUG', true );
+```
+
+2. Reload the admin page and open your browser's developer tools console. All debug messages are prefixed with `[Gemini AI Writer]` so you can easily tell them apart from logs created by other plugins.
+
 ## License
 
 Gemini AI Writer is released under the [GPLv2 or later](LICENSE).
