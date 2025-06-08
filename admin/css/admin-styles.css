@@ -147,6 +147,12 @@
     width: auto;
 }
 
+.gemini-product-modal form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    column-gap: 12px;
+}
+
 .gemini-product-modal form label {
     display: block;
     margin-bottom: 10px;
