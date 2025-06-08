@@ -104,8 +104,9 @@
         }
 
         // --- منطق نمایش/پنهان کردن مدل بر اساس ارائه‌دهنده ---
-        var $aiProviderDropdown = $('#gemini_ai_provider');
-        var $googleModelRow = $('#gemini-google-model-row');
+        var $aiProviderDropdown = $('#gemini_ai_provider_setting');
+        var $googleModelRow = $('#gemini-google-model-row-setting');
+        var $googleModelDropdown = $('#gemini_google_model_setting');
 
         function toggleModelRow() {
             if ($aiProviderDropdown.val() === 'google') {
@@ -431,9 +432,9 @@
 
             var formData = $form.serialize();
             formData += '&action=gemini_generate_content';
-            formData += '&gemini_ai_provider=' + encodeURIComponent($('#gemini_ai_provider').val());
-            formData += '&gemini_google_model=' + encodeURIComponent($('#gemini_google_model').val());
-            formData += '&gemini_internet_usage=' + encodeURIComponent($('#gemini_internet_usage').val());
+            formData += '&gemini_ai_provider=' + encodeURIComponent($('#gemini_ai_provider_setting').val());
+            formData += '&gemini_google_model=' + encodeURIComponent($('#gemini_google_model_setting').val());
+            formData += '&gemini_internet_usage=' + encodeURIComponent($('#gemini_internet_usage_setting').val());
 
             $.post(geminiAiWriterAdmin.adminAjaxUrl, formData, function(response) {
                 if (response.success && response.edit_link) {
@@ -614,8 +615,9 @@
             $feedbackArea.text(geminiAiWriterAdmin.processingText || 'در حال پردازش...').css('color', 'blue').show();
 
             var formData = $generateForm.serialize();
-            formData += '&gemini_ai_provider=' + encodeURIComponent($('#gemini_ai_provider').val());
-            formData += '&gemini_google_model=' + encodeURIComponent($('#gemini_google_model').val());
+            formData += '&gemini_ai_provider=' + encodeURIComponent($('#gemini_ai_provider_setting').val());
+            formData += '&gemini_google_model=' + encodeURIComponent($('#gemini_google_model_setting').val());
+            formData += '&gemini_internet_usage=' + encodeURIComponent($('#gemini_internet_usage_setting').val());
             formData += '&action=gemini_generate_content&gemini_generate_nonce=' + geminiAiWriterAdmin.generateContentNonce;
 
             $.post(geminiAiWriterAdmin.adminAjaxUrl, formData, function(response) {
