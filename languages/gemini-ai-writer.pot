@@ -707,3 +707,7 @@ msgstr ""
 #: includes/enqueue-scripts.php:97
 msgid "خطای ناشناخته رخ داد. لطفاً دوباره تلاش کنید."
 msgstr ""
+
+#: includes/enqueue-scripts.php:97
+msgid "برای بازنویسی ارسال شد لطفا کمی صبر کنید"
+msgstr ""

@@ -94,6 +94,7 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             'newContentText'          => __( 'تولید محتوای جدید', 'gemini-ai-writer' ),
             'rewriteContentText'      => __( 'بازنویسی محتوای فعلی', 'gemini-ai-writer' ),
             'productManualNotice'     => __( 'بعد از ساخت محصول با AI، قیمت و سایر ویژگی‌ها را به‌صورت دستی تکمیل کنید.', 'gemini-ai-writer' ),
+            'rewriteLoadingText'      => __( 'برای بازنویسی ارسال شد لطفا کمی صبر کنید', 'gemini-ai-writer' ),
 
             // --- پیام‌های اعتبارسنجی فرم جدید ---
             'selectContentTypeText'     => __( 'لطفا نوع محتوا را انتخاب کنید.', 'gemini-ai-writer' ),

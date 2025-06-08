@@ -278,6 +278,7 @@
 
         $(document).on('click', '.gemini-product-close, #gemini-product-modal-overlay', function() {
             $('#gemini-product-modal-overlay').remove();
+            $('#gemini-product-loading-overlay').remove();
         });
 
         $(document).on('click', '#gemini-product-modal', function(e) {
@@ -295,6 +296,9 @@
             $('#gemini-product-modal-overlay').remove();
 
             if (mode === 'rewrite') {
+                var loadingHtml = '<div id="gemini-product-loading-overlay" class="gemini-product-modal-overlay"><div class="gemini-loading-message">' + (geminiAiWriterAdmin.rewriteLoadingText || 'برای بازنویسی ارسال شد لطفا کمی صبر کنید') + '</div></div>';
+                $('body').append(loadingHtml);
+
                 $.post(geminiAiWriterAdmin.adminAjaxUrl, {
                     action: 'gemini_generate_product_content',
                     product_id: id,
@@ -383,6 +387,7 @@
                 window.location.href = resp.edit_link;
             }
             $('#gemini-product-modal-overlay').remove();
+            $('#gemini-product-loading-overlay').remove();
         });
 
 
