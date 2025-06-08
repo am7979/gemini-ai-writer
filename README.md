@@ -38,9 +38,9 @@ Pull requests are welcome. Please open an issue first to discuss major changes.
 
 ## Debugging
 
-Set the constant `GEMINI_AI_WRITER_DEBUG` to `true` to enable verbose logs:
+Set the constant `GEMINI_AI_WRITER_DEBUG` to `true` to enable verbose logs. Administrators can set this constant in `wp-config.php` to enable verbose logging:
 
-1. Edit `my-gemini-content-generator.php` (or define the constant in `wp-config.php` before the plugin loads) and change:
+1. Edit `my-gemini-content-generator.php` or add the following to `wp-config.php` before the plugin loads:
 
 ```php
 define( 'GEMINI_AI_WRITER_DEBUG', true );
