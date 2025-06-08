@@ -29,6 +29,26 @@ function gemini_ai_writer_add_generated_filter_dropdown() {
 // اتصال تابع به هوک restrict_manage_posts.
 add_action( 'restrict_manage_posts', 'gemini_ai_writer_add_generated_filter_dropdown' );
 
+/**
+ * اضافه کردن فیلتر "تولید شده با AI" به صفحه محصولات ووکامرس.
+ */
+function gemini_ai_writer_add_generated_filter_dropdown_products() {
+    $screen = get_current_screen();
+
+    if ( $screen->id === 'edit-product' && $screen->post_type === 'product' ) {
+        $current_filter = isset( $_GET['gemini_generated_filter'] ) ? sanitize_text_field( $_GET['gemini_generated_filter'] ) : '';
+        ?>
+        <select name="gemini_generated_filter" id="gemini-generated-filter-dropdown">
+            <option value=""><?php _e( 'نمایش همه محصولات', 'gemini-ai-writer' ); ?></option>
+            <option value="generated" <?php selected( $current_filter, 'generated' ); ?>><?php _e( 'فقط تولید شده با AI', 'gemini-ai-writer' ); ?></option>
+            <option value="not_generated" <?php selected( $current_filter, 'not_generated' ); ?>><?php _e( 'فقط محصولات عادی', 'gemini-ai-writer' ); ?></option>
+        </select>
+        <?php
+        echo '<p class="description">' . __( 'بعد از ساخت محصول با AI، قیمت و سایر ویژگی‌ها را به‌صورت دستی تکمیل کنید.', 'gemini-ai-writer' ) . '</p>';
+    }
+}
+add_action( 'restrict_manage_posts', 'gemini_ai_writer_add_generated_filter_dropdown_products' );
+
 
 /**
  * فیلتر کردن کوئری لیست نوشته‌ها بر اساس فیلتر سفارشی "تولید شده با AI" یا لینک منوی "همه تولیدات".
@@ -86,6 +106,46 @@ function gemini_ai_writer_filter_admin_posts_list( $query ) {
 // اتصال به هوک pre_get_posts
 add_action( 'pre_get_posts', 'gemini_ai_writer_filter_admin_posts_list' );
 
+/**
+ * فیلتر کردن لیست محصولات بر اساس فیلتر سفارشی.
+ */
+function gemini_ai_writer_filter_admin_products_list( $query ) {
+    if ( ! is_admin() || ! $query->is_main_query() ) {
+        return;
+    }
+
+    $screen = get_current_screen();
+    if ( $screen && $screen->id === 'edit-product' && $screen->post_type === 'product' ) {
+        $selected_filter = isset( $_GET['gemini_generated_filter'] ) ? sanitize_text_field( $_GET['gemini_generated_filter'] ) : '';
+
+        if ( ! empty( $selected_filter ) ) {
+            $meta_query = $query->get( 'meta_query', [] );
+            if ( 'generated' === $selected_filter ) {
+                $meta_query[] = [
+                    'key'     => '_generated_by_gemini',
+                    'compare' => 'EXISTS',
+                ];
+            } elseif ( 'not_generated' === $selected_filter ) {
+                $meta_query[] = [
+                    'key'     => '_generated_by_gemini',
+                    'compare' => 'NOT EXISTS',
+                ];
+            }
+            $query->set( 'meta_query', $meta_query );
+        } else {
+            if ( ! isset( $_GET['meta_key'] ) || '_generated_by_gemini' !== $_GET['meta_key'] ) {
+                $meta_query = $query->get( 'meta_query', [] );
+                $meta_query[] = [
+                    'key'     => '_generated_by_gemini',
+                    'compare' => 'NOT EXISTS',
+                ];
+                $query->set( 'meta_query', $meta_query );
+            }
+        }
+    }
+}
+add_action( 'pre_get_posts', 'gemini_ai_writer_filter_admin_products_list' );
+
 // (اختیاری) افزودن ستون "تولید شده با AI" به لیست نوشته‌های عادی
 function gemini_ai_writer_add_generated_column($columns) {
     $date_column = $columns['date'];
@@ -95,6 +155,7 @@ function gemini_ai_writer_add_generated_column($columns) {
     return $columns;
 }
 add_filter('manage_post_posts_columns', 'gemini_ai_writer_add_generated_column');
+add_filter('manage_product_posts_columns', 'gemini_ai_writer_add_generated_column');
 
 function gemini_ai_writer_display_generated_column($column, $post_id) {
     if ($column === 'generated_by_ai') {
@@ -105,5 +166,6 @@ function gemini_ai_writer_display_generated_column($column, $post_id) {
     }
 }
 add_action('manage_post_posts_custom_column', 'gemini_ai_writer_display_generated_column', 10, 2);
+add_action('manage_product_posts_custom_column', 'gemini_ai_writer_display_generated_column', 10, 2);
 
 ?>
