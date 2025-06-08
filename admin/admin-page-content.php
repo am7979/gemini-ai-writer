@@ -170,27 +170,6 @@ function gemini_ai_writer_render_settings_page() {
 
             <!-- بخش‌های داینامیک برای فیلدهای هر نوع محتوا -->
 
-            <!-- فیلدهای مربوط به مقاله وبلاگ، دسته بندی بلاگ، دسته بندی محصول -->
-            <!-- این بخش با JS نمایش/پنهان می‌شود -->
-            <div id="gemini-fields-blog-like" class="gemini-content-fields" style="display: none;">
-                 <table class="form-table" role="presentation"><tbody>
-                     <tr valign="top"><th scope="row"><label for="blog_keyword_input"><?php _e( 'کلمه کلیدی', 'gemini-ai-writer' ); ?></label></th><td>
-                         <!-- input برای تایپ کردن کلمه کلیدی. کلاس gemini-tag-input و data-target برای JS مدیریت برچسب‌ها -->
-                         <input type="text" id="blog_keyword_input" class="regular-text gemini-tag-input" data-target="#blog_keywords_hidden" />
-                         <!-- Div برای نمایش برچسب‌ها -->
-                         <div class="gemini-tags-display" id="blog_keywords_display"></div>
-                         <!-- Hidden input برای نگهداری کلمات کلیدی به صورت کاما جدا شده برای ارسال به سرور -->
-                         <input type="hidden" name="blog_keywords" id="blog_keywords_hidden" value="" />
-                         <p class="description"><?php _e( 'کلمه کلیدی اصلی را وارد کنید. می‌توانید با کاما یا Enter کلمات کلیدی بیشتری اضافه کنید.', 'gemini-ai-writer' ); ?></p>
-                     </td></tr>
-                     <tr valign="top"><th scope="row"><label for="blog_suggested_title"><?php _e( 'عنوان پیشنهادی (اختیاری)', 'gemini-ai-writer' ); ?></label></th><td>
-                         <input type="text" id="blog_suggested_title" name="blog_suggested_title" value="" size="50" class="regular-text" />
-                         <p class="description"><?php _e( 'اگر عنوان خاصی در نظر دارید، اینجا وارد کنید. در غیر این صورت، AI عنوان مناسبی پیشنهاد می‌دهد.', 'gemini-ai-writer' ); ?></p></td></tr>
-                     <tr valign="top"><th scope="row"><label for="site_name"><?php _e( 'نام سایت شما (اختیاری)', 'gemini-ai-writer' ); ?></label></th><td>
-                         <input type="text" id="site_name" name="site_name" value="<?php echo esc_attr( get_bloginfo('name') ); // نمایش نام سایت پیش‌فرض ?>" size="50" class="regular-text" />
-                         <p class="description"><?php _e( 'نام سایت شما ممکن است برای شخصی‌سازی محتوا مفید باشد.', 'gemini-ai-writer' ); ?></p></td></tr>
-                </tbody></table>
-            </div>
 
             <!-- گزینه‌های اضافی برای نوع محتوا: دسته‌بندی بلاگ -->
             <div id="gemini-fields-blog-category-extra" class="gemini-content-fields" style="display:none;">
@@ -243,6 +222,28 @@ function gemini_ai_writer_render_settings_page() {
                             ?>
                         </td>
                     </tr>
+                </tbody></table>
+</div>
+
+            <!-- فیلدهای مربوط به مقاله وبلاگ، دسته بندی بلاگ، دسته بندی محصول -->
+            <!-- این بخش با JS نمایش/پنهان می‌شود -->
+            <div id="gemini-fields-blog-like" class="gemini-content-fields" style="display: none;">
+                 <table class="form-table" role="presentation"><tbody>
+                     <tr valign="top"><th scope="row"><label for="blog_keyword_input"><?php _e( 'کلمه کلیدی', 'gemini-ai-writer' ); ?></label></th><td>
+                         <!-- input برای تایپ کردن کلمه کلیدی. کلاس gemini-tag-input و data-target برای JS مدیریت برچسب‌ها -->
+                         <input type="text" id="blog_keyword_input" class="regular-text gemini-tag-input" data-target="#blog_keywords_hidden" />
+                         <!-- Div برای نمایش برچسب‌ها -->
+                         <div class="gemini-tags-display" id="blog_keywords_display"></div>
+                         <!-- Hidden input برای نگهداری کلمات کلیدی به صورت کاما جدا شده برای ارسال به سرور -->
+                         <input type="hidden" name="blog_keywords" id="blog_keywords_hidden" value="" />
+                         <p class="description"><?php _e( 'کلمه کلیدی اصلی را وارد کنید. می‌توانید با کاما یا Enter کلمات کلیدی بیشتری اضافه کنید.', 'gemini-ai-writer' ); ?></p>
+                     </td></tr>
+                     <tr valign="top"><th scope="row"><label for="blog_suggested_title"><?php _e( 'عنوان پیشنهادی (اختیاری)', 'gemini-ai-writer' ); ?></label></th><td>
+                         <input type="text" id="blog_suggested_title" name="blog_suggested_title" value="" size="50" class="regular-text" />
+                         <p class="description"><?php _e( 'اگر عنوان خاصی در نظر دارید، اینجا وارد کنید. در غیر این صورت، AI عنوان مناسبی پیشنهاد می‌دهد.', 'gemini-ai-writer' ); ?></p></td></tr>
+                     <tr valign="top"><th scope="row"><label for="site_name"><?php _e( 'نام سایت شما (اختیاری)', 'gemini-ai-writer' ); ?></label></th><td>
+                         <input type="text" id="site_name" name="site_name" value="<?php echo esc_attr( get_bloginfo('name') ); // نمایش نام سایت پیش‌فرض ?>" size="50" class="regular-text" />
+                         <p class="description"><?php _e( 'نام سایت شما ممکن است برای شخصی‌سازی محتوا مفید باشد.', 'gemini-ai-writer' ); ?></p></td></tr>
                 </tbody></table>
             </div>
 
