@@ -266,11 +266,13 @@
 
             var modalHtml = '<div id="gemini-product-modal-overlay" class="gemini-product-modal-overlay">' +
                 '<div id="gemini-product-modal" class="gemini-product-modal">' +
-                '<p>' + (geminiAiWriterAdmin.chooseProductActionText || 'یک گزینه را انتخاب کنید:') + '</p>' +
-                '<button class="gemini-product-action" data-mode="new" data-id="' + productId + '">' + (geminiAiWriterAdmin.newContentText || 'تولید محتوای جدید') + '</button>' +
-                '<button class="gemini-product-action" data-mode="rewrite" data-id="' + productId + '">' + (geminiAiWriterAdmin.rewriteContentText || 'بازنویسی محتوای فعلی') + '</button>' +
-                '<p class="gemini-product-manual-note">' + (geminiAiWriterAdmin.productManualNotice || '') + '</p>' +
                 '<button class="gemini-product-close" type="button">×</button>' +
+                '<p>' + (geminiAiWriterAdmin.chooseProductActionText || 'یک گزینه را انتخاب کنید:') + '</p>' +
+                '<div class="gemini-product-actions">' +
+                    '<button class="gemini-product-action" data-mode="new" data-id="' + productId + '">' + (geminiAiWriterAdmin.newContentText || 'تولید محتوای جدید') + '</button>' +
+                    '<button class="gemini-product-action" data-mode="rewrite" data-id="' + productId + '">' + (geminiAiWriterAdmin.rewriteContentText || 'بازنویسی محتوای فعلی') + '</button>' +
+                '</div>' +
+                '<p class="gemini-product-manual-note">' + (geminiAiWriterAdmin.productManualNotice || '') + '</p>' +
                 '</div></div>';
 
             $('body').append(modalHtml);
@@ -323,6 +325,7 @@
 
             var detailHtml = '<div id="gemini-product-detail-overlay" class="gemini-product-modal-overlay">' +
                 '<div id="gemini-product-detail-modal" class="gemini-product-modal">' +
+                '<button class="gemini-product-close" type="button">×</button>' +
                 '<form id="gemini-product-detail-form">' +
                 '<label>' + (geminiAiWriterAdmin.productNameLabel || 'نام محصول') + '<br><input type="text" name="product_name" value="' + name + '" class="regular-text" required></label>' +
                 '<label>' + (geminiAiWriterAdmin.brandNameLabel || 'برند') + '<br><input type="text" name="brand_name" value="' + brand + '" class="regular-text" required></label>' +
@@ -348,7 +351,6 @@
                 '<input type="hidden" name="gemini_content_type" value="product">' +
                 '<input type="hidden" name="gemini_generate_nonce" value="' + geminiAiWriterAdmin.generateContentNonce + '">' +
                 '<button type="submit" class="button button-primary gemini-product-detail-submit">' + (geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس') + '</button>' +
-                '<button class="gemini-product-close" type="button">×</button>' +
                 '</form></div></div>';
 
             $('body').append(detailHtml);
