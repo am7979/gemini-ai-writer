@@ -21,6 +21,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'GEMINI_AI_WRITER_VERSION', '1.0.2' );
 define( 'GEMINI_AI_WRITER_PATH', plugin_dir_path( __FILE__ ) );
 define( 'GEMINI_AI_WRITER_URL', plugin_dir_url( __FILE__ ) );
+// فعال یا غیرفعال بودن لاگ‌های دیباگ در جاوااسکریپت
+define( 'GEMINI_AI_WRITER_DEBUG', false );
 
 require_once GEMINI_AI_WRITER_PATH . 'includes/encryption.php';
 
