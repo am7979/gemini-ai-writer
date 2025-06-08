@@ -296,6 +296,13 @@ function gemini_ai_writer_ajax_generate_content() {
         // Sanitize generated HTML before saving
         $html_content = wp_kses_post( $html_content );
 
+        if ( $content_type === 'single-paragraph' ) {
+            $response['success'] = true;
+            $response['message'] = __( 'Paragraph generated successfully.', 'gemini-ai-writer' );
+            $response['content_html'] = $html_content;
+            wp_send_json( $response );
+        }
+
         if ( $content_type === 'blog-category' ) {
             if ( $category_mode === 'existing' && $existing_category > 0 ) {
                 $term_result = wp_update_term( $existing_category, 'category', [ 'description' => $html_content ] );
