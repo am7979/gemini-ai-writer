@@ -230,7 +230,7 @@ function gemini_ai_writer_ajax_generate_content() {
             break;
 
         case 'single-paragraph':
-            $prompt_goal_for_user_request = __( 'Generate a concise single paragraph or a heading (as specified) based on the following details.', 'gemini-ai-writer' );
+            $prompt_goal_for_user_request = __( 'Generate a concise single paragraph, or when a heading type is specified, produce that heading followed by a paragraph based on the following details.', 'gemini-ai-writer' );
             // $system_instruction is already loaded from 'single-paragraph.txt'
             $paragraph_type = isset($_POST['paragraph_type']) ? sanitize_text_field(trim($_POST['paragraph_type'])) : '';
             $paragraph_title = isset($_POST['paragraph_title']) ? sanitize_text_field(trim($_POST['paragraph_title'])) : '';
