@@ -151,8 +151,16 @@
 .gemini-product-modal form,
 #gemini-product-detail-modal form {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 12px;
+}
+
+#gemini-product-detail-modal input[type="hidden"] {
+    display: none;
+}
+
+#gemini-product-detail-modal .gemini-tags-display {
+    grid-column: 1 / -1;
 }
 
 .gemini-product-modal form label,
