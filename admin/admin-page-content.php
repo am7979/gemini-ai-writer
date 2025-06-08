@@ -12,6 +12,8 @@ function gemini_ai_writer_render_settings_page() {
         // اگر کاربر دسترسی لازم را ندارد، یک پیام خطا نمایش داده و اجرای کد متوقف می‌شود.
         wp_die( __( 'شما دسترسی لازم برای مشاهده این صفحه را ندارید.', 'gemini-ai-writer' ) );
     }
+
+    $page_slug = isset( $_GET['page'] ) ? sanitize_key( $_GET['page'] ) : '';
     ?>
     <div class="wrap">
         <h1><?php echo esc_html( get_admin_page_title() ); // نمایش عنوان صفحه ادمین (مثلاً "تولید محتوای جدید با Gemini") ?></h1>
@@ -23,6 +25,7 @@ function gemini_ai_writer_render_settings_page() {
         settings_errors('gemini_ai_writer_notices');
         ?>
 
+        <?php if ( $page_slug === 'gemini-ai-writer' ) : ?>
         <!-- بخش مدیریت API Key و تنظیمات عمومی Gemini -->
         <h2><?php _e( 'تنظیمات API Gemini', 'gemini-ai-writer' ); ?></h2>
         <p><?php _e( 'کلید API خود را از Google AI Studio دریافت و در اینجا ذخیره کنید.', 'gemini-ai-writer' ); ?></p>
@@ -132,6 +135,7 @@ function gemini_ai_writer_render_settings_page() {
         </div>
 
         <hr> <!-- جداکننده بین بخش مدیریت API و فرم تولید محتوا -->
+        <?php endif; ?>
 
         <!-- فرم اصلی تولید محتوا -->
         <h2><?php _e( 'تولید محتوای جدید با AI', 'gemini-ai-writer' ); ?></h2>
