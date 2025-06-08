@@ -114,3 +114,9 @@
 #gemini-product-modal button {
     margin: 5px;
 }
+
+.gemini-product-manual-note {
+    margin-top: 10px;
+    font-size: 0.9em;
+    color: #666;
+}

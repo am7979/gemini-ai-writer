@@ -262,6 +262,7 @@
                 '<p>' + (geminiAiWriterAdmin.chooseProductActionText || 'یک گزینه را انتخاب کنید:') + '</p>' +
                 '<button class="gemini-product-action" data-mode="new" data-id="' + productId + '">' + (geminiAiWriterAdmin.newContentText || 'تولید محتوای جدید') + '</button>' +
                 '<button class="gemini-product-action" data-mode="rewrite" data-id="' + productId + '">' + (geminiAiWriterAdmin.rewriteContentText || 'بازنویسی محتوای فعلی') + '</button>' +
+                '<p class="gemini-product-manual-note">' + (geminiAiWriterAdmin.productManualNotice || '') + '</p>' +
                 '<button class="gemini-product-close" type="button">×</button>' +
                 '</div></div>';
 
