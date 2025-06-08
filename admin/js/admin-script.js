@@ -329,6 +329,21 @@
                 '<label>' + (geminiAiWriterAdmin.identifierLabel || 'شناسه/SKU') + '<br><input type="text" name="product_identifier" value="' + sku + '" class="regular-text"' + identifierReadonly + '></label>' +
                 '<label>' + (geminiAiWriterAdmin.productKeywordsLabel || 'کلمه کلیدی محصول (اختیاری)') + '<br><input type="text" name="product_keywords" class="regular-text"></label>' +
                 '<label>' + (geminiAiWriterAdmin.siteNameLabel || 'نام سایت شما(اختیاری)') + '<br><input type="text" name="product_site_name" value="' + (geminiAiWriterAdmin.defaultSiteName || '') + '" class="regular-text"></label>' +
+                '<label>' + (geminiAiWriterAdmin.aiProviderLabel || 'ارائه‌دهنده هوش مصنوعی') + '<br>' +
+                    '<select name="gemini_ai_provider" id="gemini_ai_provider">' +
+                        '<option value="google" ' + ((geminiAiWriterAdmin.defaultAiProvider || 'google') === 'google' ? 'selected' : '') + '>Google</option>' +
+                    '</select></label>' +
+                '<label>' + (geminiAiWriterAdmin.googleModelLabel || 'مدل گوگل') + '<br>' +
+                    '<select name="gemini_google_model" id="gemini_google_model">' +
+                        '<option value="gemini-2.5-flash-preview-05-20"' + ((geminiAiWriterAdmin.defaultGoogleModel === 'gemini-2.5-flash-preview-05-20') ? ' selected' : '') + '>Gemini 2.5 Flash Preview 05-20</option>' +
+                        '<option value="gemini-2.5-pro-preview-03-25"' + ((geminiAiWriterAdmin.defaultGoogleModel === 'gemini-2.5-pro-preview-03-25') ? ' selected' : '') + '>Gemini 2.5 Pro Experimental 03-25</option>' +
+                        '<option value="gemini-2.0-flash"' + ((geminiAiWriterAdmin.defaultGoogleModel === 'gemini-2.0-flash' || !geminiAiWriterAdmin.defaultGoogleModel) ? ' selected' : '') + '>Gemini 2.0 Flash</option>' +
+                    '</select></label>' +
+                '<label>' + (geminiAiWriterAdmin.internetUsageLabel || 'استفاده از اینترنت (Google Search)') + '<br>' +
+                    '<select name="gemini_internet_usage" id="gemini_internet_usage">' +
+                        '<option value="enabled"' + ((geminiAiWriterAdmin.currentInternetUsage || 'enabled') === 'enabled' ? ' selected' : '') + '>' + (geminiAiWriterAdmin.internetUsageEnabledText || 'فعال') + '</option>' +
+                        '<option value="disabled"' + ((geminiAiWriterAdmin.currentInternetUsage || 'enabled') === 'disabled' ? ' selected' : '') + '>' + (geminiAiWriterAdmin.internetUsageDisabledText || 'غیرفعال') + '</option>' +
+                    '</select></label>' +
                 '<label>' + (geminiAiWriterAdmin.extraInstructionsLabel || 'دستورالعمل اضافی (اختیاری)') + '<br><textarea name="prompt_instructions" rows="3" class="large-text code"></textarea></label>' +
                 '<input type="hidden" name="gemini_content_type" value="product">' +
                 '<input type="hidden" name="gemini_generate_nonce" value="' + geminiAiWriterAdmin.generateContentNonce + '">' +
@@ -357,6 +372,7 @@
             formData += '&action=gemini_generate_content';
             formData += '&gemini_ai_provider=' + encodeURIComponent($('#gemini_ai_provider').val());
             formData += '&gemini_google_model=' + encodeURIComponent($('#gemini_google_model').val());
+            formData += '&gemini_internet_usage=' + encodeURIComponent($('#gemini_internet_usage').val());
 
             $.post(geminiAiWriterAdmin.adminAjaxUrl, formData, function(response) {
                 if (response.success && response.edit_link) {
