@@ -169,12 +169,16 @@
     grid-column: 1 / -1;
 }
 
+.gemini-field-product-keywords {
+    grid-column: 1 / -1;
+}
+
 .gemini-field-internet-usage {
-    grid-column: 1 / 2;
+    grid-column: 3 / 4;
 }
 
 .gemini-field-extra-instructions {
-    grid-column: 2 / 4;
+    grid-column: 1 / -1;
 }
 
 .gemini-product-modal form label,
