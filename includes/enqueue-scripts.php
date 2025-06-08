@@ -14,11 +14,14 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
 
     // hook_suffix برای زیرمنوی "محتوای جدید با AI".
     $target_hook_suffix_for_generate_page = 'posts_page_gemini-ai-writer-generate';
+    $is_generate_page = ( $target_hook_suffix_for_generate_page === $hook_suffix );
 
-    // فقط اگر hook_suffix صفحه جاری با hook_suffix صفحه فرم تولید ما یکسان بود،
-    // فایل‌های JS و CSS را بارگذاری کن.
-    if ( $target_hook_suffix_for_generate_page !== $hook_suffix ) {
-        return; // از تابع خارج شو اگر در صفحه مورد نظر نیستیم
+    // صفحه فهرست محصولات ووکامرس
+    $is_product_list_page = ( 'edit.php' === $hook_suffix && isset( $_GET['post_type'] ) && 'product' === $_GET['post_type'] );
+
+    // اگر در هیچ یک از صفحات هدف نبودیم، فایل‌ها را بارگذاری نکن
+    if ( ! $is_generate_page && ! $is_product_list_page ) {
+        return;
     }
 
     // بارگذاری CSS ادمین
@@ -66,12 +69,18 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
 
             // --- پیام‌ها و Nonce برای فرم تولید محتوا (AJAX) ---
             'generateContentNonce' => wp_create_nonce( 'gemini_generate_action' ),
+            'generateProductContentNonce' => wp_create_nonce( 'gemini_generate_product_content' ),
             'processingText'        => __( 'در حال پردازش...', 'gemini-ai-writer' ),
             // 'sendingToApiText'      => __( 'در حال ارسال به Gemini API...', 'gemini-ai-writer' ), // اختیاری، اگر در JS استفاده شود
             'redirectingText'       => __( 'موفقیت! در حال انتقال به صفحه ویرایش...', 'gemini-ai-writer' ),
             'processingErrorText'   => __( 'خطا در پردازش:', 'gemini-ai-writer' ),
             'validationErrorText'   => __( 'خطای ورودی:', 'gemini-ai-writer' ),
             'generateButtonDefaultText' => __( 'تولید و ذخیره پیش‌نویس', 'gemini-ai-writer' ), // متن اصلی دکمه
+
+            // --- متون مودال تولید محصول ---
+            'chooseProductActionText' => __( 'لطفا یک گزینه را انتخاب کنید:', 'gemini-ai-writer' ),
+            'newContentText'          => __( 'تولید محتوای جدید', 'gemini-ai-writer' ),
+            'rewriteContentText'      => __( 'بازنویسی محتوای فعلی', 'gemini-ai-writer' ),
 
             // --- پیام‌های اعتبارسنجی فرم جدید ---
             'selectContentTypeText'     => __( 'لطفا نوع محتوا را انتخاب کنید.', 'gemini-ai-writer' ),
