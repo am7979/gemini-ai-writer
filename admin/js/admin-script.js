@@ -616,6 +616,13 @@
                     if (response.content_html) {
                         $feedbackArea.text('موفقیت!').css('color', 'green');
                         var $area = $('#generated-content-area');
+                        // Remove any previous TinyMCE instance before creating a new textarea
+                        if (window.wp && wp.editor && wp.editor.remove) {
+                            wp.editor.remove('gemini-generated-editor');
+                        } else if (typeof tinymce !== 'undefined') {
+                            var oldEd = tinymce.get('gemini-generated-editor');
+                            if (oldEd) { oldEd.remove(); }
+                        }
                         var $textarea = $('<textarea id="gemini-generated-editor"></textarea>');
                         $area.html($textarea);
                         $textarea.val(response.content_html);
