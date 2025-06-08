@@ -121,9 +121,16 @@
         var $contentTypeDropdown = $('#gemini_content_type');
         var $allFieldSections = $('.gemini-content-fields');
         var $blogCategoryOptions = $('#gemini-fields-blog-category-extra');
+        var $productCategoryOptions = $('#gemini-fields-product-category-extra');
         var $blogCategoryMode = $('#blog_category_mode');
+        var $productCategoryMode = $('#product_category_mode');
         var $blogCatNewFields = $('.gemini-cat-new');
         var $blogCatExistingField = $('.gemini-cat-existing');
+        var $productCatNewFields = $('.gemini-prodcat-new');
+        var $productCatExistingField = $('.gemini-prodcat-existing');
+        var $brandMode = $('#brand_mode');
+        var $brandNewFields = $('.gemini-brand-new');
+        var $brandExistingField = $('.gemini-brand-existing');
         var $wooStatus = $('#woocommerce-status');
 
         function showRelevantFields() {
@@ -134,8 +141,13 @@
                 $('#gemini-fields-blog-like').show();
                 if (selectedType === 'blog-category') {
                     $blogCategoryOptions.show();
+                    $productCategoryOptions.hide();
+                } else if (selectedType === 'product-category') {
+                    $blogCategoryOptions.hide();
+                    $productCategoryOptions.show();
                 } else {
                     $blogCategoryOptions.hide();
+                    $productCategoryOptions.hide();
                 }
                 $wooStatus.hide();
             } else if (selectedType === 'product') {
@@ -168,6 +180,34 @@
         if ($blogCategoryMode.length) {
             toggleBlogCategoryAction();
             $blogCategoryMode.on('change', toggleBlogCategoryAction);
+        }
+
+        function toggleProductCategoryAction() {
+            if ($productCategoryMode.val() === 'existing') {
+                $productCatExistingField.show();
+                $productCatNewFields.hide();
+            } else {
+                $productCatNewFields.show();
+                $productCatExistingField.hide();
+            }
+        }
+        if ($productCategoryMode.length) {
+            toggleProductCategoryAction();
+            $productCategoryMode.on('change', toggleProductCategoryAction);
+        }
+
+        function toggleBrandAction() {
+            if ($brandMode.val() === 'existing') {
+                $brandExistingField.show();
+                $brandNewFields.hide();
+            } else {
+                $brandNewFields.show();
+                $brandExistingField.hide();
+            }
+        }
+        if ($brandMode.length) {
+            toggleBrandAction();
+            $brandMode.on('change', toggleBrandAction);
         }
 
 
@@ -509,6 +549,19 @@
                                 isValid = false;
                             }
                         }
+                    } else if (isValid && selectedType === 'product-category') {
+                        if ($('#product_category_mode').val() === 'new') {
+                            if ($('#product_category_name').val().trim() === '') {
+                                errorMessage = (geminiAiWriterAdmin.validationErrorText || 'خطای ورودی:') + ' ' + (geminiAiWriterAdmin.categoryNameRequiredText || 'لطفا نام دسته را وارد کنید.');
+                                isValid = false;
+                            }
+                        } else {
+                            var exVal2 = $('#existing_product_category').val();
+                            if (!exVal2 || exVal2 === '0') {
+                                errorMessage = (geminiAiWriterAdmin.validationErrorText || 'خطای ورودی:') + ' ' + (geminiAiWriterAdmin.existingCategoryRequiredText || 'لطفا یک دسته موجود را انتخاب کنید.');
+                                isValid = false;
+                            }
+                        }
                     }
                 } else if (selectedType === 'product') {
                     if ($('#product_name').val().trim() === '' || $('#brand_name').val().trim() === '') {
@@ -519,6 +572,13 @@
                     if ($('#brand_content_name').val().trim() === '') {
                         errorMessage = (geminiAiWriterAdmin.validationErrorText || 'خطای ورودی:') + ' ' + (geminiAiWriterAdmin.brandNameRequiredText || 'لطفا نام برند را وارد کنید.');
                         isValid = false;
+                    }
+                    if (isValid && $('#brand_mode').val() === 'existing') {
+                        var exBrand = $('#existing_brand').val();
+                        if (!exBrand || exBrand === '0') {
+                            errorMessage = (geminiAiWriterAdmin.validationErrorText || 'خطای ورودی:') + ' ' + (geminiAiWriterAdmin.existingCategoryRequiredText || 'لطفا یک دسته موجود را انتخاب کنید.');
+                            isValid = false;
+                        }
                     }
                 } else if (selectedType === 'single-paragraph') {
                     if ($('#paragraph_title').val().trim() === '') {

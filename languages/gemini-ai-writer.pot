@@ -480,6 +480,21 @@ msgstr ""
 #: admin/handle-form.php:302
 msgid "Category created successfully."
 msgstr ""
+#: admin/handle-form.php:371
+msgid "Error updating brand: "
+msgstr ""
+
+#: admin/handle-form.php:375
+msgid "Brand updated successfully."
+msgstr ""
+
+#: admin/handle-form.php:388
+msgid "Error creating brand: "
+msgstr ""
+
+#: admin/handle-form.php:393
+msgid "Brand created successfully."
+msgstr ""
 
 #: admin/handle-form.php:336 admin/handle-form.php:363
 #: admin/handle-form.php:582
@@ -710,4 +725,31 @@ msgstr ""
 
 #: includes/enqueue-scripts.php:97
 msgid "برای بازنویسی ارسال شد لطفا کمی صبر کنید"
+msgstr ""
+#: admin/admin-page-content.php:239
+msgid "عملیات دسته‌بندی محصول"
+msgstr ""
+
+#: admin/admin-page-content.php:356
+msgid "عملیات برند"
+msgstr ""
+
+#: admin/admin-page-content.php:357
+msgid "ایجاد برند جدید"
+msgstr ""
+
+#: admin/admin-page-content.php:358
+msgid "افزودن به برندهای موجود"
+msgstr ""
+
+#: admin/admin-page-content.php:372
+msgid "برند مادر"
+msgstr ""
+
+#: admin/admin-page-content.php:383
+msgid "انتخاب برند موجود"
+msgstr ""
+
+#: admin/admin-page-content.php:382 admin/admin-page-content.php:401
+msgid "Brand taxonomy not found."
 msgstr ""

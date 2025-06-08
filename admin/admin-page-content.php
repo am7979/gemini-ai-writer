@@ -232,6 +232,60 @@ function gemini_ai_writer_render_settings_page() {
                 </tbody></table>
 </div>
 
+            <!-- گزینه‌های اضافی برای نوع محتوا: دسته‌بندی محصول -->
+            <div id="gemini-fields-product-category-extra" class="gemini-content-fields" style="display:none;">
+                <table class="form-table" role="presentation"><tbody>
+                    <tr valign="top">
+                        <th scope="row"><label for="product_category_mode"><?php _e( 'عملیات دسته‌بندی محصول', 'gemini-ai-writer' ); ?></label></th>
+                        <td>
+                            <select name="product_category_mode" id="product_category_mode">
+                                <option value="new"><?php _e( 'ایجاد دسته جدید', 'gemini-ai-writer' ); ?></option>
+                                <option value="existing"><?php _e( 'افزودن به دسته‌های موجود', 'gemini-ai-writer' ); ?></option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr valign="top" class="gemini-prodcat-new">
+                        <th scope="row"><label for="product_category_name"><?php _e( 'نام دسته جدید', 'gemini-ai-writer' ); ?></label></th>
+                        <td><input type="text" id="product_category_name" name="product_category_name" class="regular-text" /></td>
+                    </tr>
+                    <tr valign="top" class="gemini-prodcat-new">
+                        <th scope="row"><label for="product_category_slug"><?php _e( 'نامک (اختیاری)', 'gemini-ai-writer' ); ?></label></th>
+                        <td><input type="text" id="product_category_slug" name="product_category_slug" class="regular-text" /></td>
+                    </tr>
+                    <tr valign="top" class="gemini-prodcat-new">
+                        <th scope="row"><label for="product_category_parent"><?php _e( 'دسته مادر', 'gemini-ai-writer' ); ?></label></th>
+                        <td>
+                            <?php
+                            wp_dropdown_categories([
+                                'taxonomy' => 'product_cat',
+                                'hide_empty' => false,
+                                'name' => 'product_category_parent',
+                                'id'   => 'product_category_parent',
+                                'orderby' => 'name',
+                                'show_option_none' => __( 'هیچ کدام', 'gemini-ai-writer' ),
+                                'option_none_value' => '0',
+                            ]);
+                            ?>
+                        </td>
+                    </tr>
+                    <tr valign="top" class="gemini-prodcat-existing">
+                        <th scope="row"><label for="existing_product_category"><?php _e( 'انتخاب دسته موجود', 'gemini-ai-writer' ); ?></label></th>
+                        <td>
+                            <?php
+                            wp_dropdown_categories([
+                                'taxonomy' => 'product_cat',
+                                'hide_empty' => false,
+                                'name' => 'existing_product_category',
+                                'id'   => 'existing_product_category',
+                                'orderby' => 'name',
+                                'show_option_none' => __( 'انتخاب کنید...', 'gemini-ai-writer' ),
+                            ]);
+                            ?>
+                        </td>
+                    </tr>
+                </tbody></table>
+            </div>
+
             <!-- فیلدهای مربوط به مقاله وبلاگ، دسته بندی بلاگ، دسته بندی محصول -->
             <!-- این بخش با JS نمایش/پنهان می‌شود -->
             <div id="gemini-fields-blog-like" class="gemini-content-fields" style="display: none;">
@@ -293,9 +347,62 @@ function gemini_ai_writer_render_settings_page() {
                       <tr valign="top"><th scope="row"><label for="brand_english_name"><?php _e( 'نام انگلیسی برند (اختیاری)', 'gemini-ai-writer' ); ?></label></th><td>
                          <input type="text" id="brand_english_name" name="brand_english_name" value="" size="50" class="regular-text" />
                          <p class="description"><?php _e( 'نام انگلیسی برند برای دقت بیشتر AI.', 'gemini-ai-writer' ); ?></p></td></tr>
-                      <tr valign="top"><th scope="row"><label for="brand_site_name"><?php _e( 'نام سایت شما (اختیاری)', 'gemini-ai-writer' ); ?></label></th><td>
+                     <tr valign="top"><th scope="row"><label for="brand_site_name"><?php _e( 'نام سایت شما (اختیاری)', 'gemini-ai-writer' ); ?></label></th><td>
                          <input type="text" id="brand_site_name" name="brand_site_name" value="<?php echo esc_attr( get_bloginfo('name') ); ?>" size="50" class="regular-text" />
                          <p class="description"><?php _e( 'نام سایت شما ممکن است برای شخصی‌سازی محتوا مفید باشد.', 'gemini-ai-writer' ); ?></p></td></tr>
+                     <tr valign="top">
+                        <th scope="row"><label for="brand_mode"><?php _e( 'عملیات برند', 'gemini-ai-writer' ); ?></label></th>
+                        <td>
+                            <select name="brand_mode" id="brand_mode">
+                                <option value="new"><?php _e( 'ایجاد برند جدید', 'gemini-ai-writer' ); ?></option>
+                                <option value="existing"><?php _e( 'افزودن به برندهای موجود', 'gemini-ai-writer' ); ?></option>
+                            </select>
+                        </td>
+                     </tr>
+                     <?php $brand_tax = taxonomy_exists('product_brand') ? 'product_brand' : ( taxonomy_exists('pwb-brand') ? 'pwb-brand' : '' ); ?>
+                     <tr valign="top" class="gemini-brand-new">
+                        <th scope="row"><label for="brand_slug"><?php _e( 'نامک (اختیاری)', 'gemini-ai-writer' ); ?></label></th>
+                        <td><input type="text" id="brand_slug" name="brand_slug" class="regular-text" /></td>
+                     </tr>
+                     <tr valign="top" class="gemini-brand-new">
+                        <th scope="row"><label for="brand_parent"><?php _e( 'برند مادر', 'gemini-ai-writer' ); ?></label></th>
+                        <td>
+                            <?php
+                            if ( $brand_tax ) {
+                                wp_dropdown_categories([
+                                    'taxonomy' => $brand_tax,
+                                    'hide_empty' => false,
+                                    'name' => 'brand_parent',
+                                    'id'   => 'brand_parent',
+                                    'orderby' => 'name',
+                                    'show_option_none' => __( 'هیچ کدام', 'gemini-ai-writer' ),
+                                    'option_none_value' => '0',
+                                ]);
+                            } else {
+                                echo '<em>' . esc_html__( 'Brand taxonomy not found.', 'gemini-ai-writer' ) . '</em>';
+                            }
+                            ?>
+                        </td>
+                     </tr>
+                     <tr valign="top" class="gemini-brand-existing">
+                        <th scope="row"><label for="existing_brand"><?php _e( 'انتخاب برند موجود', 'gemini-ai-writer' ); ?></label></th>
+                        <td>
+                            <?php
+                            if ( $brand_tax ) {
+                                wp_dropdown_categories([
+                                    'taxonomy' => $brand_tax,
+                                    'hide_empty' => false,
+                                    'name' => 'existing_brand',
+                                    'id'   => 'existing_brand',
+                                    'orderby' => 'name',
+                                    'show_option_none' => __( 'انتخاب کنید...', 'gemini-ai-writer' ),
+                                ]);
+                            } else {
+                                echo '<em>' . esc_html__( 'Brand taxonomy not found.', 'gemini-ai-writer' ) . '</em>';
+                            }
+                            ?>
+                        </td>
+                     </tr>
                  </tbody></table>
             </div>
 
