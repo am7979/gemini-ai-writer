@@ -1,24 +1,24 @@
 # AGENTS Instructions for Gemini AI Writer
 
-این فایل برای راهنمایی هوش مصنوعی جهت کار با این مخزن است.
+These guidelines explain how the AI should interact with this repository.
 
 ## Checks before committing
-- پس از هر تغییر در فایل‌های PHP، دستور زیر را اجرا کنید تا از عدم وجود خطای نحوی اطمینان حاصل شود:
+- After modifying PHP files, run the following command to verify there are no syntax errors:
   ```bash
   find . -name '*.php' -print0 | xargs -0 -n1 php -l
   ```
-- در حال حاضر تست خودکاری وجود ندارد.
+- There are currently no automated tests.
 
-## ساختار پوشه‌ها
-- `admin/` شامل کدهای بخش مدیریت و فایل‌های CSS/JS مربوط است.
-- `includes/` شامل توابع کمکی و ارتباط با API است.
-- `public/` شامل فایل‌های مورد نیاز در فرانت‌اند است.
-- `languages/` فایل ترجمهٔ `.pot` را نگه می‌دارد.
+## Repository structure
+- `admin/` – code for the WordPress admin area plus related CSS/JS assets.
+- `includes/` – helper functions and the Gemini API client. The `system-instructions/` subfolder stores text prompts for each content type.
+- `public/` – front‑end assets.
+- `languages/` – contains the translation template `.pot` file.
 
-## راهنمای سبک کدنویسی
-- از استانداردهای کدنویسی وردپرس پیروی کنید.
-- توضیحات می‌توانند به فارسی یا انگلیسی نوشته شوند، اما با سبک موجود سازگار باشند.
+## Coding style
+- Follow the WordPress coding standards.
+- Comments may be written in Persian or English but should match the surrounding style.
 
 ## Pull Requests
-- توضیح مختصر و انگلیسی در مورد تغییرات ارائه کنید.
-- در صورت تغییر فایل‌های ترجمه، فایل `.pot` را نیز به‌روز کنید.
+- Provide a short English description of your changes.
+- If you modify translatable strings, update the `.pot` file as well.
