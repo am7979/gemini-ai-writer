@@ -110,6 +110,16 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             'productManualNotice'     => __( 'بعد از ساخت محصول با AI، قیمت و سایر ویژگی‌ها را به‌صورت دستی تکمیل کنید.', 'gemini-ai-writer' ),
             'rewriteLoadingText'      => __( 'برای بازنویسی ارسال شد لطفا کمی صبر کنید', 'gemini-ai-writer' ),
 
+            // --- برچسب‌ها و مقادیر پیش‌فرض مدل و ارائه‌دهنده ---
+            'aiProviderLabel'      => __( 'ارائه‌دهنده هوش مصنوعی', 'gemini-ai-writer' ),
+            'googleModelLabel'     => __( 'مدل گوگل', 'gemini-ai-writer' ),
+            'internetUsageLabel'   => __( 'استفاده از اینترنت (Google Search)', 'gemini-ai-writer' ),
+            'internetUsageEnabledText'  => __( 'فعال', 'gemini-ai-writer' ),
+            'internetUsageDisabledText' => __( 'غیرفعال', 'gemini-ai-writer' ),
+            'defaultAiProvider'    => 'google',
+            'defaultGoogleModel'   => 'gemini-2.0-flash',
+            'currentInternetUsage' => get_option( 'gemini_ai_writer_internet_usage', 'enabled' ),
+
             // --- پیام‌های اعتبارسنجی فرم جدید ---
             'selectContentTypeText'     => __( 'لطفا نوع محتوا را انتخاب کنید.', 'gemini-ai-writer' ),
             'keywordsRequiredText'      => __( 'لطفا کلمه کلیدی را برای این نوع محتوا وارد کنید.', 'gemini-ai-writer' ),

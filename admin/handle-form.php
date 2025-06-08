@@ -77,8 +77,11 @@ function gemini_ai_writer_ajax_generate_content() {
         }
     }
 
-    // NEW: دریافت تنظیمات استفاده از اینترنت
-    $internet_usage_setting = get_option( 'gemini_ai_writer_internet_usage', 'enabled' ); // پیش‌فرض 'enabled'
+    // NEW: دریافت تنظیمات استفاده از اینترنت (از فرم یا مقدار ذخیره شده)
+    $internet_usage_setting = isset( $_POST['gemini_internet_usage'] ) ? sanitize_text_field( trim( $_POST['gemini_internet_usage'] ) ) : get_option( 'gemini_ai_writer_internet_usage', 'enabled' );
+    if ( ! in_array( $internet_usage_setting, ['enabled', 'disabled'], true ) ) {
+        $internet_usage_setting = 'enabled';
+    }
 
     if ( empty( $api_key ) ) {
          $response['message'] = __( 'Please save your Gemini API Key first.', 'gemini-ai-writer' ) ;
@@ -499,8 +502,16 @@ function gemini_ai_writer_ajax_generate_product_content() {
         wp_send_json( $response );
     }
 
-    $google_model           = 'gemini-2.0-flash';
-    $internet_usage_setting = get_option( 'gemini_ai_writer_internet_usage', 'enabled' );
+    $google_model = isset( $_POST['gemini_google_model'] ) ? sanitize_text_field( trim( $_POST['gemini_google_model'] ) ) : 'gemini-2.0-flash';
+    $supported_models = [ 'gemini-2.5-flash-preview-05-20', 'gemini-2.5-pro-preview-03-25', 'gemini-2.0-flash' ];
+    if ( ! in_array( $google_model, $supported_models, true ) ) {
+        $google_model = 'gemini-2.0-flash';
+    }
+
+    $internet_usage_setting = isset( $_POST['gemini_internet_usage'] ) ? sanitize_text_field( trim( $_POST['gemini_internet_usage'] ) ) : get_option( 'gemini_ai_writer_internet_usage', 'enabled' );
+    if ( ! in_array( $internet_usage_setting, ['enabled', 'disabled'], true ) ) {
+        $internet_usage_setting = 'enabled';
+    }
 
     $product_name        = get_post_meta( $product_id, '_gemini_product_name', true );
     $brand_name          = get_post_meta( $product_id, '_gemini_brand_name', true );
