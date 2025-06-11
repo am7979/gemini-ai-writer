@@ -397,11 +397,23 @@
                 '<label class="gemini-field-extra-instructions">' + (geminiAiWriterAdmin.extraInstructionsLabel || 'دستورالعمل اضافی (اختیاری)') + '<br><textarea name="prompt_instructions" rows="3" class="large-text code"></textarea></label>' +
                 '<input type="hidden" name="gemini_content_type" value="product">' +
                 '<input type="hidden" name="gemini_generate_nonce" value="' + geminiAiWriterAdmin.generateContentNonce + '">' +
+                '<input type="hidden" name="process_immediately" id="product_process_immediately" value="0">' +
                 '<button type="submit" class="button button-primary gemini-product-detail-submit">' + (geminiAiWriterAdmin.generateButtonDefaultText || 'افزودن به صف تولید') + '</button>' +
+                '<button type="button" class="button gemini-product-draft-submit">' + (geminiAiWriterAdmin.generateAndDraftButtonText || 'تولید و پیش‌نویس') + '</button>' +
                 '</form></div></div>';
 
             $('body').append(detailHtml);
             initGeminiTagInput($('#product_keyword_input_modal'));
+        });
+
+        $(document).on('click', '.gemini-product-draft-submit', function(e) {
+            e.preventDefault();
+            $('#product_process_immediately').val('1');
+            $('#gemini-product-detail-form').trigger('submit');
+        });
+
+        $(document).on('click', '.gemini-product-detail-submit', function() {
+            $('#product_process_immediately').val('0');
         });
 
         $(document).on('submit', '#gemini-product-detail-form', function(e) {
@@ -517,6 +529,17 @@
         // --- منطق هندل کردن فرم تولید محتوا با AJAX ---
         var $generateForm = $('#gemini-generate-form');
         var $generateButton = $('#generate_content_button'); // ID دکمه submit
+        var $draftButton = $('#generate_and_draft_button');
+        var $processField = $('#process_immediately');
+
+        $generateButton.on('click', function() {
+            if ($processField.length) { $processField.val('0'); }
+        });
+        $draftButton.on('click', function(e) {
+            e.preventDefault();
+            if ($processField.length) { $processField.val('1'); }
+            $generateForm.trigger('submit');
+        });
         var $feedbackArea = $('#gemini-processing-feedback');
 
         $generateForm.on('submit', function(e) {

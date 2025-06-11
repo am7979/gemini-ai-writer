@@ -363,6 +363,10 @@ msgstr ""
 msgid "افزودن به صف تولید"
 msgstr ""
 
+#: admin/admin-page-content.php:467 includes/enqueue-scripts.php:122
+msgid "تولید و پیش‌نویس"
+msgstr ""
+
 #: admin/handle-form.php:15
 msgid ""
 "Error: Parsedown library not found. Markdown to HTML conversion will be "

@@ -461,10 +461,14 @@ function gemini_ai_writer_render_settings_page() {
                     <p class="description"><?php _e( 'اگر دستور خاصی برای تولید محتوا دارید (مثلا: لحن دوستانه باشد، شامل فلان کلمات کلیدی باشد)، اینجا بنویسید.', 'gemini-ai-writer' ); ?></p></td></tr>
             </tbody></table>
 
+            <input type="hidden" name="process_immediately" id="process_immediately" value="0" />
+            <p class="submit">
             <?php
-            // دکمه ارسال فرم (با ID برای انتخاب با JS). این دکمه فرم را با AJAX ارسال می‌کند نه به صورت استاندارد.
-            submit_button( __( 'افزودن به صف تولید', 'gemini-ai-writer' ), 'primary', 'generate_content_button' );
+            // دکمه‌های ارسال فرم. با JS مدیریت می‌شوند.
+            submit_button( __( 'افزودن به صف تولید', 'gemini-ai-writer' ), 'primary', 'generate_content_button', false );
+            submit_button( __( 'تولید و پیش‌نویس', 'gemini-ai-writer' ), 'secondary', 'generate_and_draft_button', false );
             ?>
+            </p>
 
             <!-- محل نمایش بازخورد پردازش در حین اجرای AJAX -->
             <div id="gemini-processing-feedback" style="margin-top: 20px; font-weight: bold;"></div>

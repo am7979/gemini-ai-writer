@@ -282,13 +282,23 @@ function gemini_ai_writer_ajax_generate_content() {
         'meta_data_to_save'     => $meta_data_to_save,
     ];
 
+    $process_immediately = isset( $_POST['process_immediately'] ) && '1' === $_POST['process_immediately'];
+
     $queue_id = gemini_ai_writer_enqueue_item( $queue_params );
 
     if ( is_wp_error( $queue_id ) || ! $queue_id ) {
         $response['message'] = __( 'Failed to queue request.', 'gemini-ai-writer' );
     } else {
-        $response['success'] = true;
-        $response['message'] = __( 'Request queued.', 'gemini-ai-writer' );
+        if ( $process_immediately ) {
+            $result = gemini_ai_writer_generate_content_from_queue( $queue_params );
+            gemini_ai_writer_increment_usage_counters();
+            update_post_meta( $queue_id, '_result', $result );
+            update_post_meta( $queue_id, '_status', $result['success'] ? 'complete' : 'failed' );
+            $response = $result;
+        } else {
+            $response['success'] = true;
+            $response['message'] = __( 'Request queued.', 'gemini-ai-writer' );
+        }
     }
     wp_send_json( $response );
 }
