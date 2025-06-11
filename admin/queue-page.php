@@ -161,7 +161,7 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
             }
         } elseif ( 'cancel_queue' === $action ) {
             foreach ( $ids as $id ) {
-                wp_delete_post( $id, true );
+                wp_trash_post( $id );
             }
         }
     }
@@ -228,8 +228,8 @@ function gemini_ai_writer_render_queue_page() {
     $item_id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
 
     if ( 'delete' === $action && $item_id && wp_verify_nonce( $_GET['_wpnonce'], 'gemini_ai_writer_delete_' . $item_id ) ) {
-        wp_delete_post( $item_id, true );
-        echo '<div class="updated"><p>' . esc_html__( 'Item deleted.', 'gemini-ai-writer' ) . '</p></div>';
+        wp_trash_post( $item_id );
+        echo '<div class="updated"><p>' . esc_html__( 'Item moved to trash.', 'gemini-ai-writer' ) . '</p></div>';
     }
 
     if ( 'run' === $action && $item_id && wp_verify_nonce( $_GET['_wpnonce'], 'gemini_ai_writer_run_' . $item_id ) ) {
@@ -238,11 +238,11 @@ function gemini_ai_writer_render_queue_page() {
     }
 
     if ( 'cancel' === $action && $item_id && wp_verify_nonce( $_GET['_wpnonce'], 'gemini_ai_writer_cancel_' . $item_id ) ) {
-        $deleted = wp_delete_post( $item_id, true );
+        $deleted = wp_trash_post( $item_id );
         if ( ! $deleted ) {
             update_post_meta( $item_id, '_status', 'failed' );
         }
-        echo '<div class="updated"><p>' . esc_html__( 'Item deleted.', 'gemini-ai-writer' ) . '</p></div>';
+        echo '<div class="updated"><p>' . esc_html__( 'Item moved to trash.', 'gemini-ai-writer' ) . '</p></div>';
     }
 
     if ( 'details' === $action && $item_id ) {
@@ -337,8 +337,8 @@ function gemini_ai_writer_ajax_delete_queue_item() {
         wp_send_json_error( __( 'Invalid item ID.', 'gemini-ai-writer' ) );
     }
 
-    wp_delete_post( $id, true );
-    wp_send_json_success( __( 'Item deleted.', 'gemini-ai-writer' ) );
+    wp_trash_post( $id );
+    wp_send_json_success( __( 'Item moved to trash.', 'gemini-ai-writer' ) );
 }
 add_action( 'wp_ajax_gemini_delete_queue_item', 'gemini_ai_writer_ajax_delete_queue_item' );
 

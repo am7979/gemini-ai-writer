@@ -154,9 +154,9 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             // --- Queue page actions ---
             'processItemNonce'         => wp_create_nonce( 'gemini_ai_writer_process_item' ),
             'deleteItemNonce'          => wp_create_nonce( 'gemini_ai_writer_delete_item' ),
-            'queueItemDeleteConfirmText' => __( 'Are you sure you want to delete this item?', 'gemini-ai-writer' ),
+            'queueItemDeleteConfirmText' => __( 'Are you sure you want to move this item to trash?', 'gemini-ai-writer' ),
             'itemProcessedText'        => __( 'Item processed.', 'gemini-ai-writer' ),
-            'itemDeletedText'          => __( 'Item deleted.', 'gemini-ai-writer' ),
+            'itemDeletedText'          => __( 'Item moved to trash.', 'gemini-ai-writer' ),
             'startQueueNonce'          => wp_create_nonce( 'gemini_ai_writer_start_queue' ),
             'queueStartedText'         => __( 'Queue started.', 'gemini-ai-writer' ),
             'queuePausedText'          => __( 'Queue started. Rate limit reached, processing paused.', 'gemini-ai-writer' ),
