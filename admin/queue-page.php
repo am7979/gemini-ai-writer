@@ -20,6 +20,14 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
     public $counts = [];
     public $current_type = '';
 
+    public function __construct() {
+        parent::__construct( [
+            'singular' => 'queue_item',
+            'plural'   => 'queue_items',
+            'screen'   => get_current_screen(),
+        ] );
+    }
+
     public function get_columns() {
         return [
             'status' => __( 'وضعیت', 'gemini-ai-writer' ),
