@@ -150,6 +150,13 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             // --- پیام‌های خطای دیگر ---
             'noEditLinkText'            => __( 'لینک ویرایش در پاسخ دریافت نشد.', 'gemini-ai-writer' ),
             'unknownErrorText'          => __( 'خطای ناشناخته رخ داد. لطفاً دوباره تلاش کنید.', 'gemini-ai-writer' ),
+
+            // --- Queue page actions ---
+            'processItemNonce'         => wp_create_nonce( 'gemini_ai_writer_process_item' ),
+            'deleteItemNonce'          => wp_create_nonce( 'gemini_ai_writer_delete_item' ),
+            'queueItemDeleteConfirmText' => __( 'Are you sure you want to delete this item?', 'gemini-ai-writer' ),
+            'itemProcessedText'        => __( 'Item processed.', 'gemini-ai-writer' ),
+            'itemDeletedText'          => __( 'Item deleted.', 'gemini-ai-writer' ),
         ]
     );
 }
