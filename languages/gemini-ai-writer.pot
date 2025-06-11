@@ -795,3 +795,39 @@ msgstr ""
 #: includes/queue-handler.php:285
 msgid "Brand created successfully."
 msgstr ""
+
+#: admin/queue-page.php:12
+msgid "صف تولید"
+msgstr ""
+
+#: admin/queue-page.php:23
+msgid "وضعیت"
+msgstr ""
+
+#: admin/queue-page.php:24
+msgid "جزئیات"
+msgstr ""
+
+#: admin/queue-page.php:25
+msgid "نوع محتوا"
+msgstr ""
+
+#: admin/queue-page.php:26
+msgid "تاریخ"
+msgstr ""
+
+#: admin/queue-page.php:40
+msgid "View"
+msgstr ""
+
+#: admin/queue-page.php:47
+msgid "Cancel"
+msgstr ""
+
+#: admin/queue-page.php:138
+msgid "Item deleted."
+msgstr ""
+
+#: admin/queue-page.php:144
+msgid "Open generated item"
+msgstr ""

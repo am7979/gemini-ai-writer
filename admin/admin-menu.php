@@ -19,6 +19,16 @@ function gemini_ai_writer_add_menus() {
         26
     );
 
+    // صفحه صف تولید
+    add_submenu_page(
+        'gemini-ai-writer',
+        __( 'صف تولید', 'gemini-ai-writer' ),
+        __( 'صف تولید', 'gemini-ai-writer' ),
+        'manage_options',
+        'gemini-ai-writer-queue',
+        'gemini_ai_writer_render_queue_page'
+    );
+
     // زیرمنو در منوی نوشته‌ها
     add_submenu_page(
         'edit.php',
