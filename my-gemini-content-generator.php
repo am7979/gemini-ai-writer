@@ -32,6 +32,7 @@ require_once GEMINI_AI_WRITER_PATH . 'includes/encryption.php';
 if ( is_admin() ) {
     require_once GEMINI_AI_WRITER_PATH . 'admin/admin-menu.php';
     require_once GEMINI_AI_WRITER_PATH . 'admin/admin-page-content.php';
+    require_once GEMINI_AI_WRITER_PATH . 'admin/queue-page.php';
     require_once GEMINI_AI_WRITER_PATH . 'admin/handle-form.php';
     require_once GEMINI_AI_WRITER_PATH . 'includes/admin-filters.php'; // <-- فایل جدید برای فیلتر کردن لیست ادمین
 }

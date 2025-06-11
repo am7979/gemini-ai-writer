@@ -1,0 +1,169 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+
+if ( ! class_exists( 'WP_List_Table' ) ) {
+    require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
+}
+
+class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
+    protected $content_types = [
+        'blog-post'        => 'مقاله بلاگ',
+        'blog-category'    => 'دسته بندی بلاگ',
+        'product'          => 'محصول',
+        'product-category' => 'دسته بندی محصول',
+        'brand-content'    => 'محتوای برند',
+        'single-paragraph' => 'تک پاراگراف',
+    ];
+
+    public $counts = [];
+    public $current_type = '';
+
+    public function get_columns() {
+        return [
+            'status' => __( 'وضعیت', 'gemini-ai-writer' ),
+            'details' => __( 'جزئیات', 'gemini-ai-writer' ),
+            'type'    => __( 'نوع محتوا', 'gemini-ai-writer' ),
+            'date'    => __( 'تاریخ', 'gemini-ai-writer' ),
+        ];
+    }
+
+    protected function column_status( $item ) {
+        $status = get_post_meta( $item->ID, '_status', true );
+        $icons  = [
+            'pending'    => 'clock',
+            'processing' => 'update',
+            'complete'   => 'yes',
+            'failed'     => 'no-alt',
+        ];
+        $icon  = isset( $icons[ $status ] ) ? $icons[ $status ] : 'clock';
+        $extra = ( 'processing' === $status ) ? ' spin' : '';
+        return '<span class="dashicons dashicons-' . esc_attr( $icon ) . $extra . '"></span>';
+    }
+
+    protected function column_details( $item ) {
+        $params = get_post_meta( $item->ID, '_queue_params', true );
+        $title  = isset( $params['generated_post_title'] ) ? $params['generated_post_title'] : '';
+        $keywords = isset( $params['meta_data_to_save']['_gemini_keywords'] ) ? $params['meta_data_to_save']['_gemini_keywords'] : '';
+        $display = $title ? $title : $keywords;
+        $status  = get_post_meta( $item->ID, '_status', true );
+        $actions = [];
+        $result  = get_post_meta( $item->ID, '_result', true );
+        if ( 'complete' === $status && ! empty( $result['edit_link'] ) ) {
+            $actions['view'] = '<a href="' . esc_url( $result['edit_link'] ) . '">' . __( 'View', 'gemini-ai-writer' ) . '</a>';
+        } elseif ( 'failed' === $status ) {
+            if ( ! empty( $result['edit_link'] ) ) {
+                $actions['view'] = '<a href="' . esc_url( $result['edit_link'] ) . '">' . __( 'View', 'gemini-ai-writer' ) . '</a>';
+            } elseif ( ! empty( $result['content_html'] ) ) {
+                $url = add_query_arg( [ 'page' => 'gemini-ai-writer-queue', 'action' => 'view', 'id' => $item->ID ], admin_url( 'admin.php' ) );
+                $actions['view'] = '<a href="' . esc_url( $url ) . '">' . __( 'View', 'gemini-ai-writer' ) . '</a>';
+            }
+            $delete_url = wp_nonce_url( add_query_arg( [ 'page' => 'gemini-ai-writer-queue', 'action' => 'delete', 'id' => $item->ID ], admin_url( 'admin.php' ) ), 'gemini_ai_writer_delete_' . $item->ID );
+            $actions['delete'] = '<a href="' . esc_url( $delete_url ) . '">' . __( 'Cancel', 'gemini-ai-writer' ) . '</a>';
+        }
+        return esc_html( $display ) . $this->row_actions( $actions );
+    }
+
+    protected function column_type( $item ) {
+        $params = get_post_meta( $item->ID, '_queue_params', true );
+        $type   = isset( $params['content_type'] ) ? $params['content_type'] : '';
+        return isset( $this->content_types[ $type ] ) ? esc_html( $this->content_types[ $type ] ) : esc_html( $type );
+    }
+
+    protected function column_date( $item ) {
+        return esc_html( mysql2date( get_option( 'date_format' ), $item->post_date ) );
+    }
+
+    public function prepare_items() {
+        $this->current_type = isset( $_GET['content_type'] ) ? sanitize_key( $_GET['content_type'] ) : '';
+        $posts = get_posts([
+            'post_type'      => 'gemini_queue_item',
+            'post_status'    => 'private',
+            'numberposts'    => -1,
+            'orderby'        => 'ID',
+            'order'          => 'DESC',
+        ]);
+        $items = [];
+        $this->counts = array_fill_keys( array_merge( [ 'all' ], array_keys( $this->content_types ) ), 0 );
+        foreach ( $posts as $p ) {
+            $params = get_post_meta( $p->ID, '_queue_params', true );
+            $type   = isset( $params['content_type'] ) ? $params['content_type'] : '';
+            $this->counts['all']++;
+            if ( isset( $this->counts[ $type ] ) ) {
+                $this->counts[ $type ]++;
+            }
+            if ( $this->current_type && $type !== $this->current_type ) {
+                continue;
+            }
+            $items[] = $p;
+        }
+        $per_page     = 20;
+        $current_page = $this->get_pagenum();
+        $total_items  = count( $items );
+        $this->items  = array_slice( $items, ( $current_page - 1 ) * $per_page, $per_page );
+        $this->set_pagination_args([
+            'total_items' => $total_items,
+            'per_page'    => $per_page,
+            'total_pages' => ceil( $total_items / $per_page ),
+        ]);
+    }
+
+    protected function get_views() {
+        $current = $this->current_type ? $this->current_type : 'all';
+        $base_url = admin_url( 'admin.php?page=gemini-ai-writer-queue' );
+        $views    = [];
+        $labels   = [ 'all' => __( 'همه', 'gemini-ai-writer' ) ] + $this->content_types;
+        foreach ( $labels as $slug => $label ) {
+            $url   = ( 'all' === $slug ) ? $base_url : add_query_arg( 'content_type', $slug, $base_url );
+            $class = ( $current === $slug ) ? ' class="current"' : '';
+            $count = isset( $this->counts[ $slug ] ) ? $this->counts[ $slug ] : 0;
+            $views[ $slug ] = '<a href="' . esc_url( $url ) . '"' . $class . '>' . esc_html( $label ) . ' <span class="count">(' . intval( $count ) . ')</span></a>';
+        }
+        return $views;
+    }
+}
+
+function gemini_ai_writer_render_queue_page() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_die( __( 'شما دسترسی لازم برای مشاهده این صفحه را ندارید.', 'gemini-ai-writer' ) );
+    }
+
+    $action  = isset( $_GET['action'] ) ? sanitize_key( $_GET['action'] ) : '';
+    $item_id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
+
+    if ( 'delete' === $action && $item_id && wp_verify_nonce( $_GET['_wpnonce'], 'gemini_ai_writer_delete_' . $item_id ) ) {
+        wp_delete_post( $item_id, true );
+        echo '<div class="updated"><p>' . esc_html__( 'Item deleted.', 'gemini-ai-writer' ) . '</p></div>';
+    }
+
+    if ( 'view' === $action && $item_id ) {
+        $result = get_post_meta( $item_id, '_result', true );
+        echo '<div class="notice notice-info">';
+        if ( ! empty( $result['edit_link'] ) ) {
+            echo '<p><a href="' . esc_url( $result['edit_link'] ) . '" target="_blank">' . esc_html__( 'Open generated item', 'gemini-ai-writer' ) . '</a></p>';
+        }
+        if ( ! empty( $result['content_html'] ) ) {
+            echo wp_kses_post( $result['content_html'] );
+        }
+        if ( ! empty( $result['message'] ) ) {
+            echo '<p>' . esc_html( $result['message'] ) . '</p>';
+        }
+        echo '</div>';
+    }
+
+    $table = new Gemini_AI_Writer_Queue_Table();
+    $table->prepare_items();
+    ?>
+    <div class="wrap">
+        <h1><?php _e( 'صف تولید', 'gemini-ai-writer' ); ?></h1>
+        <form method="get">
+            <input type="hidden" name="page" value="gemini-ai-writer-queue" />
+            <?php $table->views(); ?>
+            <?php $table->display(); ?>
+        </form>
+    </div>
+    <?php
+}
+
+?>
