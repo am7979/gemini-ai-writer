@@ -432,6 +432,7 @@
 
             var formData = $form.serialize();
             formData += '&action=gemini_generate_content';
+
             var providerVal = $('#gemini_ai_provider_setting').val();
             if (typeof providerVal === 'undefined') {
                 providerVal = geminiAiWriterAdmin.defaultAiProvider || 'google';
