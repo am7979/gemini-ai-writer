@@ -4,6 +4,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Queue handling functions with basic rate limiting.
+ *
+ * Two transients track API usage:
+ * - `gemini_ai_writer_minute_count` resets every minute.
+ * - `gemini_ai_writer_daily_count` lasts for 24 hours.
+ * Processing pauses when 10 requests per minute or 500 per day are reached.
+ */
+
+if ( ! defined( 'GEMINI_AI_WRITER_MINUTE_LIMIT' ) ) {
+    define( 'GEMINI_AI_WRITER_MINUTE_LIMIT', 10 );
+}
+if ( ! defined( 'GEMINI_AI_WRITER_DAILY_LIMIT' ) ) {
+    define( 'GEMINI_AI_WRITER_DAILY_LIMIT', 500 );
+}
+
+/**
  * Register queue item post type.
  */
 function gemini_ai_writer_register_queue_cpt() {
@@ -68,9 +84,38 @@ function gemini_ai_writer_get_next_queue_item() {
 }
 
 /**
+ * Check if rate limits are exceeded.
+ *
+ * @return bool
+ */
+function gemini_ai_writer_rate_limit_exceeded() {
+    $minute = (int) get_transient( 'gemini_ai_writer_minute_count' );
+    $daily  = (int) get_transient( 'gemini_ai_writer_daily_count' );
+
+    return ( $minute >= GEMINI_AI_WRITER_MINUTE_LIMIT ) || ( $daily >= GEMINI_AI_WRITER_DAILY_LIMIT );
+}
+
+/**
+ * Increment usage counters stored in transients.
+ */
+function gemini_ai_writer_increment_usage_counters() {
+    $minute = (int) get_transient( 'gemini_ai_writer_minute_count' );
+    set_transient( 'gemini_ai_writer_minute_count', $minute + 1, MINUTE_IN_SECONDS );
+
+    $daily = (int) get_transient( 'gemini_ai_writer_daily_count' );
+    set_transient( 'gemini_ai_writer_daily_count', $daily + 1, DAY_IN_SECONDS );
+}
+
+/**
  * Process queue items sequentially.
  */
 function gemini_ai_writer_process_queue() {
+    // Pause processing when usage limits are reached.
+    if ( gemini_ai_writer_rate_limit_exceeded() ) {
+        wp_schedule_single_event( time() + 60, 'gemini_ai_writer_process_queue_event' );
+        return;
+    }
+
     $item_id = gemini_ai_writer_get_next_queue_item();
     if ( ! $item_id ) {
         return;
@@ -85,6 +130,7 @@ function gemini_ai_writer_process_queue() {
     }
 
     $result = gemini_ai_writer_generate_content_from_queue( $params );
+    gemini_ai_writer_increment_usage_counters();
 
     update_post_meta( $item_id, '_result', $result );
     update_post_meta( $item_id, '_status', $result['success'] ? 'complete' : 'failed' );

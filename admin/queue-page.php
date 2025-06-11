@@ -123,6 +123,7 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
                 }
                 update_post_meta( $id, '_status', 'processing' );
                 $result = gemini_ai_writer_generate_content_from_queue( $params );
+                gemini_ai_writer_increment_usage_counters();
                 update_post_meta( $id, '_result', $result );
                 update_post_meta( $id, '_status', $result['success'] ? 'complete' : 'failed' );
             }
@@ -247,6 +248,7 @@ function gemini_ai_writer_ajax_process_queue_item() {
 
     update_post_meta( $id, '_status', 'processing' );
     $result = gemini_ai_writer_generate_content_from_queue( $params );
+    gemini_ai_writer_increment_usage_counters();
     update_post_meta( $id, '_result', $result );
     update_post_meta( $id, '_status', $result['success'] ? 'complete' : 'failed' );
 
