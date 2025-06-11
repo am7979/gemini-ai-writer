@@ -87,32 +87,10 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
         $actions = [];
         $result  = get_post_meta( $item->ID, '_result', true );
 
-        $details_url = add_query_arg(
-            [
-                'page'       => 'gemini-ai-writer-queue',
-                'action'     => 'details',
-                'id'         => $item->ID,
-                'TB_iframe'  => 'true',
-                'width'      => 600,
-                'height'     => 550,
-            ],
-            admin_url( 'admin.php' )
-        );
-        $actions['details'] = '<a href="' . esc_url( $details_url ) . '" class="thickbox gemini-queue-details">' . __( 'جزئیات', 'gemini-ai-writer' ) . '</a>';
+        $actions['details'] = '<a href="#" class="gemini-queue-details" data-id="' . esc_attr( $item->ID ) . '">' . __( 'جزئیات', 'gemini-ai-writer' ) . '</a>';
 
         if ( ( 'complete' === $status && ! empty( $result['edit_link'] ) ) || ! empty( $result['content_html'] ) ) {
-            $view_url = add_query_arg(
-                [
-                    'page'      => 'gemini-ai-writer-queue',
-                    'action'    => 'view_result',
-                    'id'        => $item->ID,
-                    'TB_iframe' => 'true',
-                    'width'     => 600,
-                    'height'    => 550,
-                ],
-                admin_url( 'admin.php' )
-            );
-            $actions['view_result'] = '<a href="' . esc_url( $view_url ) . '" class="thickbox gemini-view-result">' . __( 'مشاهده نتیجه', 'gemini-ai-writer' ) . '</a>';
+            $actions['view_result'] = '<a href="#" class="gemini-view-result" data-id="' . esc_attr( $item->ID ) . '">' . __( 'مشاهده نتیجه', 'gemini-ai-writer' ) . '</a>';
         }
 
         if ( 'trash' === $item->post_status ) {
@@ -258,8 +236,7 @@ function gemini_ai_writer_render_queue_page() {
         wp_die( __( 'شما دسترسی لازم برای مشاهده این صفحه را ندارید.', 'gemini-ai-writer' ) );
     }
 
-    // Ensure Thickbox assets are available on the queue page.
-    add_thickbox();
+
 
     $action  = isset( $_GET['action'] ) ? sanitize_key( $_GET['action'] ) : '';
     $item_id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
@@ -293,7 +270,6 @@ function gemini_ai_writer_render_queue_page() {
     }
 
     if ( 'details' === $action && $item_id ) {
-        add_thickbox();
         $params = get_post_meta( $item_id, '_queue_params', true );
         echo '<div class="wrap"><h2>' . esc_html__( 'جزئیات', 'gemini-ai-writer' ) . '</h2><table class="widefat">';
         foreach ( (array) $params as $key => $value ) {
@@ -304,7 +280,6 @@ function gemini_ai_writer_render_queue_page() {
     }
 
     if ( 'view_result' === $action && $item_id ) {
-        add_thickbox();
         $status = get_post_meta( $item_id, '_status', true );
         $result = get_post_meta( $item_id, '_result', true );
         $params = get_post_meta( $item_id, '_queue_params', true );
@@ -398,6 +373,67 @@ function gemini_ai_writer_ajax_delete_queue_item() {
     }
 }
 add_action( 'wp_ajax_gemini_delete_queue_item', 'gemini_ai_writer_ajax_delete_queue_item' );
+
+function gemini_get_queue_item_details() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_send_json_error( __( 'You do not have permission to perform this action.', 'gemini-ai-writer' ) );
+    }
+    $nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+    if ( ! wp_verify_nonce( $nonce, 'gemini_ai_writer_get_item_details' ) ) {
+        wp_send_json_error( __( 'Security check failed.', 'gemini-ai-writer' ) );
+    }
+
+    $id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
+    if ( ! $id ) {
+        wp_send_json_error( __( 'Invalid item ID.', 'gemini-ai-writer' ) );
+    }
+
+    $params = get_post_meta( $id, '_queue_params', true );
+    if ( ! is_array( $params ) ) {
+        wp_send_json_error( __( 'Queue item not found.', 'gemini-ai-writer' ) );
+    }
+
+    ob_start();
+    echo '<h2>' . esc_html__( 'جزئیات', 'gemini-ai-writer' ) . '</h2>';
+    echo '<table class="widefat">';
+    foreach ( (array) $params as $key => $value ) {
+        echo '<tr><th>' . esc_html( $key ) . '</th><td>' . esc_html( is_array( $value ) ? wp_json_encode( $value ) : $value ) . '</td></tr>';
+    }
+    echo '</table>';
+    $html = ob_get_clean();
+    wp_send_json_success( $html );
+}
+add_action( 'wp_ajax_gemini_get_queue_item_details', 'gemini_get_queue_item_details' );
+
+function gemini_get_queue_item_result() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_send_json_error( __( 'You do not have permission to perform this action.', 'gemini-ai-writer' ) );
+    }
+    $nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+    if ( ! wp_verify_nonce( $nonce, 'gemini_ai_writer_get_item_result' ) ) {
+        wp_send_json_error( __( 'Security check failed.', 'gemini-ai-writer' ) );
+    }
+
+    $id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
+    if ( ! $id ) {
+        wp_send_json_error( __( 'Invalid item ID.', 'gemini-ai-writer' ) );
+    }
+
+    $status = get_post_meta( $id, '_status', true );
+    $result = get_post_meta( $id, '_result', true );
+
+    ob_start();
+    echo '<h2>' . esc_html__( 'مشاهده نتیجه', 'gemini-ai-writer' ) . '</h2>';
+    if ( 'complete' === $status && ! empty( $result['edit_link'] ) ) {
+        echo '<p><a href="' . esc_url( $result['edit_link'] ) . '" target="_blank">' . esc_html__( 'Edit Content', 'gemini-ai-writer' ) . '</a></p>';
+    }
+    if ( ! empty( $result['content_html'] ) ) {
+        echo '<div class="gemini-queue-result">' . wp_kses_post( $result['content_html'] ) . '</div>';
+    }
+    $html = ob_get_clean();
+    wp_send_json_success( $html );
+}
+add_action( 'wp_ajax_gemini_get_queue_item_result', 'gemini_get_queue_item_result' );
 
 function gemini_ai_writer_ajax_start_queue() {
     if ( ! current_user_can( 'manage_options' ) ) {

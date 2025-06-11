@@ -162,6 +162,8 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             'startQueueNonce'          => wp_create_nonce( 'gemini_ai_writer_start_queue' ),
             'queueStartedText'         => __( 'Queue started.', 'gemini-ai-writer' ),
             'queuePausedText'          => __( 'Queue started. Rate limit reached, processing paused.', 'gemini-ai-writer' ),
+            'getItemDetailsNonce'      => wp_create_nonce( 'gemini_ai_writer_get_item_details' ),
+            'getItemResultNonce'       => wp_create_nonce( 'gemini_ai_writer_get_item_result' ),
         ]
     );
 }
