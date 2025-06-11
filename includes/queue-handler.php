@@ -130,6 +130,27 @@ function gemini_ai_writer_process_queue_item( $item_id ) {
 }
 
 /**
+ * Process a specific queue item respecting rate limits.
+ *
+ * @param int $item_id Queue item ID.
+ * @return bool True on success, false otherwise.
+ */
+function gemini_ai_writer_process_single_item( $item_id ) {
+    if ( gemini_ai_writer_rate_limit_exceeded() ) {
+        wp_schedule_single_event( time() + 60, 'gemini_ai_writer_process_queue_event' );
+        return false;
+    }
+
+    if ( ! $item_id ) {
+        return false;
+    }
+
+    gemini_ai_writer_process_queue_item( $item_id );
+
+    return true;
+}
+
+/**
  * Process next queue item when cron fires.
  */
 function gemini_ai_writer_process_queue() {
