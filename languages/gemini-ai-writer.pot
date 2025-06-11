@@ -25,6 +25,10 @@ msgstr ""
 msgid "جزئیات"
 msgstr ""
 
+#: admin/queue-page.php:35
+msgid "مشاهده نتیجه"
+msgstr ""
+
 #: admin/queue-page.php:36 admin/admin-page-content.php:164
 msgid "نوع محتوا"
 msgstr ""
@@ -51,6 +55,9 @@ msgstr ""
 
 #: admin/queue-page.php:104
 msgid "Start Queue"
+msgstr ""
+
+msgid "Start"
 msgstr ""
 
 #: admin/queue-page.php:175

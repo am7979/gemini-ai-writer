@@ -720,6 +720,15 @@
             });
         });
 
+        $(document).on('click', '.gemini-view-result, .gemini-queue-details', function(e) {
+            e.preventDefault();
+            if (typeof tb_show === 'function') {
+                tb_show('', $(this).attr('href'));
+            } else {
+                window.location.href = $(this).attr('href');
+            }
+        });
+
         function startQueue(ids) {
             $.post(geminiAiWriterAdmin.adminAjaxUrl, {
                 action: 'gemini_start_queue',
