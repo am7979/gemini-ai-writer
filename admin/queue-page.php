@@ -54,9 +54,16 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
             'complete'   => 'yes',
             'failed'     => 'no-alt',
         ];
-        $icon  = isset( $icons[ $status ] ) ? $icons[ $status ] : 'clock';
-        $extra = ( 'processing' === $status ) ? ' spin' : '';
-        return '<span class="dashicons dashicons-' . esc_attr( $icon ) . $extra . '"></span>';
+        $icon   = isset( $icons[ $status ] ) ? $icons[ $status ] : 'clock';
+        $extra  = ( 'processing' === $status ) ? ' spin' : '';
+        $output = '<span class="dashicons dashicons-' . esc_attr( $icon ) . $extra . '"></span>';
+
+        if ( 'pending' === $status ) {
+            $output .= ' <span class="dashicons dashicons-controls-play gemini-queue-start" style="color:#46b450" data-id="' . esc_attr( $item->ID ) . '" title="' . esc_attr__( 'Process item', 'gemini-ai-writer' ) . '"></span>';
+            $output .= ' <span class="dashicons dashicons-dismiss gemini-queue-delete" style="color:#dc3232" data-id="' . esc_attr( $item->ID ) . '" title="' . esc_attr__( 'Delete item', 'gemini-ai-writer' ) . '"></span>';
+        }
+
+        return $output;
     }
 
     protected function column_details( $item ) {
@@ -218,5 +225,56 @@ function gemini_ai_writer_render_queue_page() {
     </div>
     <?php
 }
+
+function gemini_ai_writer_ajax_process_queue_item() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_send_json_error( __( 'You do not have permission to perform this action.', 'gemini-ai-writer' ) );
+    }
+    $nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+    if ( ! wp_verify_nonce( $nonce, 'gemini_ai_writer_process_item' ) ) {
+        wp_send_json_error( __( 'Security check failed.', 'gemini-ai-writer' ) );
+    }
+
+    $id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
+    if ( ! $id ) {
+        wp_send_json_error( __( 'Invalid item ID.', 'gemini-ai-writer' ) );
+    }
+
+    $params = get_post_meta( $id, '_queue_params', true );
+    if ( ! is_array( $params ) ) {
+        wp_send_json_error( __( 'Queue item not found.', 'gemini-ai-writer' ) );
+    }
+
+    update_post_meta( $id, '_status', 'processing' );
+    $result = gemini_ai_writer_generate_content_from_queue( $params );
+    update_post_meta( $id, '_result', $result );
+    update_post_meta( $id, '_status', $result['success'] ? 'complete' : 'failed' );
+
+    if ( $result['success'] ) {
+        wp_send_json_success( __( 'Item processed.', 'gemini-ai-writer' ) );
+    }
+
+    wp_send_json_error( $result['message'] );
+}
+add_action( 'wp_ajax_gemini_process_queue_item', 'gemini_ai_writer_ajax_process_queue_item' );
+
+function gemini_ai_writer_ajax_delete_queue_item() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_send_json_error( __( 'You do not have permission to perform this action.', 'gemini-ai-writer' ) );
+    }
+    $nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+    if ( ! wp_verify_nonce( $nonce, 'gemini_ai_writer_delete_item' ) ) {
+        wp_send_json_error( __( 'Security check failed.', 'gemini-ai-writer' ) );
+    }
+
+    $id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
+    if ( ! $id ) {
+        wp_send_json_error( __( 'Invalid item ID.', 'gemini-ai-writer' ) );
+    }
+
+    wp_delete_post( $id, true );
+    wp_send_json_success( __( 'Item deleted.', 'gemini-ai-writer' ) );
+}
+add_action( 'wp_ajax_gemini_delete_queue_item', 'gemini_ai_writer_ajax_delete_queue_item' );
 
 ?>

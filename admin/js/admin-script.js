@@ -670,6 +670,54 @@
                 $feedbackArea.text((geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + errorThrown).css('color', 'red');
                 $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'افزودن به صف تولید');
             });
+
+        });
+
+        // --- Queue item actions ---
+        $(document).on('click', '.gemini-queue-start', function(e) {
+            e.preventDefault();
+            var id = $(this).data('id');
+            var $icon = $(this);
+            $icon.addClass('spin');
+            $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                action: 'gemini_process_queue_item',
+                id: id,
+                nonce: geminiAiWriterAdmin.processItemNonce
+            }, function(resp) {
+                if (resp && resp.success) {
+                    alert(geminiAiWriterAdmin.itemProcessedText || 'Item processed.');
+                    location.reload();
+                } else {
+                    alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.')); 
+                    $icon.removeClass('spin');
+                }
+            }).fail(function() {
+                alert(geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.');
+                $icon.removeClass('spin');
+            });
+        });
+
+        $(document).on('click', '.gemini-queue-delete', function(e) {
+            e.preventDefault();
+            if (!confirm(geminiAiWriterAdmin.queueItemDeleteConfirmText || 'Delete item?')) {
+                return;
+            }
+            var id = $(this).data('id');
+            var $icon = $(this);
+            $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                action: 'gemini_delete_queue_item',
+                id: id,
+                nonce: geminiAiWriterAdmin.deleteItemNonce
+            }, function(resp) {
+                if (resp && resp.success) {
+                    alert(geminiAiWriterAdmin.itemDeletedText || 'Item deleted.');
+                    location.reload();
+                } else {
+                    alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.'));
+                }
+            }).fail(function() {
+                alert(geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.');
+            });
         });
 
     }); // End document ready
