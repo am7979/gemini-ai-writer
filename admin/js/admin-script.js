@@ -432,9 +432,12 @@
 
             var formData = $form.serialize();
             formData += '&action=gemini_generate_content';
-            formData += '&gemini_ai_provider=' + encodeURIComponent($('#gemini_ai_provider_setting').val());
-            formData += '&gemini_google_model=' + encodeURIComponent($('#gemini_google_model_setting').val());
-            formData += '&gemini_internet_usage=' + encodeURIComponent($('#gemini_internet_usage_setting').val());
+            var provider = $('#gemini_ai_provider_setting').length ? $('#gemini_ai_provider_setting').val() : (geminiAiWriterAdmin.defaultAiProvider || 'google');
+            var model = $('#gemini_google_model_setting').length ? $('#gemini_google_model_setting').val() : (geminiAiWriterAdmin.defaultGoogleModel || 'gemini-2.0-flash');
+            var netUsage = $('#gemini_internet_usage_setting').length ? $('#gemini_internet_usage_setting').val() : (geminiAiWriterAdmin.currentInternetUsage || 'enabled');
+            formData += '&gemini_ai_provider=' + encodeURIComponent(provider);
+            formData += '&gemini_google_model=' + encodeURIComponent(model);
+            formData += '&gemini_internet_usage=' + encodeURIComponent(netUsage);
 
             $.post(geminiAiWriterAdmin.adminAjaxUrl, formData, function(response) {
                 if (response.success && response.edit_link) {
@@ -615,9 +618,12 @@
             $feedbackArea.text(geminiAiWriterAdmin.processingText || 'در حال پردازش...').css('color', 'blue').show();
 
             var formData = $generateForm.serialize();
-            formData += '&gemini_ai_provider=' + encodeURIComponent($('#gemini_ai_provider_setting').val());
-            formData += '&gemini_google_model=' + encodeURIComponent($('#gemini_google_model_setting').val());
-            formData += '&gemini_internet_usage=' + encodeURIComponent($('#gemini_internet_usage_setting').val());
+            var provider = $('#gemini_ai_provider_setting').length ? $('#gemini_ai_provider_setting').val() : (geminiAiWriterAdmin.defaultAiProvider || 'google');
+            var model = $('#gemini_google_model_setting').length ? $('#gemini_google_model_setting').val() : (geminiAiWriterAdmin.defaultGoogleModel || 'gemini-2.0-flash');
+            var netUsage = $('#gemini_internet_usage_setting').length ? $('#gemini_internet_usage_setting').val() : (geminiAiWriterAdmin.currentInternetUsage || 'enabled');
+            formData += '&gemini_ai_provider=' + encodeURIComponent(provider);
+            formData += '&gemini_google_model=' + encodeURIComponent(model);
+            formData += '&gemini_internet_usage=' + encodeURIComponent(netUsage);
             formData += '&action=gemini_generate_content&gemini_generate_nonce=' + geminiAiWriterAdmin.generateContentNonce;
 
             $.post(geminiAiWriterAdmin.adminAjaxUrl, formData, function(response) {
