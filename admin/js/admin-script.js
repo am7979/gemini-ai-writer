@@ -720,6 +720,48 @@
             });
         });
 
+        function startQueue(ids) {
+            $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                action: 'gemini_start_queue',
+                ids: ids,
+                nonce: geminiAiWriterAdmin.startQueueNonce
+            }, function(resp) {
+                if (resp && resp.success) {
+                    alert(resp.data || geminiAiWriterAdmin.queueStartedText || 'Queue started.');
+                    location.reload();
+                } else {
+                    alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.'));
+                }
+            }).fail(function() {
+                alert(geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.');
+            });
+        }
+
+        $('#gemini-start-queue-btn').on('click', function(e) {
+            e.preventDefault();
+            var ids = [];
+            $('tbody th.check-column input[type="checkbox"]:checked').each(function() {
+                ids.push($(this).val());
+            });
+            startQueue(ids);
+        });
+
+        $('#doaction, #doaction2').on('click', function(e) {
+            var $form = $(this).closest('form');
+            var action = $form.find('select[name="action"]').val();
+            if (!action || action === '-1') {
+                action = $form.find('select[name="action2"]').val();
+            }
+            if (action === 'start_queue') {
+                e.preventDefault();
+                var ids = [];
+                $form.find('tbody th.check-column input[type="checkbox"]:checked').each(function() {
+                    ids.push($(this).val());
+                });
+                startQueue(ids);
+            }
+        });
+
     }); // End document ready
 
 })(jQuery);
