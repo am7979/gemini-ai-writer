@@ -699,7 +699,7 @@
 
         $(document).on('click', '.gemini-queue-delete', function(e) {
             e.preventDefault();
-            if (!confirm(geminiAiWriterAdmin.queueItemDeleteConfirmText || 'Delete item?')) {
+            if (!confirm(geminiAiWriterAdmin.queueItemDeleteConfirmText || 'Move item to trash?')) {
                 return;
             }
             var id = $(this).data('id');
@@ -710,7 +710,7 @@
                 nonce: geminiAiWriterAdmin.deleteItemNonce
             }, function(resp) {
                 if (resp && resp.success) {
-                    alert(geminiAiWriterAdmin.itemDeletedText || 'Item deleted.');
+                    alert(geminiAiWriterAdmin.itemDeletedText || 'Item moved to trash.');
                     location.reload();
                 } else {
                     alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.'));
