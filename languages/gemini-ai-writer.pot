@@ -603,9 +603,29 @@ msgstr ""
 msgid "همه"
 msgstr ""
 
+#: admin/queue-page.php
+msgid "Trash"
+msgstr ""
+
+#: admin/queue-page.php
+msgid "Restore"
+msgstr ""
+
+#: admin/queue-page.php
+msgid "Delete Permanently"
+msgstr ""
+
 #: admin/queue-page.php:232 admin/queue-page.php:245 admin/queue-page.php:341
 #: includes/enqueue-scripts.php:159
 msgid "Item moved to trash."
+msgstr ""
+
+#: admin/queue-page.php admin/js/admin-script.js includes/enqueue-scripts.php
+msgid "Item restored."
+msgstr ""
+
+#: admin/queue-page.php admin/js/admin-script.js includes/enqueue-scripts.php
+msgid "Item permanently deleted."
 msgstr ""
 
 #: admin/queue-page.php:237 admin/queue-page.php:319

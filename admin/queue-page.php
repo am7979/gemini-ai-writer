@@ -19,6 +19,8 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
 
     public $counts = [];
     public $current_type = '';
+    public $current_status = 'active';
+    public $trash_count = 0;
 
     public function __construct() {
         parent::__construct( [
@@ -113,9 +115,14 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
             $actions['view_result'] = '<a href="' . esc_url( $view_url ) . '" class="thickbox gemini-view-result">' . __( 'مشاهده نتیجه', 'gemini-ai-writer' ) . '</a>';
         }
 
-        if ( 'failed' === $status ) {
-            $delete_url          = wp_nonce_url( add_query_arg( [ 'page' => 'gemini-ai-writer-queue', 'action' => 'delete', 'id' => $item->ID ], admin_url( 'admin.php' ) ), 'gemini_ai_writer_delete_' . $item->ID );
-            $actions['delete']   = '<a href="' . esc_url( $delete_url ) . '">' . __( 'Cancel', 'gemini-ai-writer' ) . '</a>';
+        if ( 'trash' === $item->post_status ) {
+            $restore_url = wp_nonce_url( add_query_arg( [ 'page' => 'gemini-ai-writer-queue', 'action' => 'restore', 'id' => $item->ID ], admin_url( 'admin.php' ) ), 'gemini_ai_writer_restore_' . $item->ID );
+            $delete_url  = wp_nonce_url( add_query_arg( [ 'page' => 'gemini-ai-writer-queue', 'action' => 'force_delete', 'id' => $item->ID ], admin_url( 'admin.php' ) ), 'gemini_ai_writer_force_delete_' . $item->ID );
+            $actions['restore'] = '<a href="' . esc_url( $restore_url ) . '">' . __( 'Restore', 'gemini-ai-writer' ) . '</a>';
+            $actions['delete']  = '<a href="' . esc_url( $delete_url ) . '">' . __( 'Delete Permanently', 'gemini-ai-writer' ) . '</a>';
+        } elseif ( 'failed' === $status ) {
+            $delete_url        = wp_nonce_url( add_query_arg( [ 'page' => 'gemini-ai-writer-queue', 'action' => 'delete', 'id' => $item->ID ], admin_url( 'admin.php' ) ), 'gemini_ai_writer_delete_' . $item->ID );
+            $actions['delete'] = '<a href="' . esc_url( $delete_url ) . '">' . __( 'Cancel', 'gemini-ai-writer' ) . '</a>';
         }
 
         return esc_html( $display ) . $this->row_actions( $actions );
@@ -167,26 +174,44 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
     }
 
     public function prepare_items() {
-        $this->current_type = isset( $_GET['content_type'] ) ? sanitize_key( $_GET['content_type'] ) : '';
+        $this->current_type   = isset( $_GET['content_type'] ) ? sanitize_key( $_GET['content_type'] ) : '';
+        $this->current_status = isset( $_GET['status'] ) ? sanitize_key( $_GET['status'] ) : 'active';
+
         $posts = get_posts([
-            'post_type'      => 'gemini_queue_item',
-            'post_status'    => 'private',
-            'numberposts'    => -1,
-            'orderby'        => 'ID',
-            'order'          => 'DESC',
+            'post_type'   => 'gemini_queue_item',
+            'post_status' => [ 'private', 'trash' ],
+            'numberposts' => -1,
+            'orderby'     => 'ID',
+            'order'       => 'DESC',
         ]);
-        $items = [];
-        $this->counts = array_fill_keys( array_merge( [ 'all' ], array_keys( $this->content_types ) ), 0 );
+
+        $items          = [];
+        $this->trash_count = 0;
+        $this->counts   = array_fill_keys( array_merge( [ 'all' ], array_keys( $this->content_types ) ), 0 );
+
         foreach ( $posts as $p ) {
             $params = get_post_meta( $p->ID, '_queue_params', true );
             $type   = isset( $params['content_type'] ) ? $params['content_type'] : '';
-            $this->counts['all']++;
-            if ( isset( $this->counts[ $type ] ) ) {
-                $this->counts[ $type ]++;
+
+            if ( 'trash' === $p->post_status ) {
+                $this->trash_count++;
+            } else {
+                $this->counts['all']++;
+                if ( isset( $this->counts[ $type ] ) ) {
+                    $this->counts[ $type ]++;
+                }
+            }
+
+            if ( 'trash' === $this->current_status && 'trash' !== $p->post_status ) {
+                continue;
+            }
+            if ( 'trash' !== $this->current_status && 'trash' === $p->post_status ) {
+                continue;
             }
             if ( $this->current_type && $type !== $this->current_type ) {
                 continue;
             }
+
             $items[] = $p;
         }
         $per_page     = 20;
@@ -202,16 +227,28 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
     }
 
     protected function get_views() {
-        $current = $this->current_type ? $this->current_type : 'all';
-        $base_url = admin_url( 'admin.php?page=gemini-ai-writer-queue' );
-        $views    = [];
-        $labels   = [ 'all' => __( 'همه', 'gemini-ai-writer' ) ] + $this->content_types;
+        $current_type   = $this->current_type ? $this->current_type : 'all';
+        $current_status = $this->current_status;
+        $base_url       = admin_url( 'admin.php?page=gemini-ai-writer-queue' );
+        if ( 'trash' === $current_status ) {
+            $base_url = add_query_arg( 'status', 'trash', $base_url );
+        }
+        $views  = [];
+        $labels = [ 'all' => __( 'همه', 'gemini-ai-writer' ) ] + $this->content_types;
         foreach ( $labels as $slug => $label ) {
             $url   = ( 'all' === $slug ) ? $base_url : add_query_arg( 'content_type', $slug, $base_url );
-            $class = ( $current === $slug ) ? ' class="current"' : '';
+            $class = ( $current_type === $slug && 'trash' !== $current_status ) ? ' class="current"' : '';
             $count = isset( $this->counts[ $slug ] ) ? $this->counts[ $slug ] : 0;
             $views[ $slug ] = '<a href="' . esc_url( $url ) . '"' . $class . '>' . esc_html( $label ) . ' <span class="count">(' . intval( $count ) . ')</span></a>';
         }
+
+        $trash_url = add_query_arg( 'status', 'trash', admin_url( 'admin.php?page=gemini-ai-writer-queue' ) );
+        if ( $this->current_type ) {
+            $trash_url = add_query_arg( 'content_type', $this->current_type, $trash_url );
+        }
+        $class          = ( 'trash' === $current_status ) ? ' class="current"' : '';
+        $views['trash'] = '<a href="' . esc_url( $trash_url ) . '"' . $class . '>' . __( 'Trash', 'gemini-ai-writer' ) . ' <span class="count">(' . intval( $this->trash_count ) . ')</span></a>';
+
         return $views;
     }
 }
@@ -243,6 +280,16 @@ function gemini_ai_writer_render_queue_page() {
             update_post_meta( $item_id, '_status', 'failed' );
         }
         echo '<div class="updated"><p>' . esc_html__( 'Item moved to trash.', 'gemini-ai-writer' ) . '</p></div>';
+    }
+
+    if ( 'restore' === $action && $item_id && wp_verify_nonce( $_GET['_wpnonce'], 'gemini_ai_writer_restore_' . $item_id ) ) {
+        wp_untrash_post( $item_id );
+        echo '<div class="updated"><p>' . esc_html__( 'Item restored.', 'gemini-ai-writer' ) . '</p></div>';
+    }
+
+    if ( 'force_delete' === $action && $item_id && wp_verify_nonce( $_GET['_wpnonce'], 'gemini_ai_writer_force_delete_' . $item_id ) ) {
+        wp_delete_post( $item_id, true );
+        echo '<div class="updated"><p>' . esc_html__( 'Item permanently deleted.', 'gemini-ai-writer' ) . '</p></div>';
     }
 
     if ( 'details' === $action && $item_id ) {
@@ -336,8 +383,19 @@ function gemini_ai_writer_ajax_delete_queue_item() {
         wp_send_json_error( __( 'Invalid item ID.', 'gemini-ai-writer' ) );
     }
 
-    wp_trash_post( $id );
-    wp_send_json_success( __( 'Item moved to trash.', 'gemini-ai-writer' ) );
+    $restore = isset( $_POST['restore'] ) && '1' === $_POST['restore'];
+    $force   = isset( $_POST['force'] ) && '1' === $_POST['force'];
+
+    if ( $restore ) {
+        wp_untrash_post( $id );
+        wp_send_json_success( __( 'Item restored.', 'gemini-ai-writer' ) );
+    } elseif ( $force || 'trash' === get_post_status( $id ) ) {
+        wp_delete_post( $id, true );
+        wp_send_json_success( __( 'Item permanently deleted.', 'gemini-ai-writer' ) );
+    } else {
+        wp_trash_post( $id );
+        wp_send_json_success( __( 'Item moved to trash.', 'gemini-ai-writer' ) );
+    }
 }
 add_action( 'wp_ajax_gemini_delete_queue_item', 'gemini_ai_writer_ajax_delete_queue_item' );
 

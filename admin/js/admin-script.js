@@ -720,6 +720,49 @@
             });
         });
 
+        $(document).on('click', '.gemini-queue-restore', function(e) {
+            e.preventDefault();
+            var id = $(this).data('id');
+            $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                action: 'gemini_delete_queue_item',
+                id: id,
+                restore: 1,
+                nonce: geminiAiWriterAdmin.deleteItemNonce
+            }, function(resp) {
+                if (resp && resp.success) {
+                    alert(geminiAiWriterAdmin.itemRestoredText || 'Item restored.');
+                    location.reload();
+                } else {
+                    alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.'));
+                }
+            }).fail(function() {
+                alert(geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.');
+            });
+        });
+
+        $(document).on('click', '.gemini-queue-delete-permanent', function(e) {
+            e.preventDefault();
+            if (!confirm(geminiAiWriterAdmin.queueItemDeleteConfirmText || 'Move item to trash?')) {
+                return;
+            }
+            var id = $(this).data('id');
+            $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                action: 'gemini_delete_queue_item',
+                id: id,
+                force: 1,
+                nonce: geminiAiWriterAdmin.deleteItemNonce
+            }, function(resp) {
+                if (resp && resp.success) {
+                    alert(geminiAiWriterAdmin.itemDeletedPermText || 'Item permanently deleted.');
+                    location.reload();
+                } else {
+                    alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.'));
+                }
+            }).fail(function() {
+                alert(geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.');
+            });
+        });
+
         $(document).on('click', '.gemini-view-result, .gemini-queue-details', function(e) {
             e.preventDefault();
             if (typeof tb_show === 'function') {
