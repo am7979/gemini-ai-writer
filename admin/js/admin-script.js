@@ -765,11 +765,37 @@
 
         $(document).on('click', '.gemini-view-result, .gemini-queue-details', function(e) {
             e.preventDefault();
-            if (typeof tb_show === 'function') {
-                tb_show('', $(this).attr('href'));
-            } else {
-                window.location.href = $(this).attr('href');
-            }
+            var id = $(this).data('id');
+            var isResult = $(this).hasClass('gemini-view-result');
+            var action = isResult ? 'gemini_get_queue_item_result' : 'gemini_get_queue_item_details';
+            var nonce = isResult ? geminiAiWriterAdmin.getItemResultNonce : geminiAiWriterAdmin.getItemDetailsNonce;
+
+            $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                action: action,
+                id: id,
+                nonce: nonce
+            }, function(resp) {
+                if (resp && resp.success) {
+                    var modalHtml = '<div id="gemini-queue-modal-overlay" class="gemini-product-modal-overlay">' +
+                        '<div id="gemini-queue-modal" class="gemini-product-modal">' +
+                        '<button type="button" class="gemini-queue-modal-close">×</button>' +
+                        resp.data +
+                        '</div></div>';
+                    $('body').append(modalHtml);
+                } else {
+                    alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.'));
+                }
+            }).fail(function() {
+                alert(geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.');
+            });
+        });
+
+        $(document).on('click', '.gemini-queue-modal-close, #gemini-queue-modal-overlay', function() {
+            $('#gemini-queue-modal-overlay').remove();
+        });
+
+        $(document).on('click', '#gemini-queue-modal', function(e) {
+            e.stopPropagation();
         });
 
         function startQueue(ids) {
