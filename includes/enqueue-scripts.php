@@ -117,7 +117,7 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             'redirectingText'       => __( 'موفقیت! در حال انتقال به صفحه ویرایش...', 'gemini-ai-writer' ),
             'processingErrorText'   => __( 'خطا در پردازش:', 'gemini-ai-writer' ),
             'validationErrorText'   => __( 'خطای ورودی:', 'gemini-ai-writer' ),
-            'generateButtonDefaultText' => __( 'تولید و ذخیره پیش‌نویس', 'gemini-ai-writer' ), // متن اصلی دکمه
+            'generateButtonDefaultText' => __( 'افزودن به صف تولید', 'gemini-ai-writer' ),
 
             // --- متون مودال تولید محصول ---
             'chooseProductActionText' => __( 'لطفا یک گزینه را انتخاب کنید:', 'gemini-ai-writer' ),

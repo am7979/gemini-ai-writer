@@ -336,7 +336,7 @@ msgid ""
 msgstr ""
 
 #: admin/admin-page-content.php:466 includes/enqueue-scripts.php:120
-msgid "تولید و ذخیره پیش‌نویس"
+msgid "افزودن به صف تولید"
 msgstr ""
 
 #: admin/handle-form.php:15
