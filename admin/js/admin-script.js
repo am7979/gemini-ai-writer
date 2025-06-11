@@ -432,12 +432,22 @@
 
             var formData = $form.serialize();
             formData += '&action=gemini_generate_content';
-            var provider = $('#gemini_ai_provider_setting').length ? $('#gemini_ai_provider_setting').val() : (geminiAiWriterAdmin.defaultAiProvider || 'google');
-            var model = $('#gemini_google_model_setting').length ? $('#gemini_google_model_setting').val() : (geminiAiWriterAdmin.defaultGoogleModel || 'gemini-2.0-flash');
-            var netUsage = $('#gemini_internet_usage_setting').length ? $('#gemini_internet_usage_setting').val() : (geminiAiWriterAdmin.currentInternetUsage || 'enabled');
-            formData += '&gemini_ai_provider=' + encodeURIComponent(provider);
-            formData += '&gemini_google_model=' + encodeURIComponent(model);
-            formData += '&gemini_internet_usage=' + encodeURIComponent(netUsage);
+
+            var providerVal = $('#gemini_ai_provider_setting').val();
+            if (typeof providerVal === 'undefined') {
+                providerVal = geminiAiWriterAdmin.defaultAiProvider || 'google';
+            }
+            formData += '&gemini_ai_provider=' + encodeURIComponent(providerVal);
+            var googleModelVal = $('#gemini_google_model_setting').val();
+            if (typeof googleModelVal === 'undefined') {
+                googleModelVal = geminiAiWriterAdmin.defaultGoogleModel || 'gemini-2.0-flash';
+            }
+            formData += '&gemini_google_model=' + encodeURIComponent(googleModelVal);
+            var internetUsageVal = $('#gemini_internet_usage_setting').val();
+            if (typeof internetUsageVal === 'undefined') {
+                internetUsageVal = geminiAiWriterAdmin.currentInternetUsage || 'enabled';
+            }
+            formData += '&gemini_internet_usage=' + encodeURIComponent(internetUsageVal);
 
             $.post(geminiAiWriterAdmin.adminAjaxUrl, formData, function(response) {
                 if (response.success && response.edit_link) {
@@ -618,12 +628,21 @@
             $feedbackArea.text(geminiAiWriterAdmin.processingText || 'در حال پردازش...').css('color', 'blue').show();
 
             var formData = $generateForm.serialize();
-            var provider = $('#gemini_ai_provider_setting').length ? $('#gemini_ai_provider_setting').val() : (geminiAiWriterAdmin.defaultAiProvider || 'google');
-            var model = $('#gemini_google_model_setting').length ? $('#gemini_google_model_setting').val() : (geminiAiWriterAdmin.defaultGoogleModel || 'gemini-2.0-flash');
-            var netUsage = $('#gemini_internet_usage_setting').length ? $('#gemini_internet_usage_setting').val() : (geminiAiWriterAdmin.currentInternetUsage || 'enabled');
-            formData += '&gemini_ai_provider=' + encodeURIComponent(provider);
-            formData += '&gemini_google_model=' + encodeURIComponent(model);
-            formData += '&gemini_internet_usage=' + encodeURIComponent(netUsage);
+            var providerVal2 = $('#gemini_ai_provider_setting').val();
+            if (typeof providerVal2 === 'undefined') {
+                providerVal2 = geminiAiWriterAdmin.defaultAiProvider || 'google';
+            }
+            formData += '&gemini_ai_provider=' + encodeURIComponent(providerVal2);
+            var googleModelVal2 = $('#gemini_google_model_setting').val();
+            if (typeof googleModelVal2 === 'undefined') {
+                googleModelVal2 = geminiAiWriterAdmin.defaultGoogleModel || 'gemini-2.0-flash';
+            }
+            formData += '&gemini_google_model=' + encodeURIComponent(googleModelVal2);
+            var internetUsageVal2 = $('#gemini_internet_usage_setting').val();
+            if (typeof internetUsageVal2 === 'undefined') {
+                internetUsageVal2 = geminiAiWriterAdmin.currentInternetUsage || 'enabled';
+            }
+            formData += '&gemini_internet_usage=' + encodeURIComponent(internetUsageVal2);
             formData += '&action=gemini_generate_content&gemini_generate_nonce=' + geminiAiWriterAdmin.generateContentNonce;
 
             $.post(geminiAiWriterAdmin.adminAjaxUrl, formData, function(response) {
