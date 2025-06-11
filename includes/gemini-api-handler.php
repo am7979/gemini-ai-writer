@@ -3,6 +3,26 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
+/**
+ * Remove wrapping Markdown code fences from the given text.
+ *
+ * Some LLM responses may wrap Markdown output inside a fenced code block like
+ * ```markdown
+ * ...content...
+ * ```
+ * This helper strips those fences so that Parsedown can properly convert the
+ * Markdown to HTML.
+ *
+ * @param string $text Raw text returned from the API.
+ * @return string Unwrapped text without code fences.
+ */
+function gemini_ai_writer_strip_code_fences( $text ) {
+    if ( preg_match( '/^\s*```(?:[a-zA-Z0-9_-]+)?\n(.+?)\n```\s*$/s', $text, $m ) ) {
+        return trim( $m[1] );
+    }
+    return $text;
+}
+
 // تغییر در امضای تابع: اضافه کردن $internet_usage_enabled
 function gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request_prompt, $internet_usage_setting = 'enabled', $model = 'gemini-2.0-flash' ) { // پیش‌فرض 'enabled'
     $safe_model = preg_replace( '/[^a-zA-Z0-9\.\-_]/', '', $model );
@@ -112,5 +132,5 @@ function gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request
     }
 
 
-    return $trimmed_text;
+    return gemini_ai_writer_strip_code_fences( $trimmed_text );
 }
