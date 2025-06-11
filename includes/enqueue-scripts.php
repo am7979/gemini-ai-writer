@@ -115,6 +115,7 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             'defaultSiteName'      => get_bloginfo( 'name' ),
             // 'sendingToApiText'      => __( 'در حال ارسال به Gemini API...', 'gemini-ai-writer' ), // اختیاری، اگر در JS استفاده شود
             'redirectingText'       => __( 'موفقیت! در حال انتقال به صفحه ویرایش...', 'gemini-ai-writer' ),
+            'queuedText'            => __( 'در صف تولید قرار گرفت.', 'gemini-ai-writer' ),
             'processingErrorText'   => __( 'خطا در پردازش:', 'gemini-ai-writer' ),
             'validationErrorText'   => __( 'خطای ورودی:', 'gemini-ai-writer' ),
             'generateButtonDefaultText' => __( 'افزودن به صف تولید', 'gemini-ai-writer' ),

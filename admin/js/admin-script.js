@@ -653,14 +653,13 @@
                             tinymce.init({ selector: '#gemini-generated-editor' });
                         }
                         $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'افزودن به صف تولید');
-                    } else {
+                    } else if (response.edit_link) {
                         $feedbackArea.text(geminiAiWriterAdmin.redirectingText || 'موفقیت! در حال انتقال...').css('color', 'green');
-                        if (response.edit_link) {
-                            window.location.href = response.edit_link;
-                        } else {
-                            $feedbackArea.text((geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + (geminiAiWriterAdmin.noEditLinkText || 'لینک ویرایش دریافت نشد.')).css('color', 'red');
-                            $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'افزودن به صف تولید');
-                        }
+                        window.location.href = response.edit_link;
+                    } else {
+                        var queuedMsg = response.message || geminiAiWriterAdmin.queuedText || 'Request queued.';
+                        $feedbackArea.text(queuedMsg).css('color', 'green');
+                        $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'افزودن به صف تولید');
                     }
                 } else {
                     $feedbackArea.text((geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + (response.message || (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته.'))).css('color', 'red');
