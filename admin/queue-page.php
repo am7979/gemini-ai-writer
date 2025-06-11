@@ -30,11 +30,20 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
 
     public function get_columns() {
         return [
+            'cb'     => '<input type="checkbox" />',
             'status' => __( 'وضعیت', 'gemini-ai-writer' ),
             'details' => __( 'جزئیات', 'gemini-ai-writer' ),
             'type'    => __( 'نوع محتوا', 'gemini-ai-writer' ),
             'date'    => __( 'تاریخ', 'gemini-ai-writer' ),
         ];
+    }
+
+    protected function column_cb( $item ) {
+        return sprintf(
+            '<input type="checkbox" name="%1$s[]" value="%2$d" />',
+            $this->_args['singular'],
+            $item->ID
+        );
     }
 
     protected function column_status( $item ) {
@@ -81,6 +90,40 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
 
     protected function column_date( $item ) {
         return esc_html( mysql2date( get_option( 'date_format' ), $item->post_date ) );
+    }
+
+    public function get_bulk_actions() {
+        return [
+            'start_queue'  => __( 'Start Queue', 'gemini-ai-writer' ),
+            'cancel_queue' => __( 'Cancel', 'gemini-ai-writer' ),
+        ];
+    }
+
+    public function process_bulk_action() {
+        $action = $this->current_action();
+        if ( ! in_array( $action, [ 'start_queue', 'cancel_queue' ], true ) ) {
+            return;
+        }
+
+        $ids = isset( $_REQUEST[ $this->_args['singular'] ] ) ? (array) $_REQUEST[ $this->_args['singular'] ] : [];
+        $ids = array_map( 'absint', $ids );
+
+        if ( 'start_queue' === $action ) {
+            foreach ( $ids as $id ) {
+                $params = get_post_meta( $id, '_queue_params', true );
+                if ( ! is_array( $params ) ) {
+                    continue;
+                }
+                update_post_meta( $id, '_status', 'processing' );
+                $result = gemini_ai_writer_generate_content_from_queue( $params );
+                update_post_meta( $id, '_result', $result );
+                update_post_meta( $id, '_status', $result['success'] ? 'complete' : 'failed' );
+            }
+        } elseif ( 'cancel_queue' === $action ) {
+            foreach ( $ids as $id ) {
+                wp_delete_post( $id, true );
+            }
+        }
     }
 
     public function prepare_items() {
@@ -162,6 +205,7 @@ function gemini_ai_writer_render_queue_page() {
     }
 
     $table = new Gemini_AI_Writer_Queue_Table();
+    $table->process_bulk_action();
     $table->prepare_items();
     ?>
     <div class="wrap">
