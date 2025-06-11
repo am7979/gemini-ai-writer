@@ -397,7 +397,7 @@
                 '<label class="gemini-field-extra-instructions">' + (geminiAiWriterAdmin.extraInstructionsLabel || 'دستورالعمل اضافی (اختیاری)') + '<br><textarea name="prompt_instructions" rows="3" class="large-text code"></textarea></label>' +
                 '<input type="hidden" name="gemini_content_type" value="product">' +
                 '<input type="hidden" name="gemini_generate_nonce" value="' + geminiAiWriterAdmin.generateContentNonce + '">' +
-                '<button type="submit" class="button button-primary gemini-product-detail-submit">' + (geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس') + '</button>' +
+                '<button type="submit" class="button button-primary gemini-product-detail-submit">' + (geminiAiWriterAdmin.generateButtonDefaultText || 'افزودن به صف تولید') + '</button>' +
                 '</form></div></div>';
 
             $('body').append(detailHtml);
@@ -441,11 +441,11 @@
                     window.location.href = response.edit_link;
                 } else {
                     $feedback.text((geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + (response.message || geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته.')).css('color','red');
-                    $btn.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس');
+                    $btn.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'افزودن به صف تولید');
                 }
             }).fail(function(jqXHR, textStatus, errorThrown) {
                 $feedback.text((geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + errorThrown).css('color','red');
-                $btn.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس');
+                $btn.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'افزودن به صف تولید');
             });
         });
 
@@ -605,7 +605,7 @@
             if (!isValid) {
                 $feedbackArea.text(errorMessage).css('color', 'red').show();
                 // مطمئن شوید دکمه ارسال اگر غیرفعال شده بود، دوباره فعال شود
-                $generateButton.prop('disabled', false).val(geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس');
+                $generateButton.prop('disabled', false).val(geminiAiWriterAdmin.generateButtonDefaultText || 'افزودن به صف تولید');
                 return;
             }
 
@@ -652,24 +652,24 @@
                         } else if (typeof tinymce !== 'undefined') {
                             tinymce.init({ selector: '#gemini-generated-editor' });
                         }
-                        $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس');
+                        $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'افزودن به صف تولید');
                     } else {
                         $feedbackArea.text(geminiAiWriterAdmin.redirectingText || 'موفقیت! در حال انتقال...').css('color', 'green');
                         if (response.edit_link) {
                             window.location.href = response.edit_link;
                         } else {
                             $feedbackArea.text((geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + (geminiAiWriterAdmin.noEditLinkText || 'لینک ویرایش دریافت نشد.')).css('color', 'red');
-                            $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس');
+                            $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'افزودن به صف تولید');
                         }
                     }
                 } else {
                     $feedbackArea.text((geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + (response.message || (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته.'))).css('color', 'red');
-                    $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس');
+                    $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'افزودن به صف تولید');
                 }
             }).fail(function(jqXHR, textStatus, errorThrown) {
                 console.error('[MohtavaKav] AJAX Generate Content failed:', textStatus, errorThrown, jqXHR);
                 $feedbackArea.text((geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + errorThrown).css('color', 'red');
-                $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'تولید و ذخیره پیش‌نویس');
+                $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'افزودن به صف تولید');
             });
         });
 
