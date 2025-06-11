@@ -110,6 +110,7 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
         $current_page = $this->get_pagenum();
         $total_items  = count( $items );
         $this->items  = array_slice( $items, ( $current_page - 1 ) * $per_page, $per_page );
+        $this->_column_headers = [ $this->get_columns(), [], [] ];
         $this->set_pagination_args([
             'total_items' => $total_items,
             'per_page'    => $per_page,
