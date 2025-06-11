@@ -616,10 +616,14 @@ msgid "موفقیت! در حال انتقال به صفحه ویرایش..."
 msgstr ""
 
 #: includes/enqueue-scripts.php:118
-msgid "خطا در پردازش:"
+msgid "در صف تولید قرار گرفت."
 msgstr ""
 
 #: includes/enqueue-scripts.php:119
+msgid "خطا در پردازش:"
+msgstr ""
+
+#: includes/enqueue-scripts.php:120
 msgid "خطای ورودی:"
 msgstr ""
 
