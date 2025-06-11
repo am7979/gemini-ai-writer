@@ -221,6 +221,9 @@ function gemini_ai_writer_render_queue_page() {
         wp_die( __( 'شما دسترسی لازم برای مشاهده این صفحه را ندارید.', 'gemini-ai-writer' ) );
     }
 
+    // Ensure Thickbox assets are available on the queue page.
+    add_thickbox();
+
     $action  = isset( $_GET['action'] ) ? sanitize_key( $_GET['action'] ) : '';
     $item_id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
 
