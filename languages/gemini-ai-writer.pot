@@ -66,6 +66,14 @@ msgstr ""
 msgid "Item deleted."
 msgstr ""
 
+#: admin/queue-page.php:311
+msgid "Queue started. Rate limit reached, processing paused."
+msgstr ""
+
+#: admin/queue-page.php:314
+msgid "Queue started."
+msgstr ""
+
 #: admin/queue-page.php:203
 msgid "Open generated item"
 msgstr ""

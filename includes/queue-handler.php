@@ -107,7 +107,30 @@ function gemini_ai_writer_increment_usage_counters() {
 }
 
 /**
- * Process queue items sequentially.
+ * Process a single queue item by ID.
+ *
+ * @param int $item_id Queue item ID.
+ * @return array|false Result array or false on failure.
+ */
+function gemini_ai_writer_process_queue_item( $item_id ) {
+    $params = get_post_meta( $item_id, '_queue_params', true );
+    if ( ! is_array( $params ) ) {
+        update_post_meta( $item_id, '_status', 'failed' );
+        return false;
+    }
+
+    update_post_meta( $item_id, '_status', 'processing' );
+    $result = gemini_ai_writer_generate_content_from_queue( $params );
+    gemini_ai_writer_increment_usage_counters();
+
+    update_post_meta( $item_id, '_result', $result );
+    update_post_meta( $item_id, '_status', $result['success'] ? 'complete' : 'failed' );
+
+    return $result;
+}
+
+/**
+ * Process next queue item when cron fires.
  */
 function gemini_ai_writer_process_queue() {
     // Pause processing when usage limits are reached.
@@ -121,19 +144,7 @@ function gemini_ai_writer_process_queue() {
         return;
     }
 
-    update_post_meta( $item_id, '_status', 'processing' );
-    $params = get_post_meta( $item_id, '_queue_params', true );
-
-    if ( ! is_array( $params ) ) {
-        update_post_meta( $item_id, '_status', 'failed' );
-        return;
-    }
-
-    $result = gemini_ai_writer_generate_content_from_queue( $params );
-    gemini_ai_writer_increment_usage_counters();
-
-    update_post_meta( $item_id, '_result', $result );
-    update_post_meta( $item_id, '_status', $result['success'] ? 'complete' : 'failed' );
+    gemini_ai_writer_process_queue_item( $item_id );
 }
 add_action( 'gemini_ai_writer_process_queue_event', 'gemini_ai_writer_process_queue' );
 
