@@ -38,6 +38,7 @@ if ( is_admin() ) {
 
 // بارگذاری فایل‌های مربوط به API (در پوشه includes)
 require_once GEMINI_AI_WRITER_PATH . 'includes/gemini-api-handler.php';
+require_once GEMINI_AI_WRITER_PATH . 'includes/queue-handler.php';
 
 // بارگذاری فایل‌های مربوط به enqueue کردن اسکریپت‌ها و استایل‌ها
 require_once GEMINI_AI_WRITER_PATH . 'includes/enqueue-scripts.php';
@@ -61,4 +62,6 @@ add_action( 'plugins_loaded', 'gemini_ai_writer_load_textdomain' );
 // حتی با تغییر به post type، نگهداری این هوک‌ها عادت خوبی است.
 register_activation_hook( __FILE__, 'flush_rewrite_rules' );
 register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );
+register_activation_hook( __FILE__, 'gemini_ai_writer_schedule_queue_cron' );
+register_deactivation_hook( __FILE__, 'gemini_ai_writer_unschedule_queue_cron' );
 ?>
