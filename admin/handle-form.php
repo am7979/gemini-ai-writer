@@ -34,6 +34,20 @@ function gemini_ai_writer_get_system_instruction_from_file( $content_type_slug )
     error_log( 'MohtavaKav: System instruction file not found for ' . $content_type_slug . ' at ' . $file_path );
     return ''; // Return empty or a default fallback if file not found
 }
+/**
+ * Strip <pre><code> wrappers from generated HTML, decoding entities.
+ *
+ * @param string $html HTML possibly wrapped in code tags.
+ * @return string Clean HTML without code fences.
+ */
+function gemini_ai_writer_strip_code_wrapper( $html ) {
+    $trimmed = trim( $html );
+    if ( preg_match( "#^<pre><code[^>]*>(.*)</code></pre>$#s", $trimmed, $m ) ) {
+        $html = html_entity_decode( $m[1], ENT_QUOTES | ENT_HTML5, "UTF-8" );
+    }
+    return $html;
+}
+
 
 
 function gemini_ai_writer_ajax_generate_content() {
@@ -290,6 +304,7 @@ function gemini_ai_writer_ajax_generate_content() {
         if ( class_exists( 'Parsedown' ) ) {
             $Parsedown = new Parsedown();
             $html_content = $Parsedown->text( $markdown_content_from_api );
+            $html_content = gemini_ai_writer_strip_code_wrapper( $html_content );
         } else {
             error_log(__( 'Warning: Parsedown library not found. Markdown to HTML conversion skipped.', 'gemini-ai-writer' ));
         }
@@ -673,6 +688,7 @@ function gemini_ai_writer_ajax_generate_product_content() {
     if ( class_exists( 'Parsedown' ) ) {
         $Parsedown    = new Parsedown();
         $html_content = $Parsedown->text( $markdown_content_from_api );
+            $html_content = gemini_ai_writer_strip_code_wrapper( $html_content );
     } else {
         error_log( __( 'Warning: Parsedown library not found. Markdown to HTML conversion skipped.', 'gemini-ai-writer' ) );
     }
