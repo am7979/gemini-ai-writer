@@ -746,14 +746,6 @@
             });
         }
 
-        $('#gemini-start-queue-btn').on('click', function(e) {
-            e.preventDefault();
-            var ids = [];
-            $('tbody th.check-column input[type="checkbox"]:checked').each(function() {
-                ids.push($(this).val());
-            });
-            startQueue(ids);
-        });
 
         $('#doaction, #doaction2').on('click', function(e) {
             var $form = $(this).closest('form');

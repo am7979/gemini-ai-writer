@@ -280,7 +280,6 @@ function gemini_ai_writer_render_queue_page() {
     ?>
     <div class="wrap">
         <h1><?php _e( 'صف تولید', 'gemini-ai-writer' ); ?></h1>
-        <p><button id="gemini-start-queue-btn" class="button button-secondary"><?php _e( 'Start Queue', 'gemini-ai-writer' ); ?></button></p>
         <form method="get">
             <input type="hidden" name="page" value="gemini-ai-writer-queue" />
             <?php $table->views(); ?>
