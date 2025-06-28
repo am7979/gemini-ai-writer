@@ -95,8 +95,12 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
 
         $actions['details'] = '<a href="#" class="gemini-queue-details" data-id="' . esc_attr( $item->ID ) . '">' . __( 'جزئیات', 'gemini-ai-writer' ) . '</a>';
 
-        if ( ( 'complete' === $status && ! empty( $result['edit_link'] ) ) || ! empty( $result['content_html'] ) ) {
+        $content_type = isset( $params['content_type'] ) ? $params['content_type'] : '';
+
+        if ( 'single-paragraph' === $content_type && ! empty( $result['content_html'] ) ) {
             $actions['view_result'] = '<a href="#" class="gemini-view-result" data-id="' . esc_attr( $item->ID ) . '">' . __( 'مشاهده نتیجه', 'gemini-ai-writer' ) . '</a>';
+        } elseif ( 'complete' === $status && ! empty( $result['edit_link'] ) ) {
+            $actions['view_result'] = '<a href="' . esc_url( $result['edit_link'] ) . '">' . __( 'مشاهده نتیجه', 'gemini-ai-writer' ) . '</a>';
         }
 
         if ( 'trash' === $item->post_status ) {
@@ -405,9 +409,22 @@ function gemini_get_queue_item_details() {
 
     ob_start();
     echo '<h2>' . esc_html__( 'جزئیات', 'gemini-ai-writer' ) . '</h2>';
+
+    $labels = [
+        'user_id'                => __( 'آی‌دی کاربر', 'gemini-ai-writer' ),
+        'content_type'           => __( 'نوع محتوا', 'gemini-ai-writer' ),
+        'system_instruction'     => __( 'دستورالعمل', 'gemini-ai-writer' ),
+        'user_request_prompt'    => __( 'درخواست کاربر', 'gemini-ai-writer' ),
+        'internet_usage_setting' => __( 'استفاده از اینترنت', 'gemini-ai-writer' ),
+        'google_model'           => __( 'مدل گوگل', 'gemini-ai-writer' ),
+        'generated_post_title'   => __( 'عنوان تولید شده', 'gemini-ai-writer' ),
+        'meta_data_to_save'      => __( 'فراداده برای ذخیره', 'gemini-ai-writer' ),
+    ];
+
     echo '<table class="widefat">';
     foreach ( (array) $params as $key => $value ) {
-        echo '<tr><th>' . esc_html( $key ) . '</th><td>' . esc_html( is_array( $value ) ? wp_json_encode( $value ) : $value ) . '</td></tr>';
+        $label = isset( $labels[ $key ] ) ? $labels[ $key ] : $key;
+        echo '<tr><th>' . esc_html( $label ) . '</th><td>' . esc_html( is_array( $value ) ? wp_json_encode( $value ) : $value ) . '</td></tr>';
     }
     echo '</table>';
     $html = ob_get_clean();
