@@ -38,8 +38,9 @@ function gemini_ai_writer_render_settings_page() {
                             <label for="gemini_ai_provider_setting"><?php _e( 'ارائه‌دهنده هوش مصنوعی', 'gemini-ai-writer' ); ?></label>
                         </th>
                         <td>
+                            <?php $selected_provider = get_option( 'gemini_ai_writer_ai_provider', 'google' ); ?>
                             <select name="gemini_ai_provider_setting" id="gemini_ai_provider_setting">
-                                <option value="google">Google</option>
+                                <option value="google" <?php selected( $selected_provider, 'google' ); ?>>Google</option>
                                 <option value="coming-soon" disabled><?php _e( 'به زودی مدل‌های جدید اضافه می‌گردد', 'gemini-ai-writer' ); ?></option>
                             </select>
                             <p class="description"><?php _e( 'ابتدا ارائه‌دهنده هوش مصنوعی را انتخاب کنید.', 'gemini-ai-writer' ); ?></p>
@@ -102,11 +103,12 @@ function gemini_ai_writer_render_settings_page() {
                             <label for="gemini_google_model_setting"><?php _e( 'مدل گوگل', 'gemini-ai-writer' ); ?></label>
                         </th>
                         <td>
+                            <?php $selected_model = get_option( 'gemini_ai_writer_google_model', 'gemini-2.0-flash' ); ?>
                             <select name="gemini_google_model_setting" id="gemini_google_model_setting">
-                                <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
-                                <option value="gemini-2.0-flash-lite">Gemini 2.0 Flash Lite</option>
-                                <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
-                                <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+                                <option value="gemini-1.5-flash" <?php selected( $selected_model, 'gemini-1.5-flash' ); ?>>Gemini 1.5 Flash</option>
+                                <option value="gemini-2.0-flash-lite" <?php selected( $selected_model, 'gemini-2.0-flash-lite' ); ?>>Gemini 2.0 Flash Lite</option>
+                                <option value="gemini-2.0-flash" <?php selected( $selected_model, 'gemini-2.0-flash' ); ?>>Gemini 2.0 Flash</option>
+                                <option value="gemini-2.5-flash" <?php selected( $selected_model, 'gemini-2.5-flash' ); ?>>Gemini 2.5 Flash</option>
                             </select>
                             <p class="description"><?php _e( 'مدل مورد نظر از گوگل را انتخاب کنید.', 'gemini-ai-writer' ); ?></p>
                         </td>
@@ -125,9 +127,6 @@ function gemini_ai_writer_render_settings_page() {
                                 <option value="enabled" <?php selected( $internet_usage_setting, 'enabled' ); ?>><?php _e( 'فعال', 'gemini-ai-writer' ); ?></option>
                                 <option value="disabled" <?php selected( $internet_usage_setting, 'disabled' ); ?>><?php _e( 'غیرفعال', 'gemini-ai-writer' ); ?></option>
                             </select>
-                            <button type="button" class="button button-primary" id="gemini-save-internet-usage-btn-setting">
-                                <?php _e( 'ذخیره', 'gemini-ai-writer' ); ?>
-                            </button>
                             <span id="gemini-internet-usage-status-setting"></span>
                             <p class="description"><?php _e( 'فعال کردن این گزینه به Gemini اجازه می‌دهد برای تولید محتوا از Google Search استفاده کند.', 'gemini-ai-writer' ); ?></p>
                         </td>
@@ -191,12 +190,19 @@ function gemini_ai_writer_render_settings_page() {
                                 }
                                 ?>
                             </select>
-                            <button type="button" class="button button-primary" id="gemini-save-generation-config-btn"><?php _e( 'ذخیره', 'gemini-ai-writer' ); ?></button>
                             <span id="gemini-generation-config-status"></span>
                             <p class="description"><?php _e( 'این پارامتر حداکثر طول پاسخ تولید شده توسط مدل را مشخص می‌کند. برای مدل‌های 2.5 مقدار پیشنهادی 65535 و برای مدل‌های قبلی 8192 است.', 'gemini-ai-writer' ); ?></p>
                         </td>
                     </tr>
                     <?php endif; ?>
+                    <tr valign="top">
+                        <th scope="row" colspan="2">
+                            <button type="button" class="button button-primary" id="gemini-save-settings-btn">
+                                <?php _e( 'ذخیره تنظیمات', 'gemini-ai-writer' ); ?>
+                            </button>
+                            <span id="gemini-save-settings-status"></span>
+                        </th>
+                    </tr>
                 </tbody>
             </table>
         </div>
