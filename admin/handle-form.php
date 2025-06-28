@@ -35,6 +35,20 @@ function gemini_ai_writer_get_system_instruction_from_file( $content_type_slug )
     return ''; // Return empty or a default fallback if file not found
 }
 
+/**
+ * Retrieve instruction from saved option or fallback to file.
+ *
+ * @param string $slug Instruction slug.
+ * @return string
+ */
+function gemini_ai_writer_get_system_instruction( $slug ) {
+    $option = get_option( 'gemini_ai_writer_instruction_' . sanitize_key( $slug ), '' );
+    if ( '' !== $option ) {
+        return $option;
+    }
+    return gemini_ai_writer_get_system_instruction_from_file( $slug );
+}
+
 
 function gemini_ai_writer_ajax_generate_content() {
     $response = [
@@ -104,9 +118,8 @@ function gemini_ai_writer_ajax_generate_content() {
     $meta_data_to_save = [];
     $prompt_goal_for_user_request = '';
 
-    // Load system instruction from file based on content_type
-    // The content_type value (e.g., 'blog-post') will be used as the filename slug.
-    $system_instruction = gemini_ai_writer_get_system_instruction_from_file( $content_type );
+    // Load system instruction from option or file based on content_type
+    $system_instruction = gemini_ai_writer_get_system_instruction( $content_type );
 
     if ( empty( $system_instruction ) ) {
         // Fallback or error if system instruction file is missing or empty
@@ -454,7 +467,7 @@ function gemini_ai_writer_ajax_generate_product_content() {
         '_gemini_product_identifier' => $product_identifier,
     ];
 
-    $system_instruction = gemini_ai_writer_get_system_instruction_from_file( 'product' );
+    $system_instruction = gemini_ai_writer_get_system_instruction( 'product' );
     if ( empty( $system_instruction ) ) {
         $response['message'] = __( 'System instruction for product is missing or empty.', 'gemini-ai-writer' );
         wp_send_json( $response );
@@ -532,3 +545,33 @@ function gemini_ai_writer_ajax_generate_product_content() {
     wp_send_json( $response );
 }
 add_action( 'wp_ajax_gemini_generate_product_content', 'gemini_ai_writer_ajax_generate_product_content' );
+
+/**
+ * Save instruction text for a given slug.
+ */
+function gemini_ai_writer_save_instructions() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_die( __( 'You do not have permission to perform this action.', 'gemini-ai-writer' ) );
+    }
+
+    check_admin_referer( 'gemini_save_instructions', 'gemini_save_instructions_nonce' );
+
+    $slug = isset( $_POST['instruction_slug'] ) ? sanitize_key( $_POST['instruction_slug'] ) : '';
+    $text = isset( $_POST['instruction_text'] ) ? sanitize_textarea_field( wp_unslash( $_POST['instruction_text'] ) ) : '';
+
+    if ( '' === $slug ) {
+        wp_redirect( admin_url( 'admin.php?page=gemini-ai-writer-instructions' ) );
+        exit;
+    }
+
+    $option_name = 'gemini_ai_writer_instruction_' . $slug;
+    if ( '' === trim( $text ) ) {
+        delete_option( $option_name );
+    } else {
+        update_option( $option_name, $text );
+    }
+
+    wp_redirect( admin_url( 'admin.php?page=gemini-ai-writer-instructions&tab=' . $slug . '&updated=1' ) );
+    exit;
+}
+add_action( 'admin_post_gemini_save_instructions', 'gemini_ai_writer_save_instructions' );

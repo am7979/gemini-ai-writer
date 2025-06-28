@@ -894,3 +894,11 @@ msgstr ""
 #: includes/queue-handler.php:363
 msgid "Brand created successfully."
 msgstr ""
+
+#: admin/admin-menu.php:32 admin/admin-menu.php:33
+msgid "دستورالعمل‌ها"
+msgstr ""
+
+#: admin/instructions-page.php:38
+msgid "Instruction saved."
+msgstr ""
