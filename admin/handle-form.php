@@ -356,6 +356,40 @@ function gemini_ai_writer_ajax_save_internet_setting() {
 }
 add_action( 'wp_ajax_gemini_save_internet_setting', 'gemini_ai_writer_ajax_save_internet_setting' );
 
+// NEW: AJAX handler for saving generation config parameters
+function gemini_ai_writer_ajax_save_generation_config() {
+    $response = [
+        'success' => false,
+        'data'    => __( 'Unknown error.', 'gemini-ai-writer' ),
+    ];
+
+    if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'gemini-save-generation-config-nonce' ) ) {
+        $response['data'] = __( 'Security error! Invalid Nonce.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    if ( ! current_user_can( 'manage_options' ) ) {
+        $response['data'] = __( 'You do not have permission to perform this action.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    $temperature = isset( $_POST['temperature'] ) ? floatval( $_POST['temperature'] ) : 0.7;
+    $top_k       = isset( $_POST['top_k'] ) ? intval( $_POST['top_k'] ) : 40;
+    $top_p       = isset( $_POST['top_p'] ) ? floatval( $_POST['top_p'] ) : 0.95;
+    $max_tokens  = isset( $_POST['max_tokens'] ) ? intval( $_POST['max_tokens'] ) : 8192;
+
+    update_option( 'gemini_ai_writer_temperature', $temperature );
+    update_option( 'gemini_ai_writer_top_k', $top_k );
+    update_option( 'gemini_ai_writer_top_p', $top_p );
+    update_option( 'gemini_ai_writer_max_output_tokens', $max_tokens );
+
+    $response['success'] = true;
+    $response['data']    = __( 'ذخیره شد.', 'gemini-ai-writer' );
+
+    wp_send_json( $response );
+}
+add_action( 'wp_ajax_gemini_save_generation_config', 'gemini_ai_writer_ajax_save_generation_config' );
+
 
 // (gemini_ai_writer_ajax_save_api_key function remains the same)
 function gemini_ai_writer_ajax_save_api_key() {

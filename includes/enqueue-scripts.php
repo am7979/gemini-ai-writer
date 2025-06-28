@@ -113,6 +113,9 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             'saveInternetUsageNonce' => wp_create_nonce( 'gemini-save-internet-usage-nonce' ),
             'internetUsageSavedText' => __( 'تنظیمات استفاده از اینترنت ذخیره شد.', 'gemini-ai-writer' ),
             'internetUsageSaveErrorText' => __( 'خطا در ذخیره تنظیمات استفاده از اینترنت.', 'gemini-ai-writer' ),
+            'saveGenerationConfigNonce' => wp_create_nonce( 'gemini-save-generation-config-nonce' ),
+            'generationConfigSavedText' => __( 'تنظیمات تولید ذخیره شد.', 'gemini-ai-writer' ),
+            'generationConfigSaveErrorText' => __( 'خطا در ذخیره تنظیمات تولید.', 'gemini-ai-writer' ),
 
             // --- پیام‌ها و Nonce برای فرم تولید محتوا (AJAX) ---
             'generateContentNonce' => wp_create_nonce( 'gemini_generate_action' ),

@@ -129,6 +129,40 @@
             });
         }
 
+        // --- تنظیمات مربوط به پارامترهای مدل ---
+        var $saveGenConfigButton = $('#gemini-save-generation-config-btn');
+        var $genStatusSpan = $('#gemini-generation-config-status');
+        var $tempInput = $('#gemini_temperature_setting');
+        var $topKInput = $('#gemini_top_k_setting');
+        var $topPInput = $('#gemini_top_p_setting');
+        var $maxTokInput = $('#gemini_max_tokens_setting');
+
+        if ($saveGenConfigButton.length) {
+            $saveGenConfigButton.on('click', function() {
+                $genStatusSpan.text(geminiAiWriterAdmin.savingText || 'در حال ذخیره...').css('color', 'blue');
+                $(this).prop('disabled', true);
+
+                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                    action: 'gemini_save_generation_config',
+                    nonce: geminiAiWriterAdmin.saveGenerationConfigNonce,
+                    temperature: $tempInput.val(),
+                    top_k: $topKInput.val(),
+                    top_p: $topPInput.val(),
+                    max_tokens: $maxTokInput.val()
+                }, function(response) {
+                    if (response.success) {
+                        $genStatusSpan.text(response.data || geminiAiWriterAdmin.generationConfigSavedText || 'تنظیمات ذخیره شد.').css('color', 'green');
+                    } else {
+                        $genStatusSpan.text((response.data || geminiAiWriterAdmin.generationConfigSaveErrorText || 'خطا در ذخیره.') ).css('color', 'red');
+                    }
+                    $saveGenConfigButton.prop('disabled', false);
+                }).fail(function() {
+                    $genStatusSpan.text(geminiAiWriterAdmin.generationConfigSaveErrorText || 'خطای ارتباطی در ذخیره.').css('color', 'red');
+                    $saveGenConfigButton.prop('disabled', false);
+                });
+            });
+        }
+
         // --- منطق نمایش/پنهان کردن مدل بر اساس ارائه‌دهنده ---
         var $aiProviderDropdown = $('#gemini_ai_provider_setting');
         var $googleModelRow = $('#gemini-google-model-row-setting');
