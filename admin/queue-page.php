@@ -313,7 +313,6 @@ function gemini_ai_writer_render_queue_page() {
     $table = new Gemini_AI_Writer_Queue_Table();
     $table->process_bulk_action();
     $table->prepare_items();
-    ?>
     $stats = gemini_ai_writer_get_queue_stats();
     ?>
     <div class="wrap">
