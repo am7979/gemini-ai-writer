@@ -858,6 +858,10 @@
         });
 
         $(document).on('click', '.gemini-view-result, .gemini-queue-details', function(e) {
+            var href = $(this).attr('href');
+            if (href && href !== '#') {
+                return; // allow normal navigation for direct links
+            }
             e.preventDefault();
             var id = $(this).data('id');
             var isResult = $(this).hasClass('gemini-view-result');

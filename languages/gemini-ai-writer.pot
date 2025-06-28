@@ -1011,3 +1011,35 @@ msgstr ""
 #: includes/queue-handler.php:363
 msgid "Brand created successfully."
 msgstr ""
+
+#: admin/queue-page.php
+msgid "آی‌دی کاربر"
+msgstr ""
+
+#: admin/queue-page.php
+msgid "نوع محتوا"
+msgstr ""
+
+#: admin/queue-page.php
+msgid "دستورالعمل"
+msgstr ""
+
+#: admin/queue-page.php
+msgid "درخواست کاربر"
+msgstr ""
+
+#: admin/queue-page.php
+msgid "استفاده از اینترنت"
+msgstr ""
+
+#: admin/queue-page.php
+msgid "مدل گوگل"
+msgstr ""
+
+#: admin/queue-page.php
+msgid "عنوان تولید شده"
+msgstr ""
+
+#: admin/queue-page.php
+msgid "فراداده برای ذخیره"
+msgstr ""

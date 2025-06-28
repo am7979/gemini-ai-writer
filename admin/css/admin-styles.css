@@ -116,12 +116,19 @@
 #gemini-queue-modal {
     background: #fff;
     padding: 24px;
-    max-width: 640px;
+    max-width: 70vw;
+    width: 100%;
     border: 1px solid #ccc;
     text-align: right;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     position: relative;
+    overflow-wrap: anywhere;
+}
+
+#gemini-queue-modal table {
+    width: 100%;
+    word-break: break-word;
 }
 
 #gemini-product-modal button,
