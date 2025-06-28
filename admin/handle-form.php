@@ -75,7 +75,6 @@ function gemini_ai_writer_ajax_generate_content() {
 
     // Supported Google models
     $supported_models = [
-        'gemini-1.5-flash',
         'gemini-2.0-flash-lite',
         'gemini-2.0-flash',
         'gemini-2.5-flash',
@@ -425,7 +424,7 @@ function gemini_ai_writer_ajax_save_all_settings() {
     $max_tokens_raw = isset( $_POST['max_tokens'] ) ? sanitize_text_field( $_POST['max_tokens'] ) : get_option( 'gemini_ai_writer_max_output_tokens', '8192' );
     $max_tokens    = ( 'dynamic' === $max_tokens_raw ) ? 'dynamic' : intval( $max_tokens_raw );
 
-    $supported_models = [ 'gemini-1.5-flash', 'gemini-2.0-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-flash' ];
+    $supported_models = [ 'gemini-2.0-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-flash' ];
     if ( ! in_array( $google_model, $supported_models, true ) ) {
         $google_model = 'gemini-2.0-flash';
     }
@@ -526,7 +525,7 @@ function gemini_ai_writer_ajax_generate_product_content() {
     }
 
     $google_model = isset( $_POST['gemini_google_model'] ) ? sanitize_text_field( trim( $_POST['gemini_google_model'] ) ) : 'gemini-2.0-flash';
-    $supported_models = [ 'gemini-1.5-flash', 'gemini-2.0-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-flash' ];
+    $supported_models = [ 'gemini-2.0-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-flash' ];
     if ( ! in_array( $google_model, $supported_models, true ) ) {
         $google_model = 'gemini-2.0-flash';
     }

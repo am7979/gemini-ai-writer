@@ -103,9 +103,14 @@ function gemini_ai_writer_render_settings_page() {
                             <label for="gemini_google_model_setting"><?php _e( 'مدل گوگل', 'gemini-ai-writer' ); ?></label>
                         </th>
                         <td>
-                            <?php $selected_model = get_option( 'gemini_ai_writer_google_model', 'gemini-2.0-flash' ); ?>
+                            <?php
+                            $selected_model  = get_option( 'gemini_ai_writer_google_model', 'gemini-2.0-flash' );
+                            $supported_models = [ 'gemini-2.0-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-flash' ];
+                            if ( ! in_array( $selected_model, $supported_models, true ) ) {
+                                $selected_model = 'gemini-2.0-flash';
+                            }
+                            ?>
                             <select name="gemini_google_model_setting" id="gemini_google_model_setting">
-                                <option value="gemini-1.5-flash" <?php selected( $selected_model, 'gemini-1.5-flash' ); ?>>Gemini 1.5 Flash</option>
                                 <option value="gemini-2.0-flash-lite" <?php selected( $selected_model, 'gemini-2.0-flash-lite' ); ?>>Gemini 2.0 Flash Lite</option>
                                 <option value="gemini-2.0-flash" <?php selected( $selected_model, 'gemini-2.0-flash' ); ?>>Gemini 2.0 Flash</option>
                                 <option value="gemini-2.5-flash" <?php selected( $selected_model, 'gemini-2.5-flash' ); ?>>Gemini 2.5 Flash</option>
