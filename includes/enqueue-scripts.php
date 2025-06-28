@@ -101,6 +101,7 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             // --- پیام‌های عمومی ---
             'adminAjaxUrl'      => admin_url( 'admin-ajax.php' ),
             'debug'             => GEMINI_AI_WRITER_DEBUG,
+            'loggingEnabled'    => (bool) get_option( 'gemini_ai_writer_enable_logs', false ),
 
             // --- پیام‌های مربوط به کپی ---
             'copyText'          => __( 'کپی در کلیپ‌بورد', 'gemini-ai-writer' ),

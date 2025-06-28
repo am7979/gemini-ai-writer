@@ -83,10 +83,20 @@ function gemini_ai_writer_render_settings_page() {
                                 <option value="disabled" <?php selected( $internet_usage_setting, 'disabled' ); ?>><?php _e( 'غیرفعال', 'gemini-ai-writer' ); ?></option>
                             </select>
                             <span id="gemini-internet-usage-status-setting"></span>
-                            <p class="description"><?php _e( 'فعال کردن این گزینه به Gemini اجازه می‌دهد برای تولید محتوا از Google Search استفاده کند.', 'gemini-ai-writer' ); ?></p>
+                    <p class="description"><?php _e( 'فعال کردن این گزینه به Gemini اجازه می‌دهد برای تولید محتوا از Google Search استفاده کند.', 'gemini-ai-writer' ); ?></p>
+                    </td>
+                </tr>
+                    <?php endif; ?>
+                    <tr valign="top">
+                        <th scope="row">
+                            <label for="gemini_enable_logs_setting"><?php _e( 'فعال‌سازی ذخیره لاگ‌ها', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <?php $logs_enabled = get_option( 'gemini_ai_writer_enable_logs', false ); ?>
+                            <input type="checkbox" id="gemini_enable_logs_setting" name="gemini_enable_logs_setting" value="1" <?php checked( $logs_enabled, true ); ?> />
+                            <p class="description"><?php _e( 'در حالت دیباگ، رویدادها در فایل لاگ ذخیره می‌شوند.', 'gemini-ai-writer' ); ?></p>
                         </td>
                     </tr>
-                    <?php endif; ?>
                     <!-- فیلد انتخاب ارائه‌دهنده هوش مصنوعی -->
                     <tr valign="top">
                         <th scope="row">
@@ -194,6 +204,17 @@ function gemini_ai_writer_render_settings_page() {
                             </select>
                             <span id="gemini-internet-usage-status-setting"></span>
                             <p class="description"><?php _e( 'فعال کردن این گزینه به Gemini اجازه می‌دهد برای تولید محتوا از Google Search استفاده کند.', 'gemini-ai-writer' ); ?></p>
+                        </td>
+                    </tr>
+
+                    <tr valign="top">
+                        <th scope="row">
+                            <label for="gemini_enable_logs_setting_2"><?php _e( 'فعال‌سازی ذخیره لاگ‌ها', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <?php $logs_enabled = get_option( 'gemini_ai_writer_enable_logs', false ); ?>
+                            <input type="checkbox" id="gemini_enable_logs_setting_2" name="gemini_enable_logs_setting" value="1" <?php checked( $logs_enabled, true ); ?> />
+                            <p class="description"><?php _e( 'در حالت دیباگ، رویدادها در فایل لاگ ذخیره می‌شوند.', 'gemini-ai-writer' ); ?></p>
                         </td>
                     </tr>
 

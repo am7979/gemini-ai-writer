@@ -107,7 +107,7 @@ function gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request
     ] );
 
     if ( is_wp_error( $response ) ) {
-        error_log('Gemini API WP_Error: ' . $response->get_error_message());
+        gemini_ai_writer_log_message( 'Gemini API WP_Error: ' . $response->get_error_message() );
         return new WP_Error( 'api_connection_error', __( 'خطای ارتباط با Gemini API: ', 'gemini-ai-writer' ) . $response->get_error_message(), ['debug_wp_error_obj' => $response] );
     }
 
@@ -125,14 +125,14 @@ function gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request
         } elseif ( !empty($response_body) ) {
              $error_message = wp_strip_all_tags( $response_body );
         }
-        error_log("Gemini API HTTP Error {$response_code}: {$error_message}. Full Body: {$response_body}");
+        gemini_ai_writer_log_message( "Gemini API HTTP Error {$response_code}: {$error_message}. Full Body: {$response_body}" );
         return new WP_Error( 'api_http_error', sprintf( __( 'Gemini API خطای HTTP (کد %d) برگرداند: %s', 'gemini-ai-writer' ), $response_code, $error_message ), ['debug_response_body' => $response_body] );
     }
 
     $candidate = $decoded_body['candidates'][0] ?? null;
 
     if ( !$candidate ) {
-        error_log("Gemini API Error: No candidates found in response. Full Body: {$response_body}");
+        gemini_ai_writer_log_message( "Gemini API Error: No candidates found in response. Full Body: {$response_body}" );
         return new WP_Error( 'api_no_candidates', __( 'هیچ خروجی‌ای از Gemini API دریافت نشد.', 'gemini-ai-writer' ), ['debug_response_body' => $response_body] );
     }
 
@@ -143,7 +143,7 @@ function gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request
     if ( $finish_reason !== 'STOP' && $finish_reason !== 'MAX_TOKENS' ) {
         // Log unusual finish reasons like SAFETY, RECITATION, OTHER
         $safety_ratings_debug = isset($candidate['safetyRatings']) ? ' SafetyRatings: ' . json_encode($candidate['safetyRatings']) : '';
-        error_log("Gemini API unusual finish reason: {$finish_reason}.{$safety_ratings_debug} Text: {$trimmed_text}. Full Body: {$response_body}");
+        gemini_ai_writer_log_message( "Gemini API unusual finish reason: {$finish_reason}.{$safety_ratings_debug} Text: {$trimmed_text}. Full Body: {$response_body}" );
         if ( $finish_reason === 'SAFETY' ) {
              return new WP_Error('api_safety_block', __('تولید محتوا به دلیل ملاحظات ایمنی توسط Gemini API متوقف شد.', 'gemini-ai-writer') . $safety_ratings_debug, ['debug_response_body' => $response_body, 'finish_reason' => $finish_reason]);
         }
@@ -155,14 +155,14 @@ function gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request
 
     if ( empty($trimmed_text) ) {
         // If text is empty even with a STOP or MAX_TOKENS, it's still problematic
-        error_log("Gemini API Error: Empty text received. Finish Reason: {$finish_reason}. Full Body: {$response_body}");
+        gemini_ai_writer_log_message( "Gemini API Error: Empty text received. Finish Reason: {$finish_reason}. Full Body: {$response_body}" );
         return new WP_Error( 'api_empty_output', sprintf(__( 'Gemini API پاسخ خالی برگرداند. دلیل پایان: %s.', 'gemini-ai-writer' ), $finish_reason), ['debug_response_body' => $response_body, 'finish_reason' => $finish_reason] );
     }
 
     // Check for the "I will give you..." pattern if the finish_reason is STOP but output is still short
     $introductory_phrase = "متوجه شدم. در اینجا"; // Or a more generic part of it
     if ( $finish_reason === 'STOP' && strpos($trimmed_text, $introductory_phrase) === 0 && strlen($trimmed_text) < 250 ) {
-        error_log("Gemini API Warning: Output seems to be only an introductory phrase. Finish Reason: {$finish_reason}. Text: {$trimmed_text}. Full Body: {$response_body}");
+        gemini_ai_writer_log_message( "Gemini API Warning: Output seems to be only an introductory phrase. Finish Reason: {$finish_reason}. Text: {$trimmed_text}. Full Body: {$response_body}" );
         // You might still return this, or treat it as an error if it's consistently too short
         // For now, we'll let it pass but it has been logged.
     }
