@@ -75,10 +75,10 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
                 'action' => 'cancel',
                 'id'     => $item->ID,
             ], admin_url( 'admin.php' ) ), 'gemini_ai_writer_cancel_' . $item->ID );
-            $output    .= ' <a href="' . esc_url( $run_url ) . '" class="gemini-queue-run" title="' . esc_attr__( 'Start', 'gemini-ai-writer' ) . '"><span class="dashicons dashicons-controls-play" style="color:#46b450"></span></a>';
+            $output    .= ' <a href="' . esc_url( $run_url ) . '" class="gemini-queue-start" data-id="' . esc_attr( $item->ID ) . '" title="' . esc_attr__( 'Start', 'gemini-ai-writer' ) . '"><span class="dashicons dashicons-controls-play" style="color:#46b450"></span></a>';
             $output    .= ' <a href="' . esc_url( $cancel_url ) . '" class="gemini-queue-cancel" title="' . esc_attr__( 'لغو', 'gemini-ai-writer' ) . '"><span class="dashicons dashicons-dismiss" style="color:#dc3232"></span></a>';
         } elseif ( 'failed' === $status ) {
-            $output    .= ' <a href="' . esc_url( $run_url ) . '" class="gemini-queue-run" title="' . esc_attr__( 'Start', 'gemini-ai-writer' ) . '"><span class="dashicons dashicons-controls-play" style="color:#46b450"></span></a>';
+            $output    .= ' <a href="' . esc_url( $run_url ) . '" class="gemini-queue-start" data-id="' . esc_attr( $item->ID ) . '" title="' . esc_attr__( 'Start', 'gemini-ai-writer' ) . '"><span class="dashicons dashicons-controls-play" style="color:#46b450"></span></a>';
         }
 
         return $output;
