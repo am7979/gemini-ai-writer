@@ -11,38 +11,27 @@
 
         // ----- Instructions page tab switching -----
         if (geminiAiWriterAdmin && geminiAiWriterAdmin.isInstructionsPage) {
+            function showInstructionTab(slug) {
+                $('.nav-tab-wrapper .nav-tab').removeClass('nav-tab-active');
+                $('.nav-tab-wrapper .nav-tab[href="#' + slug + '"]').addClass('nav-tab-active');
+                $('.gemini-instruction-panel').removeClass('active').hide();
+                $('#gemini-instruction-panel-' + slug).addClass('active').show();
+                window.location.hash = slug;
+            }
+
+            var firstSlug = $('.nav-tab-wrapper .nav-tab').first().attr('href');
+            if (firstSlug) {
+                firstSlug = firstSlug.replace('#', '');
+            }
+            var initialSlug = window.location.hash ? window.location.hash.substring(1) : firstSlug;
+            if (initialSlug) {
+                showInstructionTab(initialSlug);
+            }
+
             $('.nav-tab-wrapper').on('click', '.nav-tab', function(e) {
                 e.preventDefault();
-                var href = $(this).attr('href');
-                var slug = '';
-                if (href) {
-                    try {
-                        slug = new URL(href, window.location.origin).searchParams.get('tab') || '';
-                    } catch (err) {
-                        var match = href.match(/tab=([^&]+)/);
-                        slug = match ? match[1] : '';
-                    }
-                }
-                if (!slug) {
-                    return;
-                }
-                var $clicked = $(this);
-                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
-                    action: 'gemini_fetch_instruction',
-                    slug: slug,
-                    nonce: geminiAiWriterAdmin.fetchInstructionNonce
-                }, function(resp) {
-                    if (resp && resp.success) {
-                        $('textarea[name="instruction_text"]').val(resp.data);
-                        $('input[name="instruction_slug"]').val(slug);
-                        $clicked.closest('.nav-tab-wrapper').find('.nav-tab').removeClass('nav-tab-active');
-                        $clicked.addClass('nav-tab-active');
-                    } else {
-                        alert((resp && resp.message) ? resp.message : geminiAiWriterAdmin.unknownErrorText);
-                    }
-                }).fail(function() {
-                    alert(geminiAiWriterAdmin.unknownErrorText);
-                });
+                var slug = $(this).attr('href').replace('#', '');
+                showInstructionTab(slug);
             });
         }
 
