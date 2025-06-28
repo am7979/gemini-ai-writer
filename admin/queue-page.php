@@ -75,10 +75,10 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
                 'action' => 'cancel',
                 'id'     => $item->ID,
             ], admin_url( 'admin.php' ) ), 'gemini_ai_writer_cancel_' . $item->ID );
-            $output    .= ' <a href="' . esc_url( $run_url ) . '" class="gemini-queue-start" data-id="' . esc_attr( $item->ID ) . '" title="' . esc_attr__( 'Start', 'gemini-ai-writer' ) . '"><span class="dashicons dashicons-controls-play" style="color:#46b450"></span></a>';
+            $output    .= ' <a href="' . esc_url( $run_url ) . '" class="gemini-queue-start" data-id="' . esc_attr( $item->ID ) . '" title="' . esc_attr__( 'شروع', 'gemini-ai-writer' ) . '"><span class="dashicons dashicons-controls-play" style="color:#46b450"></span></a>';
             $output    .= ' <a href="' . esc_url( $cancel_url ) . '" class="gemini-queue-cancel" title="' . esc_attr__( 'لغو', 'gemini-ai-writer' ) . '"><span class="dashicons dashicons-dismiss" style="color:#dc3232"></span></a>';
         } elseif ( 'failed' === $status ) {
-            $output    .= ' <a href="' . esc_url( $run_url ) . '" class="gemini-queue-start" data-id="' . esc_attr( $item->ID ) . '" title="' . esc_attr__( 'Start', 'gemini-ai-writer' ) . '"><span class="dashicons dashicons-controls-play" style="color:#46b450"></span></a>';
+            $output    .= ' <a href="' . esc_url( $run_url ) . '" class="gemini-queue-start" data-id="' . esc_attr( $item->ID ) . '" title="' . esc_attr__( 'شروع', 'gemini-ai-writer' ) . '"><span class="dashicons dashicons-controls-play" style="color:#46b450"></span></a>';
         }
 
         return $output;
@@ -255,7 +255,7 @@ function gemini_ai_writer_render_queue_page() {
     if ( 'run' === $action && $item_id && wp_verify_nonce( $_GET['_wpnonce'], 'gemini_ai_writer_run_' . $item_id ) ) {
         $processed = gemini_ai_writer_process_single_item( $item_id );
         if ( $processed ) {
-            echo '<div class="updated"><p>' . esc_html__( 'Item processed.', 'gemini-ai-writer' ) . '</p></div>';
+            echo '<div class="updated"><p>' . esc_html__( 'آیتم پردازش شد.', 'gemini-ai-writer' ) . '</p></div>';
         } else {
             echo '<div class="error"><p>' . esc_html__( 'Processing failed or postponed.', 'gemini-ai-writer' ) . '</p></div>';
         }
@@ -347,7 +347,7 @@ function gemini_ai_writer_ajax_process_queue_item() {
     update_post_meta( $id, '_status', $result['success'] ? 'complete' : 'failed' );
 
     if ( $result['success'] ) {
-        wp_send_json_success( __( 'Item processed.', 'gemini-ai-writer' ) );
+        wp_send_json_success( __( 'آیتم پردازش شد.', 'gemini-ai-writer' ) );
     }
 
     wp_send_json_error( $result['message'] );
@@ -476,7 +476,7 @@ function gemini_ai_writer_ajax_start_queue() {
         wp_send_json_success( __( 'Queue started. Rate limit reached, processing paused.', 'gemini-ai-writer' ) );
     }
 
-    wp_send_json_success( __( 'Queue started.', 'gemini-ai-writer' ) );
+    wp_send_json_success( __( 'صف شروع شد.', 'gemini-ai-writer' ) );
 }
 add_action( 'wp_ajax_gemini_start_queue', 'gemini_ai_writer_ajax_start_queue' );
 

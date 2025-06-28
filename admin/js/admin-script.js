@@ -779,7 +779,7 @@
                 nonce: geminiAiWriterAdmin.processItemNonce
             }, function(resp) {
                 if (resp && resp.success) {
-                    alert(geminiAiWriterAdmin.itemProcessedText || 'Item processed.');
+                    alert(geminiAiWriterAdmin.itemProcessedText || 'آیتم پردازش شد.');
                     location.reload();
                 } else {
                     alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.')); 
@@ -899,7 +899,7 @@
                 nonce: geminiAiWriterAdmin.startQueueNonce
             }, function(resp) {
                 if (resp && resp.success) {
-                    alert(resp.data || geminiAiWriterAdmin.queueStartedText || 'Queue started.');
+                    alert(resp.data || geminiAiWriterAdmin.queueStartedText || 'صف شروع شد.');
                     location.reload();
                 } else {
                     alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.'));

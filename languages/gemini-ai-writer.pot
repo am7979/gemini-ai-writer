@@ -315,7 +315,7 @@ msgstr ""
 
 #: includes/enqueue-scripts.php:182 admin/queue-page.php:258
 #: admin/queue-page.php:346
-msgid "Item processed."
+msgid "آیتم پردازش شد."
 msgstr ""
 
 #: admin/queue-page.php:260
@@ -338,7 +338,7 @@ msgid "Item permanently deleted."
 msgstr ""
 
 #: includes/enqueue-scripts.php:187 admin/queue-page.php:475
-msgid "Queue started."
+msgid "صف شروع شد."
 msgstr ""
 
 #: includes/enqueue-scripts.php:188 admin/queue-page.php:472
@@ -611,7 +611,7 @@ msgid "وضعیت"
 msgstr ""
 
 #: admin/queue-page.php:78 admin/queue-page.php:81
-msgid "Start"
+msgid "شروع"
 msgstr ""
 
 #: admin/queue-page.php:79 admin/queue-page.php:109
