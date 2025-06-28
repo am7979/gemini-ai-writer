@@ -19,6 +19,16 @@ function gemini_ai_writer_add_menus() {
         26
     );
 
+    // صفحه تنظیمات برای نمایش در زیرمنو
+    add_submenu_page(
+        'gemini-ai-writer',
+        __( 'تنظیمات', 'gemini-ai-writer' ),
+        __( 'تنظیمات', 'gemini-ai-writer' ),
+        'manage_options',
+        'gemini-ai-writer',
+        'gemini_ai_writer_render_settings_page'
+    );
+
     // صفحه صف تولید
     add_submenu_page(
         'gemini-ai-writer',

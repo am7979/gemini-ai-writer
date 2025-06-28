@@ -25,6 +25,10 @@ msgstr ""
 msgid "محتواکاو"
 msgstr ""
 
+#: admin/admin-menu.php:22
+msgid "تنظیمات"
+msgstr ""
+
 #: admin/admin-menu.php:25 admin/admin-menu.php:26 admin/queue-page.php:282
 msgid "صف تولید"
 msgstr ""
