@@ -71,7 +71,7 @@ function gemini_ai_writer_ajax_generate_content() {
     $instructions = isset( $_POST['prompt_instructions'] ) ? sanitize_textarea_field( trim( $_POST['prompt_instructions'] ) ) : '';
     $content_type = isset( $_POST['gemini_content_type'] ) ? sanitize_text_field( trim( $_POST['gemini_content_type'] ) ) : '';
     $ai_provider = isset( $_POST['gemini_ai_provider'] ) ? sanitize_text_field( trim( $_POST['gemini_ai_provider'] ) ) : 'google';
-    $google_model = isset( $_POST['gemini_google_model'] ) ? sanitize_text_field( trim( $_POST['gemini_google_model'] ) ) : 'gemini-2.0-flash';
+    $google_model = isset( $_POST['gemini_google_model'] ) ? sanitize_text_field( trim( $_POST['gemini_google_model'] ) ) : 'gemini-2.5-flash';
 
     // Supported Google models
     $supported_models = [
@@ -81,11 +81,11 @@ function gemini_ai_writer_ajax_generate_content() {
     ];
 
     if ( ! in_array( $google_model, $supported_models, true ) ) {
-        $google_model = 'gemini-2.0-flash';
+        $google_model = 'gemini-2.5-flash';
         if ( is_admin() && current_user_can( 'manage_options' ) ) {
             add_action( 'admin_notices', function() {
                 echo '<div class="notice notice-warning"><p>';
-                echo __( 'Unsupported model selected. Defaulting to Gemini 2.0 Flash.', 'gemini-ai-writer' );
+                echo __( 'Unsupported model selected. Defaulting to Gemini 2.5 Flash.', 'gemini-ai-writer' );
                 echo '</p></div>';
             });
         }
@@ -416,7 +416,7 @@ function gemini_ai_writer_ajax_save_all_settings() {
     }
 
     $ai_provider   = isset( $_POST['ai_provider'] ) ? sanitize_text_field( $_POST['ai_provider'] ) : get_option( 'gemini_ai_writer_ai_provider', 'google' );
-    $google_model  = isset( $_POST['google_model'] ) ? sanitize_text_field( $_POST['google_model'] ) : get_option( 'gemini_ai_writer_google_model', 'gemini-2.0-flash' );
+    $google_model  = isset( $_POST['google_model'] ) ? sanitize_text_field( $_POST['google_model'] ) : get_option( 'gemini_ai_writer_google_model', 'gemini-2.5-flash' );
     $internet_usage = isset( $_POST['internet_usage'] ) ? sanitize_text_field( $_POST['internet_usage'] ) : get_option( 'gemini_ai_writer_internet_usage', 'enabled' );
     $temperature   = isset( $_POST['temperature'] ) ? floatval( $_POST['temperature'] ) : get_option( 'gemini_ai_writer_temperature', 0.7 );
     $top_k         = isset( $_POST['top_k'] ) ? intval( $_POST['top_k'] ) : get_option( 'gemini_ai_writer_top_k', 40 );
@@ -426,7 +426,7 @@ function gemini_ai_writer_ajax_save_all_settings() {
 
     $supported_models = [ 'gemini-2.0-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-flash' ];
     if ( ! in_array( $google_model, $supported_models, true ) ) {
-        $google_model = 'gemini-2.0-flash';
+        $google_model = 'gemini-2.5-flash';
     }
     if ( ! in_array( $internet_usage, ['enabled', 'disabled'], true ) ) {
         $internet_usage = 'enabled';
@@ -524,10 +524,10 @@ function gemini_ai_writer_ajax_generate_product_content() {
         wp_send_json( $response );
     }
 
-    $google_model = isset( $_POST['gemini_google_model'] ) ? sanitize_text_field( trim( $_POST['gemini_google_model'] ) ) : 'gemini-2.0-flash';
+    $google_model = isset( $_POST['gemini_google_model'] ) ? sanitize_text_field( trim( $_POST['gemini_google_model'] ) ) : 'gemini-2.5-flash';
     $supported_models = [ 'gemini-2.0-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-flash' ];
     if ( ! in_array( $google_model, $supported_models, true ) ) {
-        $google_model = 'gemini-2.0-flash';
+        $google_model = 'gemini-2.5-flash';
     }
 
     $internet_usage_setting = isset( $_POST['gemini_internet_usage'] ) ? sanitize_text_field( trim( $_POST['gemini_internet_usage'] ) ) : get_option( 'gemini_ai_writer_internet_usage', 'enabled' );

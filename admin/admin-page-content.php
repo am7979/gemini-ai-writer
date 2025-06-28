@@ -25,6 +25,7 @@ function gemini_ai_writer_render_settings_page() {
         settings_errors('gemini_ai_writer_notices');
         ?>
 
+        <?php if ( 'gemini-ai-writer' === $page_slug ) : ?>
         <!-- بخش مدیریت API Key و تنظیمات عمومی Gemini -->
         <h2><?php _e( 'تنظیمات API Gemini', 'gemini-ai-writer' ); ?></h2>
         <p><?php _e( 'کلید API خود را از Google AI Studio دریافت و در اینجا ذخیره کنید.', 'gemini-ai-writer' ); ?></p>
@@ -32,6 +33,60 @@ function gemini_ai_writer_render_settings_page() {
         <div id="gemini-api-key-section">
             <table class="form-table" role="presentation">
                 <tbody>
+                    <?php if ( 'gemini-ai-writer' !== $page_slug ) : ?>
+                    <!-- فیلد انتخاب ارائه‌دهنده هوش مصنوعی -->
+                    <tr valign="top">
+                        <th scope="row">
+                            <label for="gemini_ai_provider_setting"><?php _e( 'ارائه‌دهنده هوش مصنوعی', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <?php $selected_provider = get_option( 'gemini_ai_writer_ai_provider', 'google' ); ?>
+                            <select name="gemini_ai_provider_setting" id="gemini_ai_provider_setting">
+                                <option value="google" <?php selected( $selected_provider, 'google' ); ?>>Google</option>
+                                <option value="coming-soon" disabled><?php _e( 'به زودی مدل‌های جدید اضافه می‌گردد', 'gemini-ai-writer' ); ?></option>
+                            </select>
+                            <p class="description"><?php _e( 'ابتدا ارائه‌دهنده هوش مصنوعی را انتخاب کنید.', 'gemini-ai-writer' ); ?></p>
+                        </td>
+                    </tr>
+                    <!-- فیلد انتخاب مدل‌های گوگل -->
+                    <tr valign="top" id="gemini-google-model-row-setting">
+                        <th scope="row">
+                            <label for="gemini_google_model_setting"><?php _e( 'مدل گوگل', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <?php
+                            $selected_model  = get_option( 'gemini_ai_writer_google_model', 'gemini-2.5-flash' );
+                            $supported_models = [ 'gemini-2.0-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-flash' ];
+                            if ( ! in_array( $selected_model, $supported_models, true ) ) {
+                                $selected_model = 'gemini-2.5-flash';
+                            }
+                            ?>
+                            <select name="gemini_google_model_setting" id="gemini_google_model_setting">
+                                <option value="gemini-2.0-flash-lite" <?php selected( $selected_model, 'gemini-2.0-flash-lite' ); ?>>Gemini 2.0 Flash Lite</option>
+                                <option value="gemini-2.0-flash" <?php selected( $selected_model, 'gemini-2.0-flash' ); ?>>Gemini 2.0 Flash</option>
+                                <option value="gemini-2.5-flash" <?php selected( $selected_model, 'gemini-2.5-flash' ); ?>>Gemini 2.5 Flash</option>
+                            </select>
+                            <p class="description"><?php _e( 'مدل مورد نظر از گوگل را انتخاب کنید.', 'gemini-ai-writer' ); ?></p>
+                        </td>
+                    </tr>
+                    <!-- NEW: فیلد استفاده از اینترنت -->
+                    <tr valign="top">
+                        <th scope="row">
+                            <label for="gemini_internet_usage_setting"><?php _e( 'استفاده از اینترنت (Google Search)', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <?php
+                            $internet_usage_setting = get_option( 'gemini_ai_writer_internet_usage', 'enabled' );
+                            ?>
+                            <select name="gemini_internet_usage_setting" id="gemini_internet_usage_setting">
+                                <option value="enabled" <?php selected( $internet_usage_setting, 'enabled' ); ?>><?php _e( 'فعال', 'gemini-ai-writer' ); ?></option>
+                                <option value="disabled" <?php selected( $internet_usage_setting, 'disabled' ); ?>><?php _e( 'غیرفعال', 'gemini-ai-writer' ); ?></option>
+                            </select>
+                            <span id="gemini-internet-usage-status-setting"></span>
+                            <p class="description"><?php _e( 'فعال کردن این گزینه به Gemini اجازه می‌دهد برای تولید محتوا از Google Search استفاده کند.', 'gemini-ai-writer' ); ?></p>
+                        </td>
+                    </tr>
+                    <?php endif; ?>
                     <!-- فیلد انتخاب ارائه‌دهنده هوش مصنوعی -->
                     <tr valign="top">
                         <th scope="row">
@@ -104,10 +159,10 @@ function gemini_ai_writer_render_settings_page() {
                         </th>
                         <td>
                             <?php
-                            $selected_model  = get_option( 'gemini_ai_writer_google_model', 'gemini-2.0-flash' );
+                            $selected_model  = get_option( 'gemini_ai_writer_google_model', 'gemini-2.5-flash' );
                             $supported_models = [ 'gemini-2.0-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-flash' ];
                             if ( ! in_array( $selected_model, $supported_models, true ) ) {
-                                $selected_model = 'gemini-2.0-flash';
+                                $selected_model = 'gemini-2.5-flash';
                             }
                             ?>
                             <select name="gemini_google_model_setting" id="gemini_google_model_setting">
@@ -211,6 +266,7 @@ function gemini_ai_writer_render_settings_page() {
                 </tbody>
             </table>
         </div>
+        <?php endif; ?>
 
         <hr> <!-- جداکننده بین بخش مدیریت API و فرم تولید محتوا -->
 

@@ -224,7 +224,7 @@ function gemini_ai_writer_generate_content_from_queue( $params ) {
     $system_instruction = $params['system_instruction'] ?? '';
     $user_request_prompt = $params['user_request_prompt'] ?? '';
     $internet_usage_setting = $params['internet_usage_setting'] ?? 'enabled';
-    $google_model = $params['google_model'] ?? 'gemini-2.0-flash';
+    $google_model = $params['google_model'] ?? 'gemini-2.5-flash';
     $generated_post_title = $params['generated_post_title'] ?? '';
     $meta_data_to_save = $params['meta_data_to_save'] ?? [];
 

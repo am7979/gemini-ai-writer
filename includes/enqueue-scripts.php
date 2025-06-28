@@ -154,7 +154,7 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             'internetUsageEnabledText'  => __( 'فعال', 'gemini-ai-writer' ),
             'internetUsageDisabledText' => __( 'غیرفعال', 'gemini-ai-writer' ),
             'defaultAiProvider'    => get_option( 'gemini_ai_writer_ai_provider', 'google' ),
-            'defaultGoogleModel'   => get_option( 'gemini_ai_writer_google_model', 'gemini-2.0-flash' ),
+            'defaultGoogleModel'   => get_option( 'gemini_ai_writer_google_model', 'gemini-2.5-flash' ),
             'currentInternetUsage' => get_option( 'gemini_ai_writer_internet_usage', 'enabled' ),
 
             // --- پیام‌های اعتبارسنجی فرم جدید ---

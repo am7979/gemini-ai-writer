@@ -236,3 +236,8 @@
 .gemini-instruction-panel.active {
     display: block;
 }
+
+/* Spacing between submit buttons */
+.submit input + input {
+    margin-left: 8px;
+}
