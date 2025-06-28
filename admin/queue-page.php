@@ -61,19 +61,24 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
         $extra  = ( 'processing' === $status ) ? ' spin' : '';
         $output = '<span class="dashicons dashicons-' . esc_attr( $icon ) . $extra . '"></span>';
 
-        if ( 'pending' === $status ) {
-            $run_url    = wp_nonce_url( add_query_arg( [
+        if ( 'pending' === $status || 'failed' === $status ) {
+            $run_url = wp_nonce_url( add_query_arg( [
                 'page'   => 'gemini-ai-writer-queue',
                 'action' => 'run',
                 'id'     => $item->ID,
             ], admin_url( 'admin.php' ) ), 'gemini_ai_writer_run_' . $item->ID );
+        }
+
+        if ( 'pending' === $status ) {
             $cancel_url = wp_nonce_url( add_query_arg( [
                 'page'   => 'gemini-ai-writer-queue',
                 'action' => 'cancel',
                 'id'     => $item->ID,
             ], admin_url( 'admin.php' ) ), 'gemini_ai_writer_cancel_' . $item->ID );
             $output    .= ' <a href="' . esc_url( $run_url ) . '" class="gemini-queue-run" title="' . esc_attr__( 'Start', 'gemini-ai-writer' ) . '"><span class="dashicons dashicons-controls-play" style="color:#46b450"></span></a>';
-            $output    .= ' <a href="' . esc_url( $cancel_url ) . '" class="gemini-queue-cancel" title="' . esc_attr__( 'Cancel', 'gemini-ai-writer' ) . '"><span class="dashicons dashicons-dismiss" style="color:#dc3232"></span></a>';
+            $output    .= ' <a href="' . esc_url( $cancel_url ) . '" class="gemini-queue-cancel" title="' . esc_attr__( 'لغو', 'gemini-ai-writer' ) . '"><span class="dashicons dashicons-dismiss" style="color:#dc3232"></span></a>';
+        } elseif ( 'failed' === $status ) {
+            $output    .= ' <a href="' . esc_url( $run_url ) . '" class="gemini-queue-run" title="' . esc_attr__( 'Start', 'gemini-ai-writer' ) . '"><span class="dashicons dashicons-controls-play" style="color:#46b450"></span></a>';
         }
 
         return $output;
@@ -97,11 +102,11 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
         if ( 'trash' === $item->post_status ) {
             $restore_url = wp_nonce_url( add_query_arg( [ 'page' => 'gemini-ai-writer-queue', 'action' => 'restore', 'id' => $item->ID ], admin_url( 'admin.php' ) ), 'gemini_ai_writer_restore_' . $item->ID );
             $delete_url  = wp_nonce_url( add_query_arg( [ 'page' => 'gemini-ai-writer-queue', 'action' => 'force_delete', 'id' => $item->ID ], admin_url( 'admin.php' ) ), 'gemini_ai_writer_force_delete_' . $item->ID );
-            $actions['restore'] = '<a href="' . esc_url( $restore_url ) . '">' . __( 'Restore', 'gemini-ai-writer' ) . '</a>';
-            $actions['delete']  = '<a href="' . esc_url( $delete_url ) . '">' . __( 'Delete Permanently', 'gemini-ai-writer' ) . '</a>';
+            $actions['restore'] = '<a href="' . esc_url( $restore_url ) . '">' . __( 'بازنشانی', 'gemini-ai-writer' ) . '</a>';
+            $actions['delete']  = '<a href="' . esc_url( $delete_url ) . '">' . __( 'حذف دائم', 'gemini-ai-writer' ) . '</a>';
         } elseif ( 'failed' === $status ) {
             $delete_url        = wp_nonce_url( add_query_arg( [ 'page' => 'gemini-ai-writer-queue', 'action' => 'delete', 'id' => $item->ID ], admin_url( 'admin.php' ) ), 'gemini_ai_writer_delete_' . $item->ID );
-            $actions['delete'] = '<a href="' . esc_url( $delete_url ) . '">' . __( 'Cancel', 'gemini-ai-writer' ) . '</a>';
+            $actions['delete'] = '<a href="' . esc_url( $delete_url ) . '">' . __( 'لغو', 'gemini-ai-writer' ) . '</a>';
         }
 
         return esc_html( $display ) . $this->row_actions( $actions );
@@ -226,7 +231,7 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
             $trash_url = add_query_arg( 'content_type', $this->current_type, $trash_url );
         }
         $class          = ( 'trash' === $current_status ) ? ' class="current"' : '';
-        $views['trash'] = '<a href="' . esc_url( $trash_url ) . '"' . $class . '>' . __( 'Trash', 'gemini-ai-writer' ) . ' <span class="count">(' . intval( $this->trash_count ) . ')</span></a>';
+        $views['trash'] = '<a href="' . esc_url( $trash_url ) . '"' . $class . '>' . __( 'زباله‌دان', 'gemini-ai-writer' ) . ' <span class="count">(' . intval( $this->trash_count ) . ')</span></a>';
 
         return $views;
     }
