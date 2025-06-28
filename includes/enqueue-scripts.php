@@ -16,6 +16,7 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
     $target_hook_suffix_for_generate_page = 'posts_page_gemini-ai-writer-generate';
     $target_hook_suffix_for_main_page     = 'toplevel_page_gemini-ai-writer';
     $target_hook_suffix_for_product_page  = 'product_page_gemini-ai-writer-product';
+    $target_hook_suffix_for_instructions_page = 'gemini-ai-writer_page_gemini-ai-writer-instructions';
 
     $is_generate_page = in_array(
         $hook_suffix,
@@ -26,6 +27,8 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
         ],
         true
     );
+
+    $is_instructions_page = ( $hook_suffix === $target_hook_suffix_for_instructions_page );
 
     // صفحه فهرست محصولات ووکامرس
     $is_product_list_page = ( 'edit.php' === $hook_suffix && isset( $_GET['post_type'] ) && 'product' === $_GET['post_type'] );
@@ -45,7 +48,7 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
     );
 
     // اگر در هیچ یک از صفحات هدف نبودیم، فایل‌ها را بارگذاری نکن
-    if ( ! $is_generate_page && ! $is_product_list_page && ! $is_product_single_page ) {
+    if ( ! $is_generate_page && ! $is_product_list_page && ! $is_product_single_page && ! $is_instructions_page ) {
         if ( defined( 'GEMINI_AI_WRITER_DEBUG' ) && GEMINI_AI_WRITER_DEBUG ) {
             error_log( 'Gemini AI Writer: scripts skipped on page ' . $hook_suffix );
             if ( current_user_can( 'manage_options' ) ) {
@@ -151,6 +154,10 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             // --- پیام‌های خطای دیگر ---
             'noEditLinkText'            => __( 'لینک ویرایش در پاسخ دریافت نشد.', 'gemini-ai-writer' ),
             'unknownErrorText'          => __( 'خطای ناشناخته رخ داد. لطفاً دوباره تلاش کنید.', 'gemini-ai-writer' ),
+
+            // --- Instructions page ---
+            'fetchInstructionNonce' => wp_create_nonce( 'gemini_fetch_instruction' ),
+            'isInstructionsPage'    => $is_instructions_page,
 
             // --- Queue page actions ---
             'processItemNonce'         => wp_create_nonce( 'gemini_ai_writer_process_item' ),

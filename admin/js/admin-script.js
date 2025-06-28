@@ -9,6 +9,43 @@
             console.log('[MohtavaKav] admin script loaded');
         }
 
+        // ----- Instructions page tab switching -----
+        if (geminiAiWriterAdmin && geminiAiWriterAdmin.isInstructionsPage) {
+            $('.nav-tab-wrapper').on('click', '.nav-tab', function(e) {
+                e.preventDefault();
+                var href = $(this).attr('href');
+                var slug = '';
+                if (href) {
+                    try {
+                        slug = new URL(href, window.location.origin).searchParams.get('tab') || '';
+                    } catch (err) {
+                        var match = href.match(/tab=([^&]+)/);
+                        slug = match ? match[1] : '';
+                    }
+                }
+                if (!slug) {
+                    return;
+                }
+                var $clicked = $(this);
+                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                    action: 'gemini_fetch_instruction',
+                    slug: slug,
+                    nonce: geminiAiWriterAdmin.fetchInstructionNonce
+                }, function(resp) {
+                    if (resp && resp.success) {
+                        $('textarea[name="instruction_text"]').val(resp.data);
+                        $('input[name="instruction_slug"]').val(slug);
+                        $clicked.closest('.nav-tab-wrapper').find('.nav-tab').removeClass('nav-tab-active');
+                        $clicked.addClass('nav-tab-active');
+                    } else {
+                        alert((resp && resp.message) ? resp.message : geminiAiWriterAdmin.unknownErrorText);
+                    }
+                }).fail(function() {
+                    alert(geminiAiWriterAdmin.unknownErrorText);
+                });
+            });
+        }
+
         // --- منطق مدیریت فیلد API Key با AJAX ---
         var $apiKeyInput = $('#gemini_api_key');
         var $changeButton = $('#gemini-change-api-key-btn');
