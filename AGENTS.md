@@ -71,3 +71,5 @@ Translations live in the `languages/` directory. WordPress will automatically
 load the appropriate `.mo` file when present.
 ## Error messages
 - تمام پیام‌های خطا باید به زبان فارسی نمایش داده شوند.
+
+- When developing new features, ensure that debug mode (`GEMINI_AI_WRITER_DEBUG` set to true) produces informative console logs for administrators. PHP errors should be logged via `gemini_ai_writer_log_message()` and JavaScript should use `console.log` or `console.error` guarded by `geminiAiWriterAdmin.debug`.
