@@ -66,6 +66,18 @@ msgstr ""
 msgid "خطا در ذخیره تنظیمات تولید."
 msgstr ""
 
+#: includes/enqueue-scripts.php:120
+msgid "ذخیره تنظیمات"
+msgstr ""
+
+#: includes/enqueue-scripts.php:121
+msgid "تنظیمات ذخیره شد."
+msgstr ""
+
+#: includes/enqueue-scripts.php:122
+msgid "خطا در ذخیره تنظیمات."
+msgstr ""
+
 #: includes/enqueue-scripts.php:123
 msgid "در حال پردازش..."
 msgstr ""

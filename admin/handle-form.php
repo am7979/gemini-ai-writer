@@ -399,6 +399,54 @@ function gemini_ai_writer_ajax_save_generation_config() {
 }
 add_action( 'wp_ajax_gemini_save_generation_config', 'gemini_ai_writer_ajax_save_generation_config' );
 
+// NEW: Save all settings in one request
+function gemini_ai_writer_ajax_save_all_settings() {
+    $response = [
+        'success' => false,
+        'data'    => __( 'Unknown error.', 'gemini-ai-writer' ),
+    ];
+
+    if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'gemini-save-all-settings-nonce' ) ) {
+        $response['data'] = __( 'Security error! Invalid Nonce.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    if ( ! current_user_can( 'manage_options' ) ) {
+        $response['data'] = __( 'You do not have permission to perform this action.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    $ai_provider   = isset( $_POST['ai_provider'] ) ? sanitize_text_field( $_POST['ai_provider'] ) : get_option( 'gemini_ai_writer_ai_provider', 'google' );
+    $google_model  = isset( $_POST['google_model'] ) ? sanitize_text_field( $_POST['google_model'] ) : get_option( 'gemini_ai_writer_google_model', 'gemini-2.0-flash' );
+    $internet_usage = isset( $_POST['internet_usage'] ) ? sanitize_text_field( $_POST['internet_usage'] ) : get_option( 'gemini_ai_writer_internet_usage', 'enabled' );
+    $temperature   = isset( $_POST['temperature'] ) ? floatval( $_POST['temperature'] ) : get_option( 'gemini_ai_writer_temperature', 0.7 );
+    $top_k         = isset( $_POST['top_k'] ) ? intval( $_POST['top_k'] ) : get_option( 'gemini_ai_writer_top_k', 40 );
+    $top_p         = isset( $_POST['top_p'] ) ? floatval( $_POST['top_p'] ) : get_option( 'gemini_ai_writer_top_p', 0.95 );
+    $max_tokens_raw = isset( $_POST['max_tokens'] ) ? sanitize_text_field( $_POST['max_tokens'] ) : get_option( 'gemini_ai_writer_max_output_tokens', '8192' );
+    $max_tokens    = ( 'dynamic' === $max_tokens_raw ) ? 'dynamic' : intval( $max_tokens_raw );
+
+    $supported_models = [ 'gemini-1.5-flash', 'gemini-2.0-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-flash' ];
+    if ( ! in_array( $google_model, $supported_models, true ) ) {
+        $google_model = 'gemini-2.0-flash';
+    }
+    if ( ! in_array( $internet_usage, ['enabled', 'disabled'], true ) ) {
+        $internet_usage = 'enabled';
+    }
+
+    update_option( 'gemini_ai_writer_ai_provider', $ai_provider );
+    update_option( 'gemini_ai_writer_google_model', $google_model );
+    update_option( 'gemini_ai_writer_internet_usage', $internet_usage );
+    update_option( 'gemini_ai_writer_temperature', $temperature );
+    update_option( 'gemini_ai_writer_top_k', $top_k );
+    update_option( 'gemini_ai_writer_top_p', $top_p );
+    update_option( 'gemini_ai_writer_max_output_tokens', $max_tokens );
+
+    $response['success'] = true;
+    $response['data']    = __( 'تنظیمات ذخیره شد.', 'gemini-ai-writer' );
+    wp_send_json( $response );
+}
+add_action( 'wp_ajax_gemini_save_all_settings', 'gemini_ai_writer_ajax_save_all_settings' );
+
 
 // (gemini_ai_writer_ajax_save_api_key function remains the same)
 function gemini_ai_writer_ajax_save_api_key() {

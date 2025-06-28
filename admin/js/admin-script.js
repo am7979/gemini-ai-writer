@@ -100,68 +100,17 @@
             });
         }
 
-        // --- NEW: منطق مدیریت فیلد استفاده از اینترنت با AJAX ---
         var $internetUsageDropdown = $('#gemini_internet_usage_setting');
-        var $saveInternetButton = $('#gemini-save-internet-usage-btn-setting');
         var $internetUsageStatusSpan = $('#gemini-internet-usage-status-setting');
 
-        if ($saveInternetButton.length) {
-            $saveInternetButton.on('click', function() {
-                var internetUsage = $internetUsageDropdown.val();
-                $internetUsageStatusSpan.text(geminiAiWriterAdmin.savingText || 'در حال ذخیره...').css('color', 'blue');
-                $(this).prop('disabled', true);
-
-                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
-                    action: 'gemini_save_internet_setting',
-                    internet_usage: internetUsage,
-                    nonce: geminiAiWriterAdmin.saveInternetUsageNonce
-                }, function(response) {
-                    if (response.success) {
-                        $internetUsageStatusSpan.text(response.data || geminiAiWriterAdmin.internetUsageSavedText || 'تنظیمات ذخیره شد.').css('color', 'green');
-                    } else {
-                        $internetUsageStatusSpan.text((response.data || geminiAiWriterAdmin.internetUsageSaveErrorText || 'خطا در ذخیره.') ).css('color', 'red');
-                    }
-                    $saveInternetButton.prop('disabled', false);
-                }).fail(function() {
-                    $internetUsageStatusSpan.text(geminiAiWriterAdmin.internetUsageSaveErrorText || 'خطای ارتباطی در ذخیره.').css('color', 'red');
-                    $saveInternetButton.prop('disabled', false);
-                });
-            });
-        }
-
         // --- تنظیمات مربوط به پارامترهای مدل ---
-        var $saveGenConfigButton = $('#gemini-save-generation-config-btn');
         var $genStatusSpan = $('#gemini-generation-config-status');
         var $tempInput = $('#gemini_temperature_setting');
         var $topKInput = $('#gemini_top_k_setting');
         var $topPInput = $('#gemini_top_p_setting');
         var $maxTokInput = $('#gemini_max_tokens_setting');
-
-        if ($saveGenConfigButton.length) {
-            $saveGenConfigButton.on('click', function() {
-                $genStatusSpan.text(geminiAiWriterAdmin.savingText || 'در حال ذخیره...').css('color', 'blue');
-                $(this).prop('disabled', true);
-
-                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
-                    action: 'gemini_save_generation_config',
-                    nonce: geminiAiWriterAdmin.saveGenerationConfigNonce,
-                    temperature: $tempInput.val(),
-                    top_k: $topKInput.val(),
-                    top_p: $topPInput.val(),
-                    max_tokens: $maxTokInput.val()
-                }, function(response) {
-                    if (response.success) {
-                        $genStatusSpan.text(response.data || geminiAiWriterAdmin.generationConfigSavedText || 'تنظیمات ذخیره شد.').css('color', 'green');
-                    } else {
-                        $genStatusSpan.text((response.data || geminiAiWriterAdmin.generationConfigSaveErrorText || 'خطا در ذخیره.') ).css('color', 'red');
-                    }
-                    $saveGenConfigButton.prop('disabled', false);
-                }).fail(function() {
-                    $genStatusSpan.text(geminiAiWriterAdmin.generationConfigSaveErrorText || 'خطای ارتباطی در ذخیره.').css('color', 'red');
-                    $saveGenConfigButton.prop('disabled', false);
-                });
-            });
-        }
+        var $saveSettingsButton = $('#gemini-save-settings-btn');
+        var $saveSettingsStatus = $('#gemini-save-settings-status');
 
         // --- منطق نمایش/پنهان کردن مدل بر اساس ارائه‌دهنده ---
         var $aiProviderDropdown = $('#gemini_ai_provider_setting');
@@ -211,6 +160,35 @@
         }
         if ($googleModelDropdown.length) {
             $googleModelDropdown.on('change', adjustMaxTokenOptions);
+        }
+
+        if ($saveSettingsButton.length) {
+            $saveSettingsButton.on('click', function() {
+                var data = {
+                    action: 'gemini_save_all_settings',
+                    nonce: geminiAiWriterAdmin.saveAllSettingsNonce,
+                    ai_provider: $aiProviderDropdown.val(),
+                    google_model: $googleModelDropdown.val(),
+                    internet_usage: $internetUsageDropdown.val(),
+                    temperature: $tempInput.val(),
+                    top_k: $topKInput.val(),
+                    top_p: $topPInput.val(),
+                    max_tokens: $maxTokInput.val()
+                };
+                $saveSettingsStatus.text(geminiAiWriterAdmin.savingText || 'در حال ذخیره...').css('color', 'blue');
+                $saveSettingsButton.prop('disabled', true);
+                $.post(geminiAiWriterAdmin.adminAjaxUrl, data, function(response){
+                    if (response.success) {
+                        $saveSettingsStatus.text(geminiAiWriterAdmin.settingsSavedText || 'تنظیمات ذخیره شد.').css('color', 'green');
+                    } else {
+                        $saveSettingsStatus.text((response.data || geminiAiWriterAdmin.settingsSaveErrorText || 'خطا در ذخیره تنظیمات.')).css('color', 'red');
+                    }
+                    $saveSettingsButton.prop('disabled', false);
+                }).fail(function(){
+                    $saveSettingsStatus.text(geminiAiWriterAdmin.settingsSaveErrorText || 'خطا در ذخیره تنظیمات.').css('color', 'red');
+                    $saveSettingsButton.prop('disabled', false);
+                });
+            });
         }
 
 

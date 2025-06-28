@@ -122,6 +122,10 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             'saveGenerationConfigNonce' => wp_create_nonce( 'gemini-save-generation-config-nonce' ),
             'generationConfigSavedText' => __( 'تنظیمات تولید ذخیره شد.', 'gemini-ai-writer' ),
             'generationConfigSaveErrorText' => __( 'خطا در ذخیره تنظیمات تولید.', 'gemini-ai-writer' ),
+            'saveAllSettingsNonce' => wp_create_nonce( 'gemini-save-all-settings-nonce' ),
+            'saveSettingsBtnText' => __( 'ذخیره تنظیمات', 'gemini-ai-writer' ),
+            'settingsSavedText'   => __( 'تنظیمات ذخیره شد.', 'gemini-ai-writer' ),
+            'settingsSaveErrorText' => __( 'خطا در ذخیره تنظیمات.', 'gemini-ai-writer' ),
 
             // --- پیام‌ها و Nonce برای فرم تولید محتوا (AJAX) ---
             'generateContentNonce' => wp_create_nonce( 'gemini_generate_action' ),
@@ -149,8 +153,8 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             'internetUsageLabel'   => __( 'استفاده از اینترنت (Google Search)', 'gemini-ai-writer' ),
             'internetUsageEnabledText'  => __( 'فعال', 'gemini-ai-writer' ),
             'internetUsageDisabledText' => __( 'غیرفعال', 'gemini-ai-writer' ),
-            'defaultAiProvider'    => 'google',
-            'defaultGoogleModel'   => 'gemini-2.0-flash',
+            'defaultAiProvider'    => get_option( 'gemini_ai_writer_ai_provider', 'google' ),
+            'defaultGoogleModel'   => get_option( 'gemini_ai_writer_google_model', 'gemini-2.0-flash' ),
             'currentInternetUsage' => get_option( 'gemini_ai_writer_internet_usage', 'enabled' ),
 
             // --- پیام‌های اعتبارسنجی فرم جدید ---
