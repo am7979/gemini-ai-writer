@@ -25,8 +25,12 @@ define( 'GEMINI_AI_WRITER_URL', plugin_dir_url( __FILE__ ) );
 if ( ! defined( 'GEMINI_AI_WRITER_DEBUG' ) ) {
     define( 'GEMINI_AI_WRITER_DEBUG', false );
 }
+if ( ! defined( 'GEMINI_AI_WRITER_LOG_FILE' ) ) {
+    define( 'GEMINI_AI_WRITER_LOG_FILE', WP_CONTENT_DIR . '/gemini-ai-writer.log' );
+}
 
 require_once GEMINI_AI_WRITER_PATH . 'includes/encryption.php';
+require_once GEMINI_AI_WRITER_PATH . 'includes/logging.php';
 
 // بارگذاری فایل‌های بخش مدیریت (Admin)
 if ( is_admin() ) {
@@ -34,6 +38,7 @@ if ( is_admin() ) {
     require_once GEMINI_AI_WRITER_PATH . 'admin/admin-page-content.php';
     require_once GEMINI_AI_WRITER_PATH . 'admin/instructions-page.php';
     require_once GEMINI_AI_WRITER_PATH . 'admin/queue-page.php';
+    require_once GEMINI_AI_WRITER_PATH . 'admin/logs-page.php';
     require_once GEMINI_AI_WRITER_PATH . 'admin/handle-form.php';
     require_once GEMINI_AI_WRITER_PATH . 'includes/admin-filters.php'; // <-- فایل جدید برای فیلتر کردن لیست ادمین
 }

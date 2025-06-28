@@ -5,7 +5,9 @@
 
     $(document).ready(function() {
 
-        if (geminiAiWriterAdmin && geminiAiWriterAdmin.debug) {
+        var debug = geminiAiWriterAdmin && geminiAiWriterAdmin.debug;
+        var loggingEnabled = geminiAiWriterAdmin && geminiAiWriterAdmin.loggingEnabled;
+        if (debug) {
             console.log('[MohtavaKav] admin script loaded');
         }
 
@@ -191,12 +193,13 @@
 
         if ($saveSettingsButton.length) {
             $saveSettingsButton.on('click', function() {
-                var data = {
+               var data = {
                     action: 'gemini_save_all_settings',
                     nonce: geminiAiWriterAdmin.saveAllSettingsNonce,
                     ai_provider: $aiProviderDropdown.val(),
                     google_model: $googleModelDropdown.val(),
                     internet_usage: $internetUsageDropdown.val(),
+                    enable_logs: ($('#gemini_enable_logs_setting').length ? $('#gemini_enable_logs_setting').is(':checked') : $('#gemini_enable_logs_setting_2').is(':checked')) ? 1 : 0,
                     temperature: $tempInput.val(),
                     top_k: $topKInput.val(),
                     top_p: $topPInput.val(),
@@ -800,19 +803,21 @@
             var id = $(this).data('id');
             var $icon = $(this);
             $icon.addClass('spin');
-            $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+           $.post(geminiAiWriterAdmin.adminAjaxUrl, {
                 action: 'gemini_process_queue_item',
                 id: id,
                 nonce: geminiAiWriterAdmin.processItemNonce
             }, function(resp) {
+                if (debug && loggingEnabled) { console.log('[MohtavaKav] queue start response', resp); }
                 if (resp && resp.success) {
                     alert(geminiAiWriterAdmin.itemProcessedText || 'آیتم پردازش شد.');
                     location.reload();
                 } else {
-                    alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.')); 
+                    alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.'));
                     $icon.removeClass('spin');
                 }
             }).fail(function() {
+                if (debug && loggingEnabled) { console.log('[MohtavaKav] queue start ajax failed'); }
                 alert(geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.');
                 $icon.removeClass('spin');
             });
@@ -825,11 +830,12 @@
             }
             var id = $(this).data('id');
             var $icon = $(this);
-            $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+           $.post(geminiAiWriterAdmin.adminAjaxUrl, {
                 action: 'gemini_delete_queue_item',
                 id: id,
                 nonce: geminiAiWriterAdmin.deleteItemNonce
             }, function(resp) {
+                if (debug && loggingEnabled) { console.log('[MohtavaKav] queue delete response', resp); }
                 if (resp && resp.success) {
                     alert(geminiAiWriterAdmin.itemDeletedText || 'Item moved to trash.');
                     location.reload();
@@ -837,6 +843,7 @@
                     alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.'));
                 }
             }).fail(function() {
+                if (debug && loggingEnabled) { console.log('[MohtavaKav] queue delete ajax failed'); }
                 alert(geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.');
             });
         });
@@ -844,12 +851,13 @@
         $(document).on('click', '.gemini-queue-restore', function(e) {
             e.preventDefault();
             var id = $(this).data('id');
-            $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+           $.post(geminiAiWriterAdmin.adminAjaxUrl, {
                 action: 'gemini_delete_queue_item',
                 id: id,
                 restore: 1,
                 nonce: geminiAiWriterAdmin.deleteItemNonce
             }, function(resp) {
+                if (debug && loggingEnabled) { console.log('[MohtavaKav] queue restore response', resp); }
                 if (resp && resp.success) {
                     alert(geminiAiWriterAdmin.itemRestoredText || 'Item restored.');
                     location.reload();
@@ -857,6 +865,7 @@
                     alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.'));
                 }
             }).fail(function() {
+                if (debug && loggingEnabled) { console.log('[MohtavaKav] queue restore ajax failed'); }
                 alert(geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.');
             });
         });
@@ -867,12 +876,13 @@
                 return;
             }
             var id = $(this).data('id');
-            $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+           $.post(geminiAiWriterAdmin.adminAjaxUrl, {
                 action: 'gemini_delete_queue_item',
                 id: id,
                 force: 1,
                 nonce: geminiAiWriterAdmin.deleteItemNonce
             }, function(resp) {
+                if (debug && loggingEnabled) { console.log('[MohtavaKav] queue delete perm response', resp); }
                 if (resp && resp.success) {
                     alert(geminiAiWriterAdmin.itemDeletedPermText || 'Item permanently deleted.');
                     location.reload();
@@ -880,6 +890,7 @@
                     alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.'));
                 }
             }).fail(function() {
+                if (debug && loggingEnabled) { console.log('[MohtavaKav] queue delete perm ajax failed'); }
                 alert(geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.');
             });
         });
@@ -895,11 +906,12 @@
             var action = isResult ? 'gemini_get_queue_item_result' : 'gemini_get_queue_item_details';
             var nonce = isResult ? geminiAiWriterAdmin.getItemResultNonce : geminiAiWriterAdmin.getItemDetailsNonce;
 
-            $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+           $.post(geminiAiWriterAdmin.adminAjaxUrl, {
                 action: action,
                 id: id,
                 nonce: nonce
             }, function(resp) {
+                if (debug && loggingEnabled) { console.log('[MohtavaKav] queue details response', resp); }
                 if (resp && resp.success) {
                     var modalHtml = '<div id="gemini-queue-modal-overlay" class="gemini-product-modal-overlay">' +
                         '<div id="gemini-queue-modal" class="gemini-product-modal">' +
@@ -911,6 +923,7 @@
                     alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.'));
                 }
             }).fail(function() {
+                if (debug && loggingEnabled) { console.log('[MohtavaKav] queue details ajax failed'); }
                 alert(geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.');
             });
         });
@@ -923,12 +936,13 @@
             e.stopPropagation();
         });
 
-        function startQueue(ids) {
-            $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+       function startQueue(ids) {
+           $.post(geminiAiWriterAdmin.adminAjaxUrl, {
                 action: 'gemini_start_queue',
                 ids: ids,
                 nonce: geminiAiWriterAdmin.startQueueNonce
             }, function(resp) {
+                if (debug && loggingEnabled) { console.log('[MohtavaKav] startQueue response', resp); }
                 if (resp && resp.success) {
                     alert(resp.data || geminiAiWriterAdmin.queueStartedText || 'صف شروع شد.');
                     location.reload();
@@ -936,6 +950,7 @@
                     alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.'));
                 }
             }).fail(function() {
+                if (debug && loggingEnabled) { console.log('[MohtavaKav] startQueue ajax failed'); }
                 alert(geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.');
             });
         }

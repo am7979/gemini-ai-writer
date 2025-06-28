@@ -55,6 +55,9 @@ function gemini_ai_writer_enqueue_item( $params ) {
     if ( ! is_wp_error( $post_id ) ) {
         update_post_meta( $post_id, '_queue_params', $params );
         update_post_meta( $post_id, '_status', 'pending' );
+        gemini_ai_writer_log_message( "Enqueued item {$post_id}" );
+    } else {
+        gemini_ai_writer_log_message( 'Failed to enqueue item: ' . $post_id->get_error_message() );
     }
 
     return $post_id;
@@ -157,8 +160,11 @@ function gemini_ai_writer_process_queue_item( $item_id ) {
     $params = get_post_meta( $item_id, '_queue_params', true );
     if ( ! is_array( $params ) ) {
         update_post_meta( $item_id, '_status', 'failed' );
+        gemini_ai_writer_log_message( "Queue item {$item_id} missing params" );
         return false;
     }
+
+    gemini_ai_writer_log_message( "Processing queue item {$item_id}" );
 
     update_post_meta( $item_id, '_status', 'processing' );
     $result = gemini_ai_writer_generate_content_from_queue( $params );
@@ -166,6 +172,12 @@ function gemini_ai_writer_process_queue_item( $item_id ) {
 
     update_post_meta( $item_id, '_result', $result );
     update_post_meta( $item_id, '_status', $result['success'] ? 'complete' : 'failed' );
+
+    if ( ! $result['success'] ) {
+        gemini_ai_writer_log_message( "Queue item {$item_id} failed: " . $result['message'] );
+    } else {
+        gemini_ai_writer_log_message( "Queue item {$item_id} processed successfully" );
+    }
 
     return $result;
 }
@@ -178,6 +190,7 @@ function gemini_ai_writer_process_queue_item( $item_id ) {
  */
 function gemini_ai_writer_process_single_item( $item_id ) {
     if ( gemini_ai_writer_rate_limit_exceeded() ) {
+        gemini_ai_writer_log_message( 'Rate limit hit while processing single item' );
         wp_schedule_single_event( time() + 60, 'gemini_ai_writer_process_queue_event' );
         return false;
     }
@@ -197,6 +210,7 @@ function gemini_ai_writer_process_single_item( $item_id ) {
 function gemini_ai_writer_process_queue() {
     // Pause processing when usage limits are reached.
     if ( gemini_ai_writer_rate_limit_exceeded() ) {
+        gemini_ai_writer_log_message( 'Rate limit hit while processing queue' );
         wp_schedule_single_event( time() + 60, 'gemini_ai_writer_process_queue_event' );
         return;
     }
@@ -206,6 +220,7 @@ function gemini_ai_writer_process_queue() {
         return;
     }
 
+    gemini_ai_writer_log_message( "Processing queue event item {$item_id}" );
     gemini_ai_writer_process_queue_item( $item_id );
 }
 add_action( 'gemini_ai_writer_process_queue_event', 'gemini_ai_writer_process_queue' );
