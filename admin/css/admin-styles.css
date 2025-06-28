@@ -112,7 +112,8 @@
 }
 
 #gemini-product-modal,
-#gemini-product-detail-modal {
+#gemini-product-detail-modal,
+#gemini-queue-modal {
     background: #fff;
     padding: 24px;
     max-width: 640px;
@@ -124,7 +125,8 @@
 }
 
 #gemini-product-modal button,
-#gemini-product-detail-modal button {
+#gemini-product-detail-modal button,
+#gemini-queue-modal button {
     display: block;
     padding: 8px 12px;
     margin: 8px 0;
