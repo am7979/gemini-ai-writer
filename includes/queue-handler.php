@@ -107,6 +107,47 @@ function gemini_ai_writer_increment_usage_counters() {
 }
 
 /**
+ * Retrieve basic queue statistics and today's API usage.
+ *
+ * @return array Associative array with processed, failed, pending and daily_usage counts.
+ */
+function gemini_ai_writer_get_queue_stats() {
+    $base_args = [
+        'post_type'      => 'gemini_queue_item',
+        'post_status'    => 'private',
+        'posts_per_page' => -1,
+        'fields'         => 'ids',
+    ];
+
+    $processed_q = new WP_Query( array_merge( $base_args, [
+        'meta_key'   => '_status',
+        'meta_value' => 'complete',
+    ] ) );
+
+    $failed_q = new WP_Query( array_merge( $base_args, [
+        'meta_key'   => '_status',
+        'meta_value' => 'failed',
+    ] ) );
+
+    $pending_q = new WP_Query( array_merge( $base_args, [
+        'meta_query' => [
+            [
+                'key'     => '_status',
+                'value'   => [ 'pending', 'processing' ],
+                'compare' => 'IN',
+            ],
+        ],
+    ] ) );
+
+    return [
+        'processed'   => count( $processed_q->posts ),
+        'failed'      => count( $failed_q->posts ),
+        'pending'     => count( $pending_q->posts ),
+        'daily_usage' => (int) get_transient( 'gemini_ai_writer_daily_count' ),
+    ];
+}
+
+/**
  * Process a single queue item by ID.
  *
  * @param int $item_id Queue item ID.

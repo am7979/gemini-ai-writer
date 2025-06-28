@@ -314,8 +314,34 @@ function gemini_ai_writer_render_queue_page() {
     $table->process_bulk_action();
     $table->prepare_items();
     ?>
+    $stats = gemini_ai_writer_get_queue_stats();
+    ?>
     <div class="wrap">
         <h1><?php _e( 'صف تولید', 'gemini-ai-writer' ); ?></h1>
+        <h2><?php _e( 'آمار صف', 'gemini-ai-writer' ); ?></h2>
+        <table class="widefat gemini-queue-stats-table">
+            <tbody>
+                <tr>
+                    <th><?php _e( 'تعداد آیتم‌های پردازش شده', 'gemini-ai-writer' ); ?></th>
+                    <td><?php echo intval( $stats['processed'] ); ?></td>
+                </tr>
+                <tr>
+                    <th><?php _e( 'تعداد خطاها', 'gemini-ai-writer' ); ?></th>
+                    <td><?php echo intval( $stats['failed'] ); ?></td>
+                </tr>
+                <tr>
+                    <th><?php _e( 'آیتم‌های در انتظار', 'gemini-ai-writer' ); ?></th>
+                    <td><?php echo intval( $stats['pending'] ); ?></td>
+                </tr>
+                <tr>
+                    <th><?php _e( 'مصرف API امروز', 'gemini-ai-writer' ); ?></th>
+                    <td>
+                        <progress class="gemini-api-progress" value="<?php echo intval( $stats['daily_usage'] ); ?>" max="<?php echo GEMINI_AI_WRITER_DAILY_LIMIT; ?>"></progress>
+                        <?php echo intval( $stats['daily_usage'] ); ?> / <?php echo GEMINI_AI_WRITER_DAILY_LIMIT; ?>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
         <form method="get">
             <input type="hidden" name="page" value="gemini-ai-writer-queue" />
             <?php $table->views(); ?>
