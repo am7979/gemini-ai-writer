@@ -1091,3 +1091,23 @@ msgstr ""
 #: includes/admin-filters.php:186
 msgid "تولید یا بازنویسی با AI"
 msgstr ""
+
+#: admin/queue-page.php:321
+msgid "آمار صف"
+msgstr ""
+
+#: admin/queue-page.php:325
+msgid "تعداد آیتم‌های پردازش شده"
+msgstr ""
+
+#: admin/queue-page.php:329
+msgid "تعداد خطاها"
+msgstr ""
+
+#: admin/queue-page.php:333
+msgid "آیتم‌های در انتظار"
+msgstr ""
+
+#: admin/queue-page.php:337
+msgid "مصرف API امروز"
+msgstr ""

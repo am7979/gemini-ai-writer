@@ -241,3 +241,19 @@
 .submit input + input {
     margin-left: 8px;
 }
+
+/* Queue stats table */
+.gemini-queue-stats-table {
+    margin-bottom: 20px;
+    max-width: 400px;
+    width: 100%;
+}
+
+.gemini-queue-stats-table th {
+    text-align: right;
+    width: 50%;
+}
+
+.gemini-api-progress {
+    width: 100%;
+}
