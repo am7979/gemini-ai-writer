@@ -840,6 +840,14 @@ msgstr ""
 msgid "Instruction saved."
 msgstr ""
 
+#: admin/instructions-page.php:38
+msgid "Instruction reset to default."
+msgstr ""
+
+#: admin/instructions-page.php:77
+msgid "Reset to default"
+msgstr ""
+
 #: includes/enqueue-scripts.php:66
 #, php-format
 msgid "Gemini AI Writer scripts were skipped on this page (%s)."

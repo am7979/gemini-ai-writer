@@ -35,6 +35,8 @@ function gemini_ai_writer_render_instructions_page() {
 
     if ( isset( $_GET['updated'] ) ) {
         echo '<div class="updated notice is-dismissible"><p>' . esc_html__( 'Instruction saved.', 'gemini-ai-writer' ) . '</p></div>';
+    } elseif ( isset( $_GET['reset'] ) ) {
+        echo '<div class="updated notice is-dismissible"><p>' . esc_html__( 'Instruction reset to default.', 'gemini-ai-writer' ) . '</p></div>';
     }
 
     echo '<div class="wrap">';
@@ -66,6 +68,13 @@ function gemini_ai_writer_render_instructions_page() {
         echo '<input type="hidden" name="instruction_slug" value="' . esc_attr( $slug ) . '" />';
         echo '<textarea name="instruction_text" rows="20" style="width:100%;max-width:800px;">' . esc_textarea( $instruction ) . '</textarea>';
         echo '<p><input type="submit" class="button button-primary" value="' . esc_attr__( 'ذخیره', 'gemini-ai-writer' ) . '" /></p>';
+        echo '</form>';
+
+        echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin-top:5px;">';
+        wp_nonce_field( 'gemini_reset_instruction', 'gemini_reset_instruction_nonce' );
+        echo '<input type="hidden" name="action" value="gemini_reset_instruction" />';
+        echo '<input type="hidden" name="instruction_slug" value="' . esc_attr( $slug ) . '" />';
+        echo '<input type="submit" class="button" value="' . esc_attr__( 'Reset to default', 'gemini-ai-writer' ) . '" />';
         echo '</form>';
         echo '</div>';
     }
