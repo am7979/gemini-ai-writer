@@ -40,6 +40,8 @@
         var $changeButton = $('#gemini-change-api-key-btn');
         var $saveButton = $('#gemini-save-api-key-btn');
         var $statusSpan = $('#gemini-api-key-status');
+        var $testButton = $('#gemini-test-api-key-btn');
+        var $testStatus = $('#gemini-test-api-key-status');
 
         if ($apiKeyInput.length) {
             if ($apiKeyInput.val().trim() !== '') {
@@ -96,6 +98,31 @@
                 }).fail(function() {
                     $statusSpan.text(geminiAiWriterAdmin.apiKeySaveErrorText || 'خطای ارتباطی در ذخیره.').css('color', 'red');
                     $saveButton.prop('disabled', false);
+                });
+            });
+        }
+
+        if ($testButton.length) {
+            $testButton.on('click', function() {
+                if (!$apiKeyInput.length) return;
+                var apiKey = $apiKeyInput.val().trim();
+                if (apiKey === '') {
+                    $testStatus.text(geminiAiWriterAdmin.apiKeyEmptyText || 'کلید API نمی‌تواند خالی باشد.').css('color', 'red');
+                    return;
+                }
+                $testStatus.text(geminiAiWriterAdmin.testingText || 'در حال آزمون...').css('color', 'blue');
+                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                    action: 'gemini_test_api_key',
+                    api_key: apiKey,
+                    nonce: geminiAiWriterAdmin.testApiKeyNonce
+                }, function(response){
+                    if (response.success) {
+                        $testStatus.text(response.data || geminiAiWriterAdmin.apiKeyValidText || 'کلید معتبر است.').css('color', 'green');
+                    } else {
+                        $testStatus.text((response.data || geminiAiWriterAdmin.apiKeyInvalidText || 'کلید نامعتبر است.')).css('color', 'red');
+                    }
+                }).fail(function(){
+                    $testStatus.text(geminiAiWriterAdmin.apiKeyTestErrorText || 'خطا در تست کلید.').css('color', 'red');
                 });
             });
         }

@@ -69,3 +69,5 @@ To add a new content type or modify the prompts:
 
 Translations live in the `languages/` directory. WordPress will automatically
 load the appropriate `.mo` file when present.
+## Error messages
+- تمام پیام‌های خطا باید به زبان فارسی نمایش داده شوند.
