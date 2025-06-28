@@ -167,6 +167,32 @@
         var $aiProviderDropdown = $('#gemini_ai_provider_setting');
         var $googleModelRow = $('#gemini-google-model-row-setting');
         var $googleModelDropdown = $('#gemini_google_model_setting');
+        var $maxTokSelect = $('#gemini_max_tokens_setting');
+
+        function adjustMaxTokenOptions() {
+            if (!$maxTokSelect.length) return;
+            var modelVal = $googleModelDropdown.val() || '';
+            var is25 = modelVal.indexOf('2.5') !== -1;
+            $maxTokSelect.find('option').each(function(){
+                var val = $(this).val();
+                var show = true;
+                if (val === 'dynamic') {
+                    show = is25;
+                } else if (parseInt(val,10) > 8192) {
+                    show = is25;
+                }
+                $(this).toggle(show);
+            });
+            if (is25) {
+                if (parseInt($maxTokSelect.val(),10) <= 8192 || !$maxTokSelect.val()) {
+                    $maxTokSelect.val('65535');
+                }
+            } else {
+                if ($maxTokSelect.find('option:selected').is(':hidden')) {
+                    $maxTokSelect.val('8192');
+                }
+            }
+        }
 
         function toggleModelRow() {
             if ($aiProviderDropdown.val() === 'google') {
@@ -177,7 +203,14 @@
         }
         if ($aiProviderDropdown.length) {
             toggleModelRow();
-            $aiProviderDropdown.on('change', toggleModelRow);
+            adjustMaxTokenOptions();
+            $aiProviderDropdown.on('change', function(){
+                toggleModelRow();
+                adjustMaxTokenOptions();
+            });
+        }
+        if ($googleModelDropdown.length) {
+            $googleModelDropdown.on('change', adjustMaxTokenOptions);
         }
 
 

@@ -44,10 +44,18 @@ function gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request
             'temperature' => floatval( get_option( 'gemini_ai_writer_temperature', 0.7 ) ),
             'topK' => intval( get_option( 'gemini_ai_writer_top_k', 40 ) ),
             'topP' => floatval( get_option( 'gemini_ai_writer_top_p', 0.95 ) ),
-            'maxOutputTokens' => intval( get_option( 'gemini_ai_writer_max_output_tokens', 8192 ) ), // Generous token limit
+            'maxOutputTokens' => 0, // Will be adjusted below
             // 'stopSequences' => ["\n\nHuman:", "\n\nAssistant:"] // Optional: if you see model trying to simulate conversation turns
         ]
     ];
+
+    $max_tokens_option = get_option( 'gemini_ai_writer_max_output_tokens', '8192' );
+    if ( 'dynamic' === $max_tokens_option ) {
+        $max_tokens = ( strpos( $safe_model, 'gemini-2.5' ) === 0 ) ? 65535 : 8192;
+    } else {
+        $max_tokens = intval( $max_tokens_option );
+    }
+    $request_data['generationConfig']['maxOutputTokens'] = $max_tokens;
 
     // NEW: شرطی کردن اضافه شدن 'tools' بر اساس تنظیمات $internet_usage_setting
     if ( $internet_usage_setting === 'enabled' ) {

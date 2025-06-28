@@ -75,9 +75,10 @@ function gemini_ai_writer_ajax_generate_content() {
 
     // Supported Google models
     $supported_models = [
-        'gemini-2.5-flash-preview-05-20',
-        'gemini-2.5-pro-preview-03-25',
+        'gemini-1.5-flash',
+        'gemini-2.0-flash-lite',
         'gemini-2.0-flash',
+        'gemini-2.5-flash',
     ];
 
     if ( ! in_array( $google_model, $supported_models, true ) ) {
@@ -376,7 +377,15 @@ function gemini_ai_writer_ajax_save_generation_config() {
     $temperature = isset( $_POST['temperature'] ) ? floatval( $_POST['temperature'] ) : 0.7;
     $top_k       = isset( $_POST['top_k'] ) ? intval( $_POST['top_k'] ) : 40;
     $top_p       = isset( $_POST['top_p'] ) ? floatval( $_POST['top_p'] ) : 0.95;
-    $max_tokens  = isset( $_POST['max_tokens'] ) ? intval( $_POST['max_tokens'] ) : 8192;
+    $max_tokens_raw = isset( $_POST['max_tokens'] ) ? sanitize_text_field( $_POST['max_tokens'] ) : '8192';
+    if ( 'dynamic' === $max_tokens_raw ) {
+        $max_tokens = 'dynamic';
+    } else {
+        $max_tokens = intval( $max_tokens_raw );
+        if ( $max_tokens <= 0 ) {
+            $max_tokens = 8192;
+        }
+    }
 
     update_option( 'gemini_ai_writer_temperature', $temperature );
     update_option( 'gemini_ai_writer_top_k', $top_k );
@@ -469,7 +478,7 @@ function gemini_ai_writer_ajax_generate_product_content() {
     }
 
     $google_model = isset( $_POST['gemini_google_model'] ) ? sanitize_text_field( trim( $_POST['gemini_google_model'] ) ) : 'gemini-2.0-flash';
-    $supported_models = [ 'gemini-2.5-flash-preview-05-20', 'gemini-2.5-pro-preview-03-25', 'gemini-2.0-flash' ];
+    $supported_models = [ 'gemini-1.5-flash', 'gemini-2.0-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-flash' ];
     if ( ! in_array( $google_model, $supported_models, true ) ) {
         $google_model = 'gemini-2.0-flash';
     }
