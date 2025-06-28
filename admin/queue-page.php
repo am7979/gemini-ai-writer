@@ -31,12 +31,13 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
     }
 
     public function get_columns() {
+        // ترتیب ستون‌ها: جزئیات، نوع محتوا، تاریخ، وضعیت
         return [
             'cb'     => '<input type="checkbox" />',
-            'status' => __( 'وضعیت', 'gemini-ai-writer' ),
             'details' => __( 'جزئیات', 'gemini-ai-writer' ),
             'type'    => __( 'نوع محتوا', 'gemini-ai-writer' ),
             'date'    => __( 'تاریخ', 'gemini-ai-writer' ),
+            'status' => __( 'وضعیت', 'gemini-ai-writer' ),
         ];
     }
 
