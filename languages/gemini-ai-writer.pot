@@ -902,3 +902,11 @@ msgstr ""
 #: admin/instructions-page.php:38
 msgid "Instruction saved."
 msgstr ""
+
+#: admin/handle-form.php:601
+msgid "Invalid instruction slug."
+msgstr ""
+
+#: admin/handle-form.php:607
+msgid "Instruction not found."
+msgstr ""

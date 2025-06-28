@@ -575,3 +575,41 @@ function gemini_ai_writer_save_instructions() {
     exit;
 }
 add_action( 'admin_post_gemini_save_instructions', 'gemini_ai_writer_save_instructions' );
+
+/**
+ * AJAX handler to fetch an instruction text by slug.
+ */
+function gemini_ai_writer_ajax_fetch_instruction() {
+    $response = [
+        'success' => false,
+        'data'    => '',
+        'message' => __( 'Unknown error.', 'gemini-ai-writer' ),
+    ];
+
+    if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'gemini_fetch_instruction' ) ) {
+        $response['message'] = __( 'Security error! Invalid Nonce.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    if ( ! current_user_can( 'manage_options' ) ) {
+        $response['message'] = __( 'You do not have permission to perform this action.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    $slug = isset( $_POST['slug'] ) ? sanitize_key( $_POST['slug'] ) : '';
+    if ( '' === $slug ) {
+        $response['message'] = __( 'Invalid instruction slug.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    $instruction = gemini_ai_writer_get_system_instruction( $slug );
+    if ( '' === $instruction ) {
+        $response['message'] = __( 'Instruction not found.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    $response['success'] = true;
+    $response['data']    = $instruction;
+    wp_send_json( $response );
+}
+add_action( 'wp_ajax_gemini_fetch_instruction', 'gemini_ai_writer_ajax_fetch_instruction' );
