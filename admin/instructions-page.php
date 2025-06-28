@@ -27,12 +27,11 @@ function gemini_ai_writer_render_instructions_page() {
         wp_die( __( 'You do not have permission to perform this action.', 'gemini-ai-writer' ) );
     }
 
-    $tabs        = gemini_ai_writer_instruction_slugs();
-    $first_tab   = key( $tabs );
-    $current_tab = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : $first_tab;
-    if ( ! array_key_exists( $current_tab, $tabs ) ) {
-        $current_tab = $first_tab;
-    }
+    $tabs      = gemini_ai_writer_instruction_slugs();
+    $first_tab = key( $tabs );
+    $current_tab = isset( $_GET['tab'] ) && array_key_exists( sanitize_key( $_GET['tab'] ), $tabs )
+        ? sanitize_key( $_GET['tab'] )
+        : $first_tab;
 
     if ( isset( $_GET['updated'] ) ) {
         echo '<div class="updated notice is-dismissible"><p>' . esc_html__( 'Instruction saved.', 'gemini-ai-writer' ) . '</p></div>';
@@ -44,24 +43,32 @@ function gemini_ai_writer_render_instructions_page() {
     echo '<h2 class="nav-tab-wrapper">';
     foreach ( $tabs as $slug => $label ) {
         $class = ( $slug === $current_tab ) ? ' nav-tab-active' : '';
-        $url   = admin_url( 'admin.php?page=gemini-ai-writer-instructions&tab=' . $slug );
-        echo '<a href="' . esc_url( $url ) . '" class="nav-tab' . esc_attr( $class ) . '">' . esc_html( $label ) . '</a>';
+        echo '<a href="#' . esc_attr( $slug ) . '" class="nav-tab' . esc_attr( $class ) . '" data-slug="' . esc_attr( $slug ) . '">' . esc_html( $label ) . '</a>';
     }
     echo '</h2>';
 
-    $option_name = 'gemini_ai_writer_instruction_' . $current_tab;
-    $instruction  = get_option( $option_name, '' );
-    if ( '' === $instruction ) {
-        $instruction = gemini_ai_writer_get_system_instruction_from_file( $current_tab );
-    }
+    foreach ( $tabs as $slug => $label ) {
+        $option_name = 'gemini_ai_writer_instruction_' . $slug;
+        $instruction  = get_option( $option_name, '' );
+        if ( '' === $instruction ) {
+            $instruction = gemini_ai_writer_get_system_instruction_from_file( $slug );
+        }
 
-    echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
-    wp_nonce_field( 'gemini_save_instructions', 'gemini_save_instructions_nonce' );
-    echo '<input type="hidden" name="action" value="gemini_save_instructions" />';
-    echo '<input type="hidden" name="instruction_slug" value="' . esc_attr( $current_tab ) . '" />';
-    echo '<textarea name="instruction_text" rows="20" style="width:100%;max-width:800px;">' . esc_textarea( $instruction ) . '</textarea>';
-    echo '<p><input type="submit" class="button button-primary" value="' . esc_attr__( 'ذخیره', 'gemini-ai-writer' ) . '" /></p>';
-    echo '</form>';
+        $panel_class = 'gemini-instruction-panel';
+        if ( $slug === $current_tab ) {
+            $panel_class .= ' active';
+        }
+
+        echo '<div id="gemini-instruction-panel-' . esc_attr( $slug ) . '" class="' . esc_attr( $panel_class ) . '">';
+        echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+        wp_nonce_field( 'gemini_save_instructions', 'gemini_save_instructions_nonce' );
+        echo '<input type="hidden" name="action" value="gemini_save_instructions" />';
+        echo '<input type="hidden" name="instruction_slug" value="' . esc_attr( $slug ) . '" />';
+        echo '<textarea name="instruction_text" rows="20" style="width:100%;max-width:800px;">' . esc_textarea( $instruction ) . '</textarea>';
+        echo '<p><input type="submit" class="button button-primary" value="' . esc_attr__( 'ذخیره', 'gemini-ai-writer' ) . '" /></p>';
+        echo '</form>';
+        echo '</div>';
+    }
 
     echo '</div>';
 }

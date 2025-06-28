@@ -217,3 +217,13 @@
     line-height: 1;
     cursor: pointer;
 }
+
+/* Instructions page panels */
+.gemini-instruction-panel {
+    display: none;
+    margin-top: 20px;
+}
+
+.gemini-instruction-panel.active {
+    display: block;
+}
