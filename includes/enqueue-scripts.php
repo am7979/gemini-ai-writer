@@ -28,7 +28,10 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
         true
     );
 
-    $is_instructions_page = ( $hook_suffix === $target_hook_suffix_for_instructions_page );
+    $is_instructions_page = (
+        $hook_suffix === $target_hook_suffix_for_instructions_page
+        || ( isset( $_GET['page'] ) && 'gemini-ai-writer-instructions' === $_GET['page'] )
+    );
 
     // صفحه فهرست محصولات ووکامرس
     $is_product_list_page = ( 'edit.php' === $hook_suffix && isset( $_GET['post_type'] ) && 'product' === $_GET['post_type'] );
