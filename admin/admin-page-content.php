@@ -131,6 +131,51 @@ function gemini_ai_writer_render_settings_page() {
                             <p class="description"><?php _e( 'فعال کردن این گزینه به Gemini اجازه می‌دهد برای تولید محتوا از Google Search استفاده کند.', 'gemini-ai-writer' ); ?></p>
                         </td>
                     </tr>
+
+                    <?php if ( 'gemini-ai-writer' === $page_slug ) : ?>
+                    <tr valign="top">
+                        <th scope="row">
+                            <label for="gemini_temperature_setting"><?php _e( 'temperature', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <?php $gemini_temp = get_option( 'gemini_ai_writer_temperature', '0.7' ); ?>
+                            <input type="number" step="0.01" min="0" max="1" id="gemini_temperature_setting" value="<?php echo esc_attr( $gemini_temp ); ?>" class="small-text" />
+                            <p class="description"><?php _e( 'میزان خلاقیت خروجی. مقدار پیشنهادی: 0.7', 'gemini-ai-writer' ); ?></p>
+                        </td>
+                    </tr>
+                    <tr valign="top">
+                        <th scope="row">
+                            <label for="gemini_top_k_setting"><?php _e( 'topK', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <?php $gemini_top_k = get_option( 'gemini_ai_writer_top_k', '40' ); ?>
+                            <input type="number" min="1" id="gemini_top_k_setting" value="<?php echo esc_attr( $gemini_top_k ); ?>" class="small-text" />
+                            <p class="description"><?php _e( 'تعداد گزینه‌های بررسی شده برای هر مرحله. مقدار پیشنهادی: 40', 'gemini-ai-writer' ); ?></p>
+                        </td>
+                    </tr>
+                    <tr valign="top">
+                        <th scope="row">
+                            <label for="gemini_top_p_setting"><?php _e( 'topP', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <?php $gemini_top_p = get_option( 'gemini_ai_writer_top_p', '0.95' ); ?>
+                            <input type="number" step="0.01" min="0" max="1" id="gemini_top_p_setting" value="<?php echo esc_attr( $gemini_top_p ); ?>" class="small-text" />
+                            <p class="description"><?php _e( 'احتمال تجمعی نمونه‌گیری. مقدار پیشنهادی: 0.95', 'gemini-ai-writer' ); ?></p>
+                        </td>
+                    </tr>
+                    <tr valign="top">
+                        <th scope="row">
+                            <label for="gemini_max_tokens_setting"><?php _e( 'حداکثر تعداد توکن خروجی', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <?php $gemini_max_tokens = get_option( 'gemini_ai_writer_max_output_tokens', '8192' ); ?>
+                            <input type="number" min="1" id="gemini_max_tokens_setting" value="<?php echo esc_attr( $gemini_max_tokens ); ?>" class="small-text" />
+                            <button type="button" class="button button-primary" id="gemini-save-generation-config-btn"><?php _e( 'ذخیره', 'gemini-ai-writer' ); ?></button>
+                            <span id="gemini-generation-config-status"></span>
+                            <p class="description"><?php _e( 'حداکثر طول پاسخ. مقدار پیشنهادی: 8192', 'gemini-ai-writer' ); ?></p>
+                        </td>
+                    </tr>
+                    <?php endif; ?>
                 </tbody>
             </table>
         </div>

@@ -41,10 +41,10 @@ function gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request
             'parts' => [ ['text' => $system_instruction] ]
         ],
         'generationConfig' => [
-            'temperature' => 0.7,
-            'topK' => 40,
-            'topP' => 0.95,
-            'maxOutputTokens' => 8192, // Generous token limit
+            'temperature' => floatval( get_option( 'gemini_ai_writer_temperature', 0.7 ) ),
+            'topK' => intval( get_option( 'gemini_ai_writer_top_k', 40 ) ),
+            'topP' => floatval( get_option( 'gemini_ai_writer_top_p', 0.95 ) ),
+            'maxOutputTokens' => intval( get_option( 'gemini_ai_writer_max_output_tokens', 8192 ) ), // Generous token limit
             // 'stopSequences' => ["\n\nHuman:", "\n\nAssistant:"] // Optional: if you see model trying to simulate conversation turns
         ]
     ];
