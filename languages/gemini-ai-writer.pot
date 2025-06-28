@@ -313,9 +313,13 @@ msgstr ""
 msgid "Are you sure you want to move this item to trash?"
 msgstr ""
 
-#: includes/enqueue-scripts.php:182 admin/queue-page.php:257
+#: includes/enqueue-scripts.php:182 admin/queue-page.php:258
 #: admin/queue-page.php:346
 msgid "Item processed."
+msgstr ""
+
+#: admin/queue-page.php:260
+msgid "Processing failed or postponed."
 msgstr ""
 
 #: includes/enqueue-scripts.php:183 admin/queue-page.php:252

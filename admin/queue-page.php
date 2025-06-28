@@ -253,8 +253,12 @@ function gemini_ai_writer_render_queue_page() {
     }
 
     if ( 'run' === $action && $item_id && wp_verify_nonce( $_GET['_wpnonce'], 'gemini_ai_writer_run_' . $item_id ) ) {
-        gemini_ai_writer_process_single_item( $item_id );
-        echo '<div class="updated"><p>' . esc_html__( 'Item processed.', 'gemini-ai-writer' ) . '</p></div>';
+        $processed = gemini_ai_writer_process_single_item( $item_id );
+        if ( $processed ) {
+            echo '<div class="updated"><p>' . esc_html__( 'Item processed.', 'gemini-ai-writer' ) . '</p></div>';
+        } else {
+            echo '<div class="error"><p>' . esc_html__( 'Processing failed or postponed.', 'gemini-ai-writer' ) . '</p></div>';
+        }
     }
 
     if ( 'cancel' === $action && $item_id && wp_verify_nonce( $_GET['_wpnonce'], 'gemini_ai_writer_cancel_' . $item_id ) ) {
