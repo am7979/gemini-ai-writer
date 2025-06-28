@@ -146,6 +146,11 @@ function gemini_ai_writer_render_settings_page() {
                             <button type="button" class="button button-primary" id="gemini-save-api-key-btn" style="<?php echo $is_api_key_saved ? 'display: none;' : ''; ?>">
                                 <?php _e( 'ذخیره کلید API', 'gemini-ai-writer' ); ?>
                             </button>
+                            <!-- دکمه تست صحت کلید API -->
+                            <button type="button" class="button" id="gemini-test-api-key-btn">
+                                <?php _e( 'تست کلید API', 'gemini-ai-writer' ); ?>
+                            </button>
+                            <span id="gemini-test-api-key-status"></span>
                             <!-- محلی برای نمایش پیام‌های وضعیت ذخیره API Key توسط JS -->
                     <span id="gemini-api-key-status"></span>
                     <p class="description"><?php _e( 'کلید API خود را از Google AI Studio دریافت کنید.', 'gemini-ai-writer' ); ?></p>

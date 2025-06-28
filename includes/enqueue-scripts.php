@@ -114,6 +114,11 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             'apiKeySavedText'   => __( 'کلید API ذخیره شد.', 'gemini-ai-writer' ),
             'apiKeySaveErrorText' => __( 'خطا در ذخیره کلید API.', 'gemini-ai-writer' ),
             'apiKeyEmptyText'   => __( 'کلید API نمی‌تواند خالی باشد.', 'gemini-ai-writer' ),
+            'testApiKeyNonce'   => wp_create_nonce( 'gemini-test-api-key-nonce' ),
+            'testingText'       => __( 'در حال آزمون...', 'gemini-ai-writer' ),
+            'apiKeyValidText'   => __( 'کلید معتبر است.', 'gemini-ai-writer' ),
+            'apiKeyInvalidText' => __( 'کلید نامعتبر است.', 'gemini-ai-writer' ),
+            'apiKeyTestErrorText' => __( 'خطا در تست کلید.', 'gemini-ai-writer' ),
 
             // --- NEW: پیام‌ها و Nonce برای تنظیمات استفاده از اینترنت ---
             'saveInternetUsageNonce' => wp_create_nonce( 'gemini-save-internet-usage-nonce' ),

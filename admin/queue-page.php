@@ -327,21 +327,21 @@ function gemini_ai_writer_render_queue_page() {
 
 function gemini_ai_writer_ajax_process_queue_item() {
     if ( ! current_user_can( 'manage_options' ) ) {
-        wp_send_json_error( __( 'You do not have permission to perform this action.', 'gemini-ai-writer' ) );
+        wp_send_json_error( __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' ) );
     }
     $nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
     if ( ! wp_verify_nonce( $nonce, 'gemini_ai_writer_process_item' ) ) {
-        wp_send_json_error( __( 'Security check failed.', 'gemini-ai-writer' ) );
+        wp_send_json_error( __( 'بررسی امنیتی ناموفق بود.', 'gemini-ai-writer' ) );
     }
 
     $id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
     if ( ! $id ) {
-        wp_send_json_error( __( 'Invalid item ID.', 'gemini-ai-writer' ) );
+        wp_send_json_error( __( 'شناسه آیتم نامعتبر است.', 'gemini-ai-writer' ) );
     }
 
     $params = get_post_meta( $id, '_queue_params', true );
     if ( ! is_array( $params ) ) {
-        wp_send_json_error( __( 'Queue item not found.', 'gemini-ai-writer' ) );
+        wp_send_json_error( __( 'آیتم صف پیدا نشد.', 'gemini-ai-writer' ) );
     }
 
     update_post_meta( $id, '_status', 'processing' );
@@ -360,16 +360,16 @@ add_action( 'wp_ajax_gemini_process_queue_item', 'gemini_ai_writer_ajax_process_
 
 function gemini_ai_writer_ajax_delete_queue_item() {
     if ( ! current_user_can( 'manage_options' ) ) {
-        wp_send_json_error( __( 'You do not have permission to perform this action.', 'gemini-ai-writer' ) );
+        wp_send_json_error( __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' ) );
     }
     $nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
     if ( ! wp_verify_nonce( $nonce, 'gemini_ai_writer_delete_item' ) ) {
-        wp_send_json_error( __( 'Security check failed.', 'gemini-ai-writer' ) );
+        wp_send_json_error( __( 'بررسی امنیتی ناموفق بود.', 'gemini-ai-writer' ) );
     }
 
     $id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
     if ( ! $id ) {
-        wp_send_json_error( __( 'Invalid item ID.', 'gemini-ai-writer' ) );
+        wp_send_json_error( __( 'شناسه آیتم نامعتبر است.', 'gemini-ai-writer' ) );
     }
 
     $restore = isset( $_POST['restore'] ) && '1' === $_POST['restore'];
@@ -390,21 +390,21 @@ add_action( 'wp_ajax_gemini_delete_queue_item', 'gemini_ai_writer_ajax_delete_qu
 
 function gemini_get_queue_item_details() {
     if ( ! current_user_can( 'manage_options' ) ) {
-        wp_send_json_error( __( 'You do not have permission to perform this action.', 'gemini-ai-writer' ) );
+        wp_send_json_error( __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' ) );
     }
     $nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
     if ( ! wp_verify_nonce( $nonce, 'gemini_ai_writer_get_item_details' ) ) {
-        wp_send_json_error( __( 'Security check failed.', 'gemini-ai-writer' ) );
+        wp_send_json_error( __( 'بررسی امنیتی ناموفق بود.', 'gemini-ai-writer' ) );
     }
 
     $id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
     if ( ! $id ) {
-        wp_send_json_error( __( 'Invalid item ID.', 'gemini-ai-writer' ) );
+        wp_send_json_error( __( 'شناسه آیتم نامعتبر است.', 'gemini-ai-writer' ) );
     }
 
     $params = get_post_meta( $id, '_queue_params', true );
     if ( ! is_array( $params ) ) {
-        wp_send_json_error( __( 'Queue item not found.', 'gemini-ai-writer' ) );
+        wp_send_json_error( __( 'آیتم صف پیدا نشد.', 'gemini-ai-writer' ) );
     }
 
     ob_start();
@@ -434,16 +434,16 @@ add_action( 'wp_ajax_gemini_get_queue_item_details', 'gemini_get_queue_item_deta
 
 function gemini_get_queue_item_result() {
     if ( ! current_user_can( 'manage_options' ) ) {
-        wp_send_json_error( __( 'You do not have permission to perform this action.', 'gemini-ai-writer' ) );
+        wp_send_json_error( __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' ) );
     }
     $nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
     if ( ! wp_verify_nonce( $nonce, 'gemini_ai_writer_get_item_result' ) ) {
-        wp_send_json_error( __( 'Security check failed.', 'gemini-ai-writer' ) );
+        wp_send_json_error( __( 'بررسی امنیتی ناموفق بود.', 'gemini-ai-writer' ) );
     }
 
     $id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
     if ( ! $id ) {
-        wp_send_json_error( __( 'Invalid item ID.', 'gemini-ai-writer' ) );
+        wp_send_json_error( __( 'شناسه آیتم نامعتبر است.', 'gemini-ai-writer' ) );
     }
 
     $status = get_post_meta( $id, '_status', true );
@@ -464,12 +464,12 @@ add_action( 'wp_ajax_gemini_get_queue_item_result', 'gemini_get_queue_item_resul
 
 function gemini_ai_writer_ajax_start_queue() {
     if ( ! current_user_can( 'manage_options' ) ) {
-        wp_send_json_error( __( 'You do not have permission to perform this action.', 'gemini-ai-writer' ) );
+        wp_send_json_error( __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' ) );
     }
 
     $nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
     if ( ! wp_verify_nonce( $nonce, 'gemini_ai_writer_start_queue' ) ) {
-        wp_send_json_error( __( 'Security check failed.', 'gemini-ai-writer' ) );
+        wp_send_json_error( __( 'بررسی امنیتی ناموفق بود.', 'gemini-ai-writer' ) );
     }
 
     $ids = isset( $_POST['ids'] ) ? array_map( 'absint', (array) $_POST['ids'] ) : [];
