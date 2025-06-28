@@ -855,6 +855,31 @@
             }
         });
 
+        // --- Instructions page tab switching ---
+        var $instrPage = $('#gemini-instructions-page');
+        if ($instrPage.length) {
+            var $tabs = $instrPage.find('.nav-tab');
+            var $forms = $instrPage.find('.gemini-instructions-form');
+
+            function switchTab(slug) {
+                $tabs.removeClass('nav-tab-active');
+                $tabs.filter('[data-tab="' + slug + '"]').addClass('nav-tab-active');
+                $forms.hide();
+                $forms.filter('[data-tab="' + slug + '"]').show();
+            }
+
+            $tabs.on('click', function(e) {
+                e.preventDefault();
+                switchTab($(this).data('tab'));
+            });
+
+            var urlParams = new URLSearchParams(window.location.search);
+            var paramTab = urlParams.get('tab');
+            if (paramTab && $tabs.filter('[data-tab="' + paramTab + '"]').length) {
+                switchTab(paramTab);
+            }
+        }
+
     }); // End document ready
 
 })(jQuery);

@@ -217,3 +217,8 @@
     line-height: 1;
     cursor: pointer;
 }
+
+/* Instructions page forms */
+#gemini-instructions-page .gemini-instructions-form {
+    margin-top: 20px;
+}
