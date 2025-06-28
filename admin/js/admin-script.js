@@ -510,7 +510,7 @@
             formData += '&gemini_ai_provider=' + encodeURIComponent(providerVal);
             var googleModelVal = $('#gemini_google_model_setting').val();
             if (typeof googleModelVal === 'undefined') {
-                googleModelVal = geminiAiWriterAdmin.defaultGoogleModel || 'gemini-2.0-flash';
+                googleModelVal = geminiAiWriterAdmin.defaultGoogleModel || 'gemini-2.5-flash';
             }
             formData += '&gemini_google_model=' + encodeURIComponent(googleModelVal);
             var internetUsageVal = $('#gemini_internet_usage_setting').val();
@@ -716,7 +716,7 @@
             formData += '&gemini_ai_provider=' + encodeURIComponent(providerVal2);
             var googleModelVal2 = $('#gemini_google_model_setting').val();
             if (typeof googleModelVal2 === 'undefined') {
-                googleModelVal2 = geminiAiWriterAdmin.defaultGoogleModel || 'gemini-2.0-flash';
+                googleModelVal2 = geminiAiWriterAdmin.defaultGoogleModel || 'gemini-2.5-flash';
             }
             formData += '&gemini_google_model=' + encodeURIComponent(googleModelVal2);
             var internetUsageVal2 = $('#gemini_internet_usage_setting').val();

@@ -26,11 +26,11 @@ function gemini_ai_writer_strip_code_fences( $text ) {
 // تغییر در امضای تابع: اضافه کردن $internet_usage_enabled
 function gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request_prompt, $internet_usage_setting = 'enabled', $model = '' ) { // پیش‌فرض 'enabled'
     if ( empty( $model ) ) {
-        $model = get_option( 'gemini_ai_writer_google_model', 'gemini-2.0-flash' );
+        $model = get_option( 'gemini_ai_writer_google_model', 'gemini-2.5-flash' );
     }
     $safe_model = preg_replace( '/[^a-zA-Z0-9\.\-_]/', '', $model );
     if ( empty( $safe_model ) ) {
-        $safe_model = 'gemini-2.0-flash';
+        $safe_model = 'gemini-2.5-flash';
     }
     $api_url = 'https://generativelanguage.googleapis.com/v1beta/models/' . $safe_model . ':generateContent?key=' . $api_key;
 

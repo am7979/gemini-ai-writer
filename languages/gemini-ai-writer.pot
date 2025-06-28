@@ -485,7 +485,7 @@ msgid "You do not have permission to perform this action."
 msgstr ""
 
 #: admin/handle-form.php:89
-msgid "Unsupported model selected. Defaulting to Gemini 2.0 Flash."
+msgid "Unsupported model selected. Defaulting to Gemini 2.5 Flash."
 msgstr ""
 
 #: admin/handle-form.php:102 admin/handle-form.php:524
