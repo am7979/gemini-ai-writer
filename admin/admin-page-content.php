@@ -103,9 +103,10 @@ function gemini_ai_writer_render_settings_page() {
                         </th>
                         <td>
                             <select name="gemini_google_model_setting" id="gemini_google_model_setting">
-                                <option value="gemini-2.5-flash-preview-05-20">Gemini 2.5 Flash Preview 05-20</option>
-                                <option value="gemini-2.5-pro-preview-03-25">Gemini 2.5 Pro Experimental 03-25</option>
+                                <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+                                <option value="gemini-2.0-flash-lite">Gemini 2.0 Flash Lite</option>
                                 <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+                                <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
                             </select>
                             <p class="description"><?php _e( 'مدل مورد نظر از گوگل را انتخاب کنید.', 'gemini-ai-writer' ); ?></p>
                         </td>
@@ -139,8 +140,8 @@ function gemini_ai_writer_render_settings_page() {
                         </th>
                         <td>
                             <?php $gemini_temp = get_option( 'gemini_ai_writer_temperature', '0.7' ); ?>
-                            <input type="number" step="0.01" min="0" max="1" id="gemini_temperature_setting" value="<?php echo esc_attr( $gemini_temp ); ?>" class="small-text" />
-                            <p class="description"><?php _e( 'میزان خلاقیت خروجی. مقدار پیشنهادی: 0.7', 'gemini-ai-writer' ); ?></p>
+                            <input type="number" step="0.01" min="0" max="2" id="gemini_temperature_setting" value="<?php echo esc_attr( $gemini_temp ); ?>" class="small-text" />
+                            <p class="description"><?php _e( 'میزان خلاقیت خروجی. مقدار پیشنهادی: 0.7. مقادیر پایین‌تر خروجی قطعی‌تر و مقادیر بالاتر (تا 2) خروجی متنوع‌تر ایجاد می‌کند.', 'gemini-ai-writer' ); ?></p>
                         </td>
                     </tr>
                     <tr valign="top">
@@ -149,8 +150,8 @@ function gemini_ai_writer_render_settings_page() {
                         </th>
                         <td>
                             <?php $gemini_top_k = get_option( 'gemini_ai_writer_top_k', '40' ); ?>
-                            <input type="number" min="1" id="gemini_top_k_setting" value="<?php echo esc_attr( $gemini_top_k ); ?>" class="small-text" />
-                            <p class="description"><?php _e( 'تعداد گزینه‌های بررسی شده برای هر مرحله. مقدار پیشنهادی: 40', 'gemini-ai-writer' ); ?></p>
+                            <input type="number" min="1" max="64" id="gemini_top_k_setting" value="<?php echo esc_attr( $gemini_top_k ); ?>" class="small-text" />
+                            <p class="description"><?php _e( 'تعداد توکن‌های با بالاترین احتمال برای نمونه‌گیری. مقدار پیشنهادی: 40. مقدار 1 یعنی فقط محتمل‌ترین توکن انتخاب می‌شود.', 'gemini-ai-writer' ); ?></p>
                         </td>
                     </tr>
                     <tr valign="top">
@@ -160,7 +161,7 @@ function gemini_ai_writer_render_settings_page() {
                         <td>
                             <?php $gemini_top_p = get_option( 'gemini_ai_writer_top_p', '0.95' ); ?>
                             <input type="number" step="0.01" min="0" max="1" id="gemini_top_p_setting" value="<?php echo esc_attr( $gemini_top_p ); ?>" class="small-text" />
-                            <p class="description"><?php _e( 'احتمال تجمعی نمونه‌گیری. مقدار پیشنهادی: 0.95', 'gemini-ai-writer' ); ?></p>
+                            <p class="description"><?php _e( 'احتمال تجمعی توکن‌های انتخاب‌شده در نمونه‌گیری را کنترل می‌کند. مقدار پیشنهادی: 0.95', 'gemini-ai-writer' ); ?></p>
                         </td>
                     </tr>
                     <tr valign="top">
@@ -169,10 +170,30 @@ function gemini_ai_writer_render_settings_page() {
                         </th>
                         <td>
                             <?php $gemini_max_tokens = get_option( 'gemini_ai_writer_max_output_tokens', '8192' ); ?>
-                            <input type="number" min="1" id="gemini_max_tokens_setting" value="<?php echo esc_attr( $gemini_max_tokens ); ?>" class="small-text" />
+                            <select id="gemini_max_tokens_setting" name="gemini_max_tokens_setting">
+                                <?php
+                                $token_options = [
+                                    64    => __( '64 توکن', 'gemini-ai-writer' ),
+                                    128   => __( '128 توکن', 'gemini-ai-writer' ),
+                                    256   => __( '256 توکن', 'gemini-ai-writer' ),
+                                    512   => __( '512 توکن', 'gemini-ai-writer' ),
+                                    1024  => __( '1024 توکن', 'gemini-ai-writer' ),
+                                    2048  => __( '2048 توکن', 'gemini-ai-writer' ),
+                                    4096  => __( '4096 توکن', 'gemini-ai-writer' ),
+                                    8192  => __( '8192 توکن', 'gemini-ai-writer' ),
+                                    16384 => __( '16384 توکن', 'gemini-ai-writer' ),
+                                    32768 => __( '32768 توکن', 'gemini-ai-writer' ),
+                                    65535 => __( '65535 توکن', 'gemini-ai-writer' ),
+                                    'dynamic' => __( 'حداکثر برای مدل فعلی', 'gemini-ai-writer' ),
+                                ];
+                                foreach ( $token_options as $value => $label ) {
+                                    echo '<option value="' . esc_attr( $value ) . '"' . selected( strval( $gemini_max_tokens ), strval( $value ), false ) . '>' . esc_html( $label ) . '</option>';
+                                }
+                                ?>
+                            </select>
                             <button type="button" class="button button-primary" id="gemini-save-generation-config-btn"><?php _e( 'ذخیره', 'gemini-ai-writer' ); ?></button>
                             <span id="gemini-generation-config-status"></span>
-                            <p class="description"><?php _e( 'حداکثر طول پاسخ. مقدار پیشنهادی: 8192', 'gemini-ai-writer' ); ?></p>
+                            <p class="description"><?php _e( 'این پارامتر حداکثر طول پاسخ تولید شده توسط مدل را مشخص می‌کند. برای مدل‌های 2.5 مقدار پیشنهادی 65535 و برای مدل‌های قبلی 8192 است.', 'gemini-ai-writer' ); ?></p>
                         </td>
                     </tr>
                     <?php endif; ?>
