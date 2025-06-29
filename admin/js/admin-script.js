@@ -985,6 +985,36 @@
             }
         });
 
+        if (geminiAiWriterAdmin && geminiAiWriterAdmin.isLogsPage) {
+            $('#gemini-log-copy').on('click', function() {
+                var text = $('#gemini-log-content').text();
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(function() {
+                        alert(geminiAiWriterAdmin.copiedSuccessText || 'کپی شد!');
+                    }, function() {
+                        alert(geminiAiWriterAdmin.copiedFailedText || 'خطا در کپی.');
+                    });
+                } else {
+                    var $temp = $('<textarea>');
+                    $('body').append($temp);
+                    $temp.val(text).select();
+                    try {
+                        document.execCommand('copy');
+                        alert(geminiAiWriterAdmin.copiedSuccessText || 'کپی شد!');
+                    } catch (err) {
+                        alert(geminiAiWriterAdmin.copiedFailedText || 'خطا در کپی.');
+                    }
+                    $temp.remove();
+                }
+            });
+
+            $('#gemini-log-delete').on('click', function(e) {
+                if (!confirm(geminiAiWriterAdmin.deleteLogConfirmText || 'Are you sure?')) {
+                    e.preventDefault();
+                }
+            });
+        }
+
     }); // End document ready
 
 })(jQuery);
