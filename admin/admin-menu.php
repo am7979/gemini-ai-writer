@@ -49,15 +49,17 @@ function gemini_ai_writer_add_menus() {
         'gemini_ai_writer_render_instructions_page'
     );
 
-    // صفحه لاگ‌ها
-    add_submenu_page(
-        'gemini-ai-writer',
-        __( 'لاگ‌ها', 'gemini-ai-writer' ),
-        __( 'لاگ‌ها', 'gemini-ai-writer' ),
-        'manage_options',
-        'gemini-ai-writer-logs',
-        'gemini_ai_writer_render_logs_page'
-    );
+    // صفحه لاگ‌ها فقط در حالت دیباگ نمایش داده می‌شود
+    if ( defined( 'GEMINI_AI_WRITER_DEBUG' ) && GEMINI_AI_WRITER_DEBUG ) {
+        add_submenu_page(
+            'gemini-ai-writer',
+            __( 'لاگ‌ها', 'gemini-ai-writer' ),
+            __( 'لاگ‌ها', 'gemini-ai-writer' ),
+            'manage_options',
+            'gemini-ai-writer-logs',
+            'gemini_ai_writer_render_logs_page'
+        );
+    }
 
     // زیرمنو در منوی نوشته‌ها
     add_submenu_page(
