@@ -781,3 +781,38 @@ function gemini_ai_writer_reset_instruction() {
     exit;
 }
 add_action( 'admin_post_gemini_reset_instruction', 'gemini_ai_writer_reset_instruction' );
+
+/**
+ * AJAX handler to fetch focus keywords from active SEO plugin.
+ */
+function gemini_ai_writer_ajax_get_focus_keywords() {
+    $response = [
+        'success' => false,
+        'data'    => '',
+    ];
+
+    if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'gemini_get_focus_keywords' ) ) {
+        wp_send_json( $response );
+    }
+
+    if ( ! gemini_ai_writer_user_can() ) {
+        wp_send_json( $response );
+    }
+
+    $post_id = isset( $_POST['post_id'] ) ? intval( $_POST['post_id'] ) : 0;
+    if ( $post_id <= 0 ) {
+        wp_send_json( $response );
+    }
+
+    $keywords = '';
+    if ( class_exists( 'WPSEO_Meta' ) ) {
+        $keywords = WPSEO_Meta::get_value( 'focuskw', $post_id );
+    } elseif ( defined( 'RANK_MATH_VERSION' ) || class_exists( 'RankMath' ) || function_exists( 'rank_math' ) ) {
+        $keywords = get_post_meta( $post_id, 'rank_math_focus_keyword', true );
+    }
+
+    $response['success'] = true;
+    $response['data']    = [ 'keywords' => $keywords ];
+    wp_send_json( $response );
+}
+add_action( 'wp_ajax_gemini_get_focus_keywords', 'gemini_ai_writer_ajax_get_focus_keywords' );

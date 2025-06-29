@@ -203,6 +203,8 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             // --- پیام‌های خطای دیگر ---
             'noEditLinkText'            => __( 'لینک ویرایش در پاسخ دریافت نشد.', 'gemini-ai-writer' ),
             'unknownErrorText'          => __( 'خطای ناشناخته رخ داد. لطفاً دوباره تلاش کنید.', 'gemini-ai-writer' ),
+            'seoKeywordNotFoundText'   => __( 'کلمه کلیدی یافت نشد، لطفاً به صورت دستی وارد کنید.', 'gemini-ai-writer' ),
+            'getFocusKeywordNonce'     => wp_create_nonce( 'gemini_get_focus_keywords' ),
 
             // --- Instructions page ---
             'fetchInstructionNonce' => wp_create_nonce( 'gemini_fetch_instruction' ),

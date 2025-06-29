@@ -411,6 +411,21 @@
             $input.data('geminiTagsInit', true);
         }
 
+        // If opened as popup and focus keywords are provided in the URL, prefill
+        // the hidden keyword field before initializing tag inputs.
+        var urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('gemini_popup') === '1') {
+            var fk = urlParams.get('focus_keywords') || '';
+            var ctype = urlParams.get('content_type') || '';
+            if (fk) {
+                if (ctype === 'product') {
+                    $('#product_keywords_hidden').val(fk);
+                } else {
+                    $('#blog_keywords_hidden').val(fk);
+                }
+            }
+        }
+
         $('.gemini-tag-input').each(function() {
             initGeminiTagInput($(this));
         });
@@ -1021,13 +1036,44 @@
         $(document).on('click', '.gemini-ai-open-modal', function(e) {
             e.preventDefault();
             var type = $(this).data('content-type') || 'blog-post';
-            var url = geminiAiWriterAdmin.generatePageUrl + '&gemini_popup=1&content_type=' + encodeURIComponent(type);
-            var modalHtml = '<div id="gemini-ai-popup-overlay" class="gemini-product-modal-overlay">' +
-                '<div id="gemini-ai-popup-modal" class="gemini-product-modal">' +
-                '<button type="button" class="gemini-ai-popup-close">×</button>' +
-                '<iframe src="' + url + '" style="width:100%;height:80vh;border:0;"></iframe>' +
-                '</div></div>';
-            $('body').append(modalHtml);
+            var baseUrl = geminiAiWriterAdmin.generatePageUrl + '&gemini_popup=1&content_type=' + encodeURIComponent(type);
+            var postId = $('#post_ID').val() || '';
+            if (typeof wp !== 'undefined' && wp.data && wp.data.select) {
+                var bId = wp.data.select('core/editor').getCurrentPostId();
+                if (bId) { postId = bId; }
+            }
+
+            function openModal(kw) {
+                var url = baseUrl;
+                if (kw) {
+                    url += '&focus_keywords=' + encodeURIComponent(kw);
+                }
+                var modalHtml = '<div id="gemini-ai-popup-overlay" class="gemini-product-modal-overlay">' +
+                    '<div id="gemini-ai-popup-modal" class="gemini-product-modal">' +
+                    '<button type="button" class="gemini-ai-popup-close">×</button>' +
+                    '<iframe src="' + url + '" style="width:100%;height:80vh;border:0;"></iframe>' +
+                    '</div></div>';
+                $('body').append(modalHtml);
+                if (!kw && geminiAiWriterAdmin.seoKeywordNotFoundText) {
+                    alert(geminiAiWriterAdmin.seoKeywordNotFoundText);
+                }
+            }
+
+            if (postId) {
+                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                    action: 'gemini_get_focus_keywords',
+                    nonce: geminiAiWriterAdmin.getFocusKeywordNonce,
+                    post_id: postId
+                }, function(resp) {
+                    if (resp && resp.success && resp.data && resp.data.keywords) {
+                        openModal(resp.data.keywords);
+                    } else {
+                        openModal('');
+                    }
+                }).fail(function() { openModal(''); });
+            } else {
+                openModal('');
+            }
         });
 
         $(document).on('click', '.gemini-ai-popup-close, #gemini-ai-popup-overlay', function() {

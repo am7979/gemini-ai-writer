@@ -1185,6 +1185,10 @@ msgstr ""
 msgid "خطای ناشناخته رخ داد. لطفاً دوباره تلاش کنید."
 msgstr ""
 
+#: includes/enqueue-scripts.php:206
+msgid "کلمه کلیدی یافت نشد، لطفاً به صورت دستی وارد کنید."
+msgstr ""
+
 #: includes/enqueue-scripts.php:211
 msgid "آیا مطمئن هستید که می‌خواهید لاگ را حذف کنید؟"
 msgstr ""
