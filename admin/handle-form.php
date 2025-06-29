@@ -26,12 +26,25 @@ if ( ! class_exists( 'Parsedown' ) ) {
  * @return string The system instruction string or an empty string if not found.
  */
 function gemini_ai_writer_get_system_instruction_from_file( $content_type_slug ) {
-    $file_path = GEMINI_AI_WRITER_PATH . 'includes/system-instructions/' . sanitize_key( $content_type_slug ) . '.txt';
+    $slug          = sanitize_key( $content_type_slug );
+    $transient_key = 'gemini_instruction_' . $slug;
+    $cached        = get_transient( $transient_key );
+
+    if ( false !== $cached ) {
+        return $cached;
+    }
+
+    $file_path = GEMINI_AI_WRITER_PATH . 'includes/system-instructions/' . $slug . '.txt';
     if ( file_exists( $file_path ) ) {
         $instruction = file_get_contents( $file_path );
-        return $instruction ? trim( $instruction ) : '';
+        if ( false !== $instruction ) {
+            $instruction = trim( $instruction );
+            set_transient( $transient_key, $instruction, HOUR_IN_SECONDS * 12 );
+            return $instruction;
+        }
     }
-    error_log( 'MohtavaKav: System instruction file not found for ' . $content_type_slug . ' at ' . $file_path );
+
+    error_log( 'MohtavaKav: System instruction file not found for ' . $slug . ' at ' . $file_path );
     return ''; // Return empty or a default fallback if file not found
 }
 
@@ -701,6 +714,7 @@ function gemini_ai_writer_save_instructions() {
     } else {
         update_option( $option_name, $text );
     }
+    delete_transient( 'gemini_instruction_' . $slug );
 
     wp_redirect( admin_url( 'admin.php?page=gemini-ai-writer-instructions&tab=' . $slug . '&updated=1' ) );
     exit;
@@ -763,7 +777,7 @@ function gemini_ai_writer_reset_instruction() {
 
     $option_name = 'gemini_ai_writer_instruction_' . $slug;
     delete_option( $option_name );
-    delete_transient( $option_name );
+    delete_transient( 'gemini_instruction_' . $slug );
 
     wp_redirect( admin_url( 'admin.php?page=gemini-ai-writer-instructions&tab=' . $slug . '&reset=1' ) );
     exit;
