@@ -75,6 +75,19 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
         )
     );
 
+    // flag for standard post edit/create pages
+    $is_post_page = (
+        (
+            'post.php' === $hook_suffix &&
+            isset( $_GET['post'] ) &&
+            'post' === get_post_type( absint( $_GET['post'] ) )
+        ) ||
+        (
+            'post-new.php' === $hook_suffix &&
+            ( ! isset( $_GET['post_type'] ) || 'post' === $_GET['post_type'] )
+        )
+    );
+
     // صفحه ویرایش ترم‌ها
     $is_term_edit_page = (
         'term.php' === $hook_suffix ||
@@ -82,7 +95,7 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
     );
 
     // اگر در هیچ یک از صفحات هدف نبودیم، فایل‌ها را بارگذاری نکن
-    if ( ! $is_generate_page && ! $is_product_list_page && ! $is_product_single_page && ! $is_post_single_page && ! $is_term_edit_page && ! $is_instructions_page && ! $is_queue_page && ! $is_logs_page ) {
+    if ( ! $is_generate_page && ! $is_product_list_page && ! $is_product_single_page && ! $is_post_single_page && ! $is_post_page && ! $is_term_edit_page && ! $is_instructions_page && ! $is_queue_page && ! $is_logs_page ) {
         if ( defined( 'GEMINI_AI_WRITER_DEBUG' ) && GEMINI_AI_WRITER_DEBUG ) {
             error_log( 'Gemini AI Writer: scripts skipped on page ' . $hook_suffix );
             if ( gemini_ai_writer_user_can() ) {
