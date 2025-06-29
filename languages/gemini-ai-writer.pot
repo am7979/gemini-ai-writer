@@ -756,6 +756,14 @@ msgstr ""
 msgid "بازنشانی به پیش‌فرض"
 msgstr ""
 
+#: admin/instructions-page.php:43
+msgid "برای مشاهده راهنمای نوشتن دستورالعمل (پرامپ) میتوانید از این لینک استفاده کنید:"
+msgstr ""
+
+#: admin/instructions-page.php:44
+msgid "مشاهده راهنما"
+msgstr ""
+
 #: admin/queue-page.php:37 admin/queue-page.php:96 admin/queue-page.php:288
 #: admin/queue-page.php:436
 msgid "جزئیات"

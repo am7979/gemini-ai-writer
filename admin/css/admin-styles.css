@@ -237,6 +237,21 @@
     display: block;
 }
 
+.gemini-instruction-panel textarea {
+    direction: ltr;
+    text-align: left;
+}
+
+.gemini-instruction-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.gemini-instruction-actions form {
+    margin: 0;
+}
+
 /* Spacing between submit buttons */
 .submit input + input {
     margin-left: 8px;
