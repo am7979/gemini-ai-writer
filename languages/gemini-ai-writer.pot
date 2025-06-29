@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-06-28 14:32+0000\n"
+"POT-Creation-Date: 2025-06-28 15:27+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1110,4 +1110,8 @@ msgstr ""
 
 #: admin/queue-page.php:337
 msgid "مصرف API امروز"
+msgstr ""
+
+#: includes/encryption.php:20 includes/encryption.php:42
+msgid "برای رمزنگاری کلید API نیاز به افزونه OpenSSL است."
 msgstr ""
