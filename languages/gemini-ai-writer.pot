@@ -753,7 +753,7 @@ msgid "ذخیره"
 msgstr ""
 
 #: admin/instructions-page.php:77
-msgid "Reset to default"
+msgid "بازنشانی به پیش‌فرض"
 msgstr ""
 
 #: admin/queue-page.php:37 admin/queue-page.php:96 admin/queue-page.php:288
@@ -1158,4 +1158,24 @@ msgstr ""
 
 #: includes/admin-filters.php:186
 msgid "تولید یا بازنویسی با AI"
+msgstr ""
+
+#: admin/logs-page.php:17
+msgid "لاگ حذف شد."
+msgstr ""
+
+#: admin/logs-page.php:32
+msgid "کپی لاگ"
+msgstr ""
+
+#: admin/logs-page.php:32
+msgid "ذخیره لاگ"
+msgstr ""
+
+#: admin/logs-page.php:32
+msgid "حذف لاگ"
+msgstr ""
+
+#: includes/enqueue-scripts.php:192
+msgid "آیا مطمئن هستید که می‌خواهید لاگ را حذف کنید؟"
 msgstr ""

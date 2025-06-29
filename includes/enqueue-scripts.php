@@ -18,6 +18,7 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
     $target_hook_suffix_for_product_page  = 'product_page_gemini-ai-writer-product';
     $target_hook_suffix_for_instructions_page = 'gemini-ai-writer_page_gemini-ai-writer-instructions';
     $target_hook_suffix_for_queue_page        = 'gemini-ai-writer_page_gemini-ai-writer-queue';
+    $target_hook_suffix_for_logs_page         = 'gemini-ai-writer_page_gemini-ai-writer-logs';
 
     $is_generate_page = in_array(
         $hook_suffix,
@@ -39,6 +40,11 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
         || ( isset( $_GET['page'] ) && 'gemini-ai-writer-queue' === $_GET['page'] )
     );
 
+    $is_logs_page = (
+        $hook_suffix === $target_hook_suffix_for_logs_page
+        || ( isset( $_GET['page'] ) && 'gemini-ai-writer-logs' === $_GET['page'] )
+    );
+
     // صفحه فهرست محصولات ووکامرس
     $is_product_list_page = ( 'edit.php' === $hook_suffix && isset( $_GET['post_type'] ) && 'product' === $_GET['post_type'] );
 
@@ -57,7 +63,7 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
     );
 
     // اگر در هیچ یک از صفحات هدف نبودیم، فایل‌ها را بارگذاری نکن
-    if ( ! $is_generate_page && ! $is_product_list_page && ! $is_product_single_page && ! $is_instructions_page && ! $is_queue_page ) {
+    if ( ! $is_generate_page && ! $is_product_list_page && ! $is_product_single_page && ! $is_instructions_page && ! $is_queue_page && ! $is_logs_page ) {
         if ( defined( 'GEMINI_AI_WRITER_DEBUG' ) && GEMINI_AI_WRITER_DEBUG ) {
             error_log( 'Gemini AI Writer: scripts skipped on page ' . $hook_suffix );
             if ( gemini_ai_writer_user_can() ) {
@@ -180,6 +186,8 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             // --- Instructions page ---
             'fetchInstructionNonce' => wp_create_nonce( 'gemini_fetch_instruction' ),
             'isInstructionsPage'    => $is_instructions_page,
+            'isLogsPage'            => $is_logs_page,
+            'deleteLogConfirmText'  => __( 'آیا مطمئن هستید که می‌خواهید لاگ را حذف کنید؟', 'gemini-ai-writer' ),
 
             // --- Queue page actions ---
             'processItemNonce'         => wp_create_nonce( 'gemini_ai_writer_process_item' ),

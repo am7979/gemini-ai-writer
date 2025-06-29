@@ -74,7 +74,7 @@ function gemini_ai_writer_render_instructions_page() {
         wp_nonce_field( 'gemini_reset_instruction', 'gemini_reset_instruction_nonce' );
         echo '<input type="hidden" name="action" value="gemini_reset_instruction" />';
         echo '<input type="hidden" name="instruction_slug" value="' . esc_attr( $slug ) . '" />';
-        echo '<input type="submit" class="button" value="' . esc_attr__( 'Reset to default', 'gemini-ai-writer' ) . '" />';
+        echo '<input type="submit" class="button" value="' . esc_attr__( 'بازنشانی به پیش‌فرض', 'gemini-ai-writer' ) . '" />';
         echo '</form>';
         echo '</div>';
     }
