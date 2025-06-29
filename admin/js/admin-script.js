@@ -200,7 +200,6 @@
                     ai_provider: $aiProviderDropdown.val(),
                     google_model: $googleModelDropdown.val(),
                     internet_usage: $internetUsageDropdown.val(),
-                    enable_logs: ($('#gemini_enable_logs_setting').length ? $('#gemini_enable_logs_setting').is(':checked') : $('#gemini_enable_logs_setting_2').is(':checked')) ? 1 : 0,
                     temperature: $tempInput.val(),
                     top_k: $topKInput.val(),
                     top_p: $topPInput.val(),

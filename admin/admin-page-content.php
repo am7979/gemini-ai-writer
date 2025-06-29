@@ -89,16 +89,6 @@ function gemini_ai_writer_render_settings_page() {
                     <?php endif; ?>
                     <tr valign="top">
                         <th scope="row">
-                            <label for="gemini_enable_logs_setting"><?php _e( 'فعال‌سازی ذخیره لاگ‌ها', 'gemini-ai-writer' ); ?></label>
-                        </th>
-                        <td>
-                            <?php $logs_enabled = get_option( 'gemini_ai_writer_enable_logs', false ); ?>
-                            <input type="checkbox" id="gemini_enable_logs_setting" name="gemini_enable_logs_setting" value="1" <?php checked( $logs_enabled, true ); ?> />
-                            <p class="description"><?php _e( 'در حالت دیباگ، رویدادها در فایل لاگ ذخیره می‌شوند.', 'gemini-ai-writer' ); ?></p>
-                        </td>
-                    </tr>
-                    <tr valign="top">
-                        <th scope="row">
                             <label><?php _e( 'نقش‌های مجاز', 'gemini-ai-writer' ); ?></label>
                         </th>
                         <td>
@@ -222,31 +212,7 @@ function gemini_ai_writer_render_settings_page() {
                         </td>
                     </tr>
 
-                    <tr valign="top">
-                        <th scope="row">
-                            <label for="gemini_enable_logs_setting_2"><?php _e( 'فعال‌سازی ذخیره لاگ‌ها', 'gemini-ai-writer' ); ?></label>
-                        </th>
-                        <td>
-                            <?php $logs_enabled = get_option( 'gemini_ai_writer_enable_logs', false ); ?>
-                            <input type="checkbox" id="gemini_enable_logs_setting_2" name="gemini_enable_logs_setting" value="1" <?php checked( $logs_enabled, true ); ?> />
-                            <p class="description"><?php _e( 'در حالت دیباگ، رویدادها در فایل لاگ ذخیره می‌شوند.', 'gemini-ai-writer' ); ?></p>
-                        </td>
-                    </tr>
-                    <tr valign="top">
-                        <th scope="row">
-                            <label><?php _e( 'نقش‌های مجاز', 'gemini-ai-writer' ); ?></label>
-                        </th>
-                        <td>
-                            <?php
-                            $roles        = wp_roles()->roles;
-                            $allowed_roles = get_option( 'gemini_ai_writer_roles_with_cap', [ 'administrator' ] );
-                            foreach ( $roles as $role_key => $role ) {
-                                echo '<label><input type="checkbox" name="gemini_roles_with_cap[]" value="' . esc_attr( $role_key ) . '" ' . checked( in_array( $role_key, $allowed_roles, true ), true, false ) . '> ' . esc_html( translate_user_role( $role['name'] ) ) . '</label><br />';
-                            }
-                            ?>
-                            <p class="description"><?php _e( 'انتخاب کنید کدام نقش‌ها امکان استفاده از افزونه را داشته باشند.', 'gemini-ai-writer' ); ?></p>
-                        </td>
-                    </tr>
+
 
                     <?php if ( 'gemini-ai-writer' === $page_slug ) : ?>
                     <tr valign="top">
