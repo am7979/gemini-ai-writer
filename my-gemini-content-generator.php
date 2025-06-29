@@ -42,6 +42,7 @@ if ( is_admin() ) {
     require_once GEMINI_AI_WRITER_PATH . 'admin/logs-page.php';
     require_once GEMINI_AI_WRITER_PATH . 'admin/handle-form.php';
     require_once GEMINI_AI_WRITER_PATH . 'includes/admin-filters.php'; // <-- فایل جدید برای فیلتر کردن لیست ادمین
+    require_once GEMINI_AI_WRITER_PATH . 'admin/meta-boxes.php';
 }
 
 // بارگذاری فایل‌های مربوط به API (در پوشه includes)

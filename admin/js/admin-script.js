@@ -1017,6 +1017,27 @@
             });
         }
 
+        // --- popup for meta box and term edit buttons ---
+        $(document).on('click', '.gemini-ai-open-modal', function(e) {
+            e.preventDefault();
+            var type = $(this).data('content-type') || 'blog-post';
+            var url = geminiAiWriterAdmin.generatePageUrl + '&gemini_popup=1&content_type=' + encodeURIComponent(type);
+            var modalHtml = '<div id="gemini-ai-popup-overlay" class="gemini-product-modal-overlay">' +
+                '<div id="gemini-ai-popup-modal" class="gemini-product-modal">' +
+                '<button type="button" class="gemini-ai-popup-close">×</button>' +
+                '<iframe src="' + url + '" style="width:100%;height:80vh;border:0;"></iframe>' +
+                '</div></div>';
+            $('body').append(modalHtml);
+        });
+
+        $(document).on('click', '.gemini-ai-popup-close, #gemini-ai-popup-overlay', function() {
+            $('#gemini-ai-popup-overlay').remove();
+        });
+
+        $(document).on('click', '#gemini-ai-popup-modal', function(e) {
+            e.stopPropagation();
+        });
+
     }); // End document ready
 
 })(jQuery);
