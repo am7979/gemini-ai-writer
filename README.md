@@ -36,6 +36,10 @@ Source code is located in this repository. Text prompts for each content type li
 
 Pull requests are welcome. Please open an issue first to discuss major changes.
 
+## Instruction Caching
+
+System instructions loaded from the `includes/system-instructions` folder are cached in WordPress transients for twelve hours. Each entry is stored under `gemini_instruction_<slug>`. Saving or resetting an instruction clears the related transient so your changes take effect immediately.
+
 ## Debugging
 
 Set the constant `GEMINI_AI_WRITER_DEBUG` to `true` to enable verbose logs. Administrators can set this constant in `wp-config.php` to enable verbose logging:
