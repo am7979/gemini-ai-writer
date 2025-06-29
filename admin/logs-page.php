@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function gemini_ai_writer_render_logs_page() {
     if ( ! gemini_ai_writer_user_can() ) {
-        wp_die( __( 'You do not have permission to perform this action.', 'gemini-ai-writer' ) );
+        wp_die( __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' ) );
     }
 
     echo '<div class="wrap">';
@@ -46,7 +46,7 @@ function gemini_ai_writer_render_logs_page() {
 
 function gemini_ai_writer_download_log() {
     if ( ! gemini_ai_writer_user_can() ) {
-        wp_die( __( 'You do not have permission to perform this action.', 'gemini-ai-writer' ) );
+        wp_die( __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' ) );
     }
 
     check_admin_referer( 'gemini_download_log' );
@@ -67,7 +67,7 @@ add_action( 'admin_post_gemini_download_log', 'gemini_ai_writer_download_log' );
 
 function gemini_ai_writer_delete_log() {
     if ( ! gemini_ai_writer_user_can() ) {
-        wp_die( __( 'You do not have permission to perform this action.', 'gemini-ai-writer' ) );
+        wp_die( __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' ) );
     }
 
     check_admin_referer( 'gemini_delete_log' );

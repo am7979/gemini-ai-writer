@@ -44,7 +44,7 @@ msgid "شما اجازه انجام این عملیات را ندارید."
 msgstr ""
 
 #: admin/handle-form.php:101
-msgid "Unsupported model selected. Defaulting to Gemini 2.5 Flash."
+msgid "مدل انتخابی پشتیبانی نمی‌شود. Gemini 2.5 Flash به طور پیش‌فرض انتخاب شد."
 msgstr ""
 
 #: admin/handle-form.php:114 admin/handle-form.php:575
@@ -52,11 +52,11 @@ msgid "لطفاً ابتدا کلید API خود را ذخیره کنید."
 msgstr ""
 
 #: admin/handle-form.php:118
-msgid "Please select a content type."
+msgid "لطفاً یک نوع محتوا انتخاب کنید."
 msgstr ""
 
 #: admin/handle-form.php:123
-msgid "Unsupported AI provider selected."
+msgid "ارائه‌دهنده هوش مصنوعی نامعتبر است."
 msgstr ""
 
 #: admin/handle-form.php:139
@@ -72,11 +72,11 @@ msgstr ""
 
 #: admin/handle-form.php:154 admin/handle-form.php:178
 #: admin/handle-form.php:221
-msgid "Please provide keywords for this content type."
+msgid "لطفاً برای این نوع محتوا کلمات کلیدی وارد کنید."
 msgstr ""
 
 #: admin/handle-form.php:160
-msgid "AI Blog Post Draft"
+msgid "پیش‌نویس مقاله بلاگ با هوش مصنوعی"
 msgstr ""
 
 #: admin/handle-form.php:168
@@ -86,7 +86,7 @@ msgid ""
 msgstr ""
 
 #: admin/handle-form.php:181
-msgid "AI Blog Category Draft"
+msgid "پیش‌نویس دسته‌بندی بلاگ با هوش مصنوعی"
 msgstr ""
 
 #: admin/handle-form.php:192 admin/handle-form.php:622
@@ -96,11 +96,11 @@ msgid ""
 msgstr ""
 
 #: admin/handle-form.php:199
-msgid "Please provide product name and brand."
+msgid "لطفاً نام محصول و نام برند را وارد کنید."
 msgstr ""
 
 #: admin/handle-form.php:203
-msgid "AI Product Description Draft"
+msgid "پیش‌نویس توضیحات محصول با هوش مصنوعی"
 msgstr ""
 
 #: admin/handle-form.php:212
@@ -110,7 +110,7 @@ msgid ""
 msgstr ""
 
 #: admin/handle-form.php:224
-msgid "AI Product Category Draft"
+msgid "پیش‌نویس دسته‌بندی محصول با هوش مصنوعی"
 msgstr ""
 
 #: admin/handle-form.php:235
@@ -119,11 +119,11 @@ msgid ""
 msgstr ""
 
 #: admin/handle-form.php:244
-msgid "Please provide the brand name."
+msgid "لطفاً نام برند را وارد کنید."
 msgstr ""
 
 #: admin/handle-form.php:248
-msgid "AI Brand Content Draft"
+msgid "پیش‌نویس محتوای برند با هوش مصنوعی"
 msgstr ""
 
 #: admin/handle-form.php:259
@@ -133,7 +133,7 @@ msgid ""
 msgstr ""
 
 #: admin/handle-form.php:264
-msgid "Please provide the topic/title for the paragraph."
+msgid "لطفاً موضوع یا عنوان پاراگراف را وارد کنید."
 msgstr ""
 
 #: admin/handle-form.php:271
@@ -144,7 +144,7 @@ msgid ""
 msgstr ""
 
 #: admin/handle-form.php:273
-msgid "AI Paragraph Draft"
+msgid "پیش‌نویس پاراگراف با هوش مصنوعی"
 msgstr ""
 
 #: admin/handle-form.php:279
@@ -152,11 +152,11 @@ msgid "نوع محتوای انتخاب‌شده نامعتبر است."
 msgstr ""
 
 #: admin/handle-form.php:291
-msgid "Additional User Instructions:"
+msgid "دستورالعمل‌های تکمیلی کاربر:"
 msgstr ""
 
 #: admin/handle-form.php:316
-msgid "Failed to queue request."
+msgid "صف‌بندی درخواست انجام نشد."
 msgstr ""
 
 #: admin/handle-form.php:326
@@ -235,12 +235,12 @@ msgstr ""
 
 #: admin/handle-form.php:671 includes/queue-handler.php:455
 #: includes/queue-handler.php:482
-msgid "Error saving generated content: "
+msgid "خطا در ذخیره محتوای تولید شده: "
 msgstr ""
 
 #: admin/handle-form.php:684 includes/queue-handler.php:467
 #: includes/queue-handler.php:495
-msgid "Content generated and saved successfully."
+msgid "محتوا با موفقیت تولید و ذخیره شد."
 msgstr ""
 
 #: admin/handle-form.php:744
@@ -335,7 +335,7 @@ msgid "کلید API خود را از Google AI Studio دریافت کنید."
 msgstr ""
 
 #: admin/admin-page-content.php:220
-msgid "temperature"
+msgid "دما (temperature)"
 msgstr ""
 
 #: admin/admin-page-content.php:225
@@ -345,7 +345,7 @@ msgid ""
 msgstr ""
 
 #: admin/admin-page-content.php:230
-msgid "topK"
+msgid "مقدار topK"
 msgstr ""
 
 #: admin/admin-page-content.php:235
@@ -355,7 +355,7 @@ msgid ""
 msgstr ""
 
 #: admin/admin-page-content.php:240
-msgid "topP"
+msgid "مقدار topP"
 msgstr ""
 
 #: admin/admin-page-content.php:245
@@ -618,7 +618,7 @@ msgid "برند مادر"
 msgstr ""
 
 #: admin/admin-page-content.php:561 admin/admin-page-content.php:580
-msgid "Brand taxonomy not found."
+msgid "طبقه‌بندی برند یافت نشد."
 msgstr ""
 
 #: admin/admin-page-content.php:567
@@ -684,7 +684,7 @@ msgid "تولید و پیش‌نویس"
 msgstr ""
 
 #: admin/logs-page.php:8 admin/instructions-page.php:27
-msgid "You do not have permission to perform this action."
+msgid "شما اجازه انجام این عملیات را ندارید."
 msgstr ""
 
 #: admin/logs-page.php:11
@@ -741,11 +741,11 @@ msgid "مقاله بلاگ"
 msgstr ""
 
 #: admin/instructions-page.php:37
-msgid "Instruction saved."
+msgid "دستور ذخیره شد."
 msgstr ""
 
 #: admin/instructions-page.php:39
-msgid "Instruction reset to default."
+msgid "دستور به پیش‌فرض بازنشانی شد."
 msgstr ""
 
 #: admin/instructions-page.php:70
@@ -791,11 +791,11 @@ msgid "حذف دائم"
 msgstr ""
 
 #: admin/queue-page.php:131
-msgid "Start Queue"
+msgid "شروع صف"
 msgstr ""
 
 #: admin/queue-page.php:132
-msgid "Cancel"
+msgid "لغو"
 msgstr ""
 
 #: admin/queue-page.php:225
@@ -808,7 +808,7 @@ msgstr ""
 
 #: admin/queue-page.php:256 admin/queue-page.php:273 admin/queue-page.php:411
 #: includes/enqueue-scripts.php:189
-msgid "Item moved to trash."
+msgid "آیتم به زباله‌دان منتقل شد."
 msgstr ""
 
 #: admin/queue-page.php:262 admin/queue-page.php:379
@@ -817,17 +817,17 @@ msgid "آیتم پردازش شد."
 msgstr ""
 
 #: admin/queue-page.php:264
-msgid "Processing failed or postponed."
+msgid "پردازش ناموفق بود یا به تعویق افتاد."
 msgstr ""
 
 #: admin/queue-page.php:278 admin/queue-page.php:405
 #: includes/enqueue-scripts.php:190
-msgid "Item restored."
+msgid "آیتم بازیابی شد."
 msgstr ""
 
 #: admin/queue-page.php:283 admin/queue-page.php:408
 #: includes/enqueue-scripts.php:191
-msgid "Item permanently deleted."
+msgid "آیتم به طور کامل حذف شد."
 msgstr ""
 
 #: admin/queue-page.php:320
@@ -889,11 +889,11 @@ msgid "فراداده برای ذخیره"
 msgstr ""
 
 #: admin/queue-page.php:480
-msgid "Edit Content"
+msgid "ویرایش محتوا"
 msgstr ""
 
 #: admin/queue-page.php:518 includes/enqueue-scripts.php:194
-msgid "Queue started. Rate limit reached, processing paused."
+msgid "صف شروع شد. به دلیل محدودیت نرخ، پردازش متوقف شد."
 msgstr ""
 
 #: admin/queue-page.php:521 includes/enqueue-scripts.php:193
@@ -902,7 +902,7 @@ msgstr ""
 
 #: includes/enqueue-scripts.php:66
 #, php-format
-msgid "Gemini AI Writer scripts were skipped on this page (%s)."
+msgid "اسکریپت‌های Gemini AI Writer در این صفحه (%s) بارگذاری نشدند."
 msgstr ""
 
 #: includes/enqueue-scripts.php:107
@@ -1038,7 +1038,7 @@ msgid "خطای ناشناخته رخ داد. لطفاً دوباره تلاش �
 msgstr ""
 
 #: includes/enqueue-scripts.php:187
-msgid "Are you sure you want to move this item to trash?"
+msgid "آیا مطمئن هستید که می‌خواهید این آیتم را به زباله‌دان منتقل کنید؟"
 msgstr ""
 
 #: includes/gemini-api-handler.php:36 includes/gemini-api-handler.php:111
@@ -1081,51 +1081,51 @@ msgid "برای رمزنگاری کلید API نیاز به افزونه OpenSSL
 msgstr ""
 
 #: includes/queue-handler.php:275
-msgid "API key is missing."
+msgid "کلید API موجود نیست."
 msgstr ""
 
 #: includes/queue-handler.php:302
-msgid "Paragraph generated successfully."
+msgid "پاراگراف با موفقیت تولید شد."
 msgstr ""
 
 #: includes/queue-handler.php:317 includes/queue-handler.php:354
-msgid "Error updating category: "
+msgid "خطا در به‌روزرسانی دسته‌بندی: "
 msgstr ""
 
 #: includes/queue-handler.php:321 includes/queue-handler.php:358
-msgid "Category updated successfully."
+msgid "دسته‌بندی با موفقیت به‌روزرسانی شد."
 msgstr ""
 
 #: includes/queue-handler.php:334 includes/queue-handler.php:370
-msgid "Unknown error creating category."
+msgid "خطای نامشخص هنگام ایجاد دسته‌بندی."
 msgstr ""
 
 #: includes/queue-handler.php:335 includes/queue-handler.php:371
-msgid "Error creating category: "
+msgid "خطا در ایجاد دسته‌بندی: "
 msgstr ""
 
 #: includes/queue-handler.php:339 includes/queue-handler.php:376
-msgid "Category created successfully."
+msgid "دسته‌بندی با موفقیت ایجاد شد."
 msgstr ""
 
 #: includes/queue-handler.php:397
-msgid "Error updating brand: "
+msgid "خطا در به‌روزرسانی برند: "
 msgstr ""
 
 #: includes/queue-handler.php:401
-msgid "Brand updated successfully."
+msgid "برند با موفقیت به‌روزرسانی شد."
 msgstr ""
 
 #: includes/queue-handler.php:413
-msgid "Unknown error creating brand."
+msgid "خطای نامشخص هنگام ایجاد برند."
 msgstr ""
 
 #: includes/queue-handler.php:414
-msgid "Error creating brand: "
+msgid "خطا در ایجاد برند: "
 msgstr ""
 
 #: includes/queue-handler.php:419
-msgid "Brand created successfully."
+msgid "برند با موفقیت ایجاد شد."
 msgstr ""
 
 #: includes/admin-filters.php:22

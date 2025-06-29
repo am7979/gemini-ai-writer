@@ -828,7 +828,7 @@
 
         $(document).on('click', '.gemini-queue-delete', function(e) {
             e.preventDefault();
-            if (!confirm(geminiAiWriterAdmin.queueItemDeleteConfirmText || 'Move item to trash?')) {
+            if (!confirm(geminiAiWriterAdmin.queueItemDeleteConfirmText || 'آیا آیتم به زباله‌دان منتقل شود؟')) {
                 return;
             }
             var id = $(this).data('id');
@@ -842,7 +842,7 @@
            $.post(geminiAiWriterAdmin.adminAjaxUrl, params, function(resp) {
                 if (debug && loggingEnabled) { console.log('[MohtavaKav] queue delete response', resp); }
                 if (resp && resp.success) {
-                    alert(geminiAiWriterAdmin.itemDeletedText || 'Item moved to trash.');
+                    alert(geminiAiWriterAdmin.itemDeletedText || 'آیتم به زباله‌دان منتقل شد.');
                     location.reload();
                 } else {
                     alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.'));
@@ -866,7 +866,7 @@
            $.post(geminiAiWriterAdmin.adminAjaxUrl, params, function(resp) {
                 if (debug && loggingEnabled) { console.log('[MohtavaKav] queue restore response', resp); }
                 if (resp && resp.success) {
-                    alert(geminiAiWriterAdmin.itemRestoredText || 'Item restored.');
+                    alert(geminiAiWriterAdmin.itemRestoredText || 'آیتم بازیابی شد.');
                     location.reload();
                 } else {
                     alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.'));
@@ -879,7 +879,7 @@
 
         $(document).on('click', '.gemini-queue-delete-permanent', function(e) {
             e.preventDefault();
-            if (!confirm(geminiAiWriterAdmin.queueItemDeleteConfirmText || 'Move item to trash?')) {
+            if (!confirm(geminiAiWriterAdmin.queueItemDeleteConfirmText || 'آیا آیتم به زباله‌دان منتقل شود؟')) {
                 return;
             }
             var id = $(this).data('id');
@@ -893,7 +893,7 @@
            $.post(geminiAiWriterAdmin.adminAjaxUrl, params, function(resp) {
                 if (debug && loggingEnabled) { console.log('[MohtavaKav] queue delete perm response', resp); }
                 if (resp && resp.success) {
-                    alert(geminiAiWriterAdmin.itemDeletedPermText || 'Item permanently deleted.');
+                    alert(geminiAiWriterAdmin.itemDeletedPermText || 'آیتم به طور کامل حذف شد.');
                     location.reload();
                 } else {
                     alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.'));

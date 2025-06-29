@@ -272,7 +272,7 @@ function gemini_ai_writer_generate_content_from_queue( $params ) {
     $encrypted_api_key = get_option( 'gemini_ai_writer_api_key', '' );
     $api_key = $encrypted_api_key ? gemini_ai_writer_decrypt( $encrypted_api_key ) : '';
     if ( empty( $api_key ) ) {
-        $result['message'] = __( 'API key is missing.', 'gemini-ai-writer' );
+        $result['message'] = __( 'کلید API موجود نیست.', 'gemini-ai-writer' );
         return $result;
     }
 
@@ -299,7 +299,7 @@ function gemini_ai_writer_generate_content_from_queue( $params ) {
 
     if ( 'single-paragraph' === $content_type ) {
         $result['success'] = true;
-        $result['message'] = __( 'Paragraph generated successfully.', 'gemini-ai-writer' );
+        $result['message'] = __( 'پاراگراف با موفقیت تولید شد.', 'gemini-ai-writer' );
         $result['content_html'] = $html_content;
         return $result;
     }
@@ -314,11 +314,11 @@ function gemini_ai_writer_generate_content_from_queue( $params ) {
         if ( 'existing' === $category_mode && $existing_category > 0 ) {
             $term_result = wp_update_term( $existing_category, 'category', [ 'description' => $html_content ] );
             if ( is_wp_error( $term_result ) ) {
-                $result['message'] = __( 'Error updating category: ', 'gemini-ai-writer' ) . $term_result->get_error_message();
+                $result['message'] = __( 'خطا در به‌روزرسانی دسته‌بندی: ', 'gemini-ai-writer' ) . $term_result->get_error_message();
                 return $result;
             }
             $result['success'] = true;
-            $result['message'] = __( 'Category updated successfully.', 'gemini-ai-writer' );
+            $result['message'] = __( 'دسته‌بندی با موفقیت به‌روزرسانی شد.', 'gemini-ai-writer' );
             $result['edit_link'] = get_edit_term_link( $existing_category, 'category', '' );
             return $result;
         }
@@ -331,12 +331,12 @@ function gemini_ai_writer_generate_content_from_queue( $params ) {
         ];
         $cat_id = wp_insert_category( $args );
         if ( is_wp_error( $cat_id ) || empty( $cat_id ) ) {
-            $message = is_wp_error( $cat_id ) ? $cat_id->get_error_message() : __( 'Unknown error creating category.', 'gemini-ai-writer' );
-            $result['message'] = __( 'Error creating category: ', 'gemini-ai-writer' ) . $message;
+            $message = is_wp_error( $cat_id ) ? $cat_id->get_error_message() : __( 'خطای نامشخص هنگام ایجاد دسته‌بندی.', 'gemini-ai-writer' );
+            $result['message'] = __( 'خطا در ایجاد دسته‌بندی: ', 'gemini-ai-writer' ) . $message;
             return $result;
         }
         $result['success'] = true;
-        $result['message'] = __( 'Category created successfully.', 'gemini-ai-writer' );
+        $result['message'] = __( 'دسته‌بندی با موفقیت ایجاد شد.', 'gemini-ai-writer' );
         $result['edit_link'] = get_edit_term_link( $cat_id, 'category', '' );
         return $result;
     }
@@ -351,11 +351,11 @@ function gemini_ai_writer_generate_content_from_queue( $params ) {
         if ( 'existing' === $category_mode && $existing_category > 0 ) {
             $term_result = wp_update_term( $existing_category, 'product_cat', [ 'description' => $html_content ] );
             if ( is_wp_error( $term_result ) ) {
-                $result['message'] = __( 'Error updating category: ', 'gemini-ai-writer' ) . $term_result->get_error_message();
+                $result['message'] = __( 'خطا در به‌روزرسانی دسته‌بندی: ', 'gemini-ai-writer' ) . $term_result->get_error_message();
                 return $result;
             }
             $result['success'] = true;
-            $result['message'] = __( 'Category updated successfully.', 'gemini-ai-writer' );
+            $result['message'] = __( 'دسته‌بندی با موفقیت به‌روزرسانی شد.', 'gemini-ai-writer' );
             $result['edit_link'] = get_edit_term_link( $existing_category, 'product_cat', '' );
             return $result;
         }
@@ -367,13 +367,13 @@ function gemini_ai_writer_generate_content_from_queue( $params ) {
         ];
         $term = wp_insert_term( $category_name, 'product_cat', $args );
         if ( is_wp_error( $term ) || empty( $term['term_id'] ) ) {
-            $message = is_wp_error( $term ) ? $term->get_error_message() : __( 'Unknown error creating category.', 'gemini-ai-writer' );
-            $result['message'] = __( 'Error creating category: ', 'gemini-ai-writer' ) . $message;
+            $message = is_wp_error( $term ) ? $term->get_error_message() : __( 'خطای نامشخص هنگام ایجاد دسته‌بندی.', 'gemini-ai-writer' );
+            $result['message'] = __( 'خطا در ایجاد دسته‌بندی: ', 'gemini-ai-writer' ) . $message;
             return $result;
         }
         $cat_id = $term['term_id'];
         $result['success'] = true;
-        $result['message'] = __( 'Category created successfully.', 'gemini-ai-writer' );
+        $result['message'] = __( 'دسته‌بندی با موفقیت ایجاد شد.', 'gemini-ai-writer' );
         $result['edit_link'] = get_edit_term_link( $cat_id, 'product_cat', '' );
         return $result;
     }
@@ -394,11 +394,11 @@ function gemini_ai_writer_generate_content_from_queue( $params ) {
                 'parent'      => $brand_parent,
             ] );
             if ( is_wp_error( $term_result ) ) {
-                $result['message'] = __( 'Error updating brand: ', 'gemini-ai-writer' ) . $term_result->get_error_message();
+                $result['message'] = __( 'خطا در به‌روزرسانی برند: ', 'gemini-ai-writer' ) . $term_result->get_error_message();
                 return $result;
             }
             $result['success'] = true;
-            $result['message'] = __( 'Brand updated successfully.', 'gemini-ai-writer' );
+            $result['message'] = __( 'برند با موفقیت به‌روزرسانی شد.', 'gemini-ai-writer' );
             $result['edit_link'] = get_edit_term_link( $existing_brand, $brand_tax, '' );
             return $result;
         }
@@ -410,13 +410,13 @@ function gemini_ai_writer_generate_content_from_queue( $params ) {
         ];
         $term = wp_insert_term( $brand_content, $brand_tax, $args );
         if ( is_wp_error( $term ) || empty( $term['term_id'] ) ) {
-            $message = is_wp_error( $term ) ? $term->get_error_message() : __( 'Unknown error creating brand.', 'gemini-ai-writer' );
-            $result['message'] = __( 'Error creating brand: ', 'gemini-ai-writer' ) . $message;
+            $message = is_wp_error( $term ) ? $term->get_error_message() : __( 'خطای نامشخص هنگام ایجاد برند.', 'gemini-ai-writer' );
+            $result['message'] = __( 'خطا در ایجاد برند: ', 'gemini-ai-writer' ) . $message;
             return $result;
         }
         $brand_id = $term['term_id'];
         $result['success'] = true;
-        $result['message'] = __( 'Brand created successfully.', 'gemini-ai-writer' );
+        $result['message'] = __( 'برند با موفقیت ایجاد شد.', 'gemini-ai-writer' );
         $result['edit_link'] = get_edit_term_link( $brand_id, $brand_tax, '' );
         return $result;
     }
@@ -452,7 +452,7 @@ function gemini_ai_writer_generate_content_from_queue( $params ) {
         }
 
         if ( is_wp_error( $post_id ) ) {
-            $result['message'] = __( 'Error saving generated content: ', 'gemini-ai-writer' ) . $post_id->get_error_message();
+            $result['message'] = __( 'خطا در ذخیره محتوای تولید شده: ', 'gemini-ai-writer' ) . $post_id->get_error_message();
             return $result;
         }
 
@@ -464,7 +464,7 @@ function gemini_ai_writer_generate_content_from_queue( $params ) {
             }
         }
         $result['success'] = true;
-        $result['message'] = __( 'Content generated and saved successfully.', 'gemini-ai-writer' );
+        $result['message'] = __( 'محتوا با موفقیت تولید و ذخیره شد.', 'gemini-ai-writer' );
         $result['edit_link'] = get_edit_post_link( $post_id, 'raw' );
         return $result;
     }
@@ -479,7 +479,7 @@ function gemini_ai_writer_generate_content_from_queue( $params ) {
 
     $post_id = wp_insert_post( $new_post_data, true );
     if ( is_wp_error( $post_id ) ) {
-        $result['message'] = __( 'Error saving generated content: ', 'gemini-ai-writer' ) . $post_id->get_error_message();
+        $result['message'] = __( 'خطا در ذخیره محتوای تولید شده: ', 'gemini-ai-writer' ) . $post_id->get_error_message();
         return $result;
     }
 
