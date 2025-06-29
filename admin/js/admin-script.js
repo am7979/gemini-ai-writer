@@ -762,20 +762,22 @@
                     if (response.content_html) {
                         $feedbackArea.text('موفقیت!').css('color', 'green');
                         var $area = $('#generated-content-area');
-                        // Remove any previous TinyMCE instance before creating a new textarea
-                        if (window.wp && wp.editor && wp.editor.remove) {
-                            wp.editor.remove('gemini-generated-editor');
-                        } else if (typeof tinymce !== 'undefined') {
-                            var oldEd = tinymce.get('gemini-generated-editor');
-                            if (oldEd) { oldEd.remove(); }
-                        }
-                        var $textarea = $('<textarea id="gemini-generated-editor"></textarea>');
+                        var $textarea = $('<textarea id="gemini-generated-editor" class="widefat" rows="10"></textarea>');
                         $area.html($textarea);
                         $textarea.val(response.content_html);
-                        if (window.wp && wp.editor && wp.editor.initialize) {
-                            wp.editor.initialize('gemini-generated-editor', { tinymce: true, quicktags: true });
-                        } else if (typeof tinymce !== 'undefined') {
-                            tinymce.init({ selector: '#gemini-generated-editor' });
+
+                        if (!geminiAiWriterAdmin.isBlockEditor) {
+                            if (window.wp && wp.editor && wp.editor.remove) {
+                                wp.editor.remove('gemini-generated-editor');
+                            } else if (typeof tinymce !== 'undefined') {
+                                var oldEd = tinymce.get('gemini-generated-editor');
+                                if (oldEd) { oldEd.remove(); }
+                            }
+                            if (window.wp && wp.editor && wp.editor.initialize) {
+                                wp.editor.initialize('gemini-generated-editor', { tinymce: true, quicktags: true });
+                            } else if (typeof tinymce !== 'undefined') {
+                                tinymce.init({ selector: '#gemini-generated-editor' });
+                            }
                         }
                         $generateButton.prop('disabled', false).text(geminiAiWriterAdmin.generateButtonDefaultText || 'افزودن به صف تولید');
                     } else if (response.edit_link) {

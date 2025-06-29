@@ -51,6 +51,9 @@ is added later.
 - Provide a short English description of your changes.
 - If you modify translatable strings, update the `.pot` file as well.
 
+## Editor compatibility
+All plugin features must work with both the Classic Editor and the Gutenberg block editor. Future updates should be tested in both editors and avoid relying on one editor being active.
+
 ## Extending the plugin
 
 To add a new content type or modify the prompts:
