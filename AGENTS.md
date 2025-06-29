@@ -69,6 +69,7 @@ To add a new content type or modify the prompts:
 
 Translations live in the `languages/` directory. WordPress will automatically
 load the appropriate `.mo` file when present.
-## Error messages
+-## Error messages
 - All error messages should be displayed in Persian.
+- All user-facing strings, such as menu items and page titles, must be written in Persian by default.
 - When developing new features, ensure that debug mode (`GEMINI_AI_WRITER_DEBUG` set to true) produces informative console logs for administrators. PHP errors should be logged via `gemini_ai_writer_log_message()` and JavaScript should use `console.log` or `console.error` guarded by `geminiAiWriterAdmin.debug`.
