@@ -738,3 +738,28 @@ function gemini_ai_writer_ajax_fetch_instruction() {
     wp_send_json( $response );
 }
 add_action( 'wp_ajax_gemini_fetch_instruction', 'gemini_ai_writer_ajax_fetch_instruction' );
+
+/**
+ * Reset a custom instruction back to the bundled default.
+ */
+function gemini_ai_writer_reset_instruction() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_die( __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' ) );
+    }
+
+    check_admin_referer( 'gemini_reset_instruction', 'gemini_reset_instruction_nonce' );
+
+    $slug = isset( $_POST['instruction_slug'] ) ? sanitize_key( $_POST['instruction_slug'] ) : '';
+    if ( '' === $slug ) {
+        wp_redirect( admin_url( 'admin.php?page=gemini-ai-writer-instructions' ) );
+        exit;
+    }
+
+    $option_name = 'gemini_ai_writer_instruction_' . $slug;
+    delete_option( $option_name );
+    delete_transient( $option_name );
+
+    wp_redirect( admin_url( 'admin.php?page=gemini-ai-writer-instructions&tab=' . $slug . '&reset=1' ) );
+    exit;
+}
+add_action( 'admin_post_gemini_reset_instruction', 'gemini_ai_writer_reset_instruction' );
