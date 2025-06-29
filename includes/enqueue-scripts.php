@@ -142,6 +142,7 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             // --- پیام‌ها و Nonce برای فرم تولید محتوا (AJAX) ---
             'generateContentNonce' => wp_create_nonce( 'gemini_generate_action' ),
             'generateProductContentNonce' => wp_create_nonce( 'gemini_generate_product_content' ),
+            'generatePageUrl'         => admin_url( 'admin.php?page=gemini-ai-writer' ),
             'processingText'        => __( 'در حال پردازش...', 'gemini-ai-writer' ),
             'defaultSiteName'      => get_bloginfo( 'name' ),
             // 'sendingToApiText'      => __( 'در حال ارسال به Gemini API...', 'gemini-ai-writer' ), // اختیاری، اگر در JS استفاده شود
