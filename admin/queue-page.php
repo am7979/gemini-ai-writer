@@ -128,8 +128,8 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
 
     public function get_bulk_actions() {
         return [
-            'start_queue'  => __( 'Start Queue', 'gemini-ai-writer' ),
-            'cancel_queue' => __( 'Cancel', 'gemini-ai-writer' ),
+            'start_queue'  => __( 'شروع صف', 'gemini-ai-writer' ),
+            'cancel_queue' => __( 'لغو', 'gemini-ai-writer' ),
         ];
     }
 
@@ -253,7 +253,7 @@ function gemini_ai_writer_render_queue_page() {
 
     if ( 'delete' === $action && $item_id && wp_verify_nonce( $_GET['_wpnonce'], 'gemini_ai_writer_delete_' . $item_id ) ) {
         wp_trash_post( $item_id );
-        echo '<div class="updated"><p>' . esc_html__( 'Item moved to trash.', 'gemini-ai-writer' ) . '</p></div>';
+        echo '<div class="updated"><p>' . esc_html__( 'آیتم به زباله‌دان منتقل شد.', 'gemini-ai-writer' ) . '</p></div>';
     }
 
     if ( 'run' === $action && $item_id && wp_verify_nonce( $_GET['_wpnonce'], 'gemini_ai_writer_run_' . $item_id ) ) {
@@ -261,7 +261,7 @@ function gemini_ai_writer_render_queue_page() {
         if ( $processed ) {
             echo '<div class="updated"><p>' . esc_html__( 'آیتم پردازش شد.', 'gemini-ai-writer' ) . '</p></div>';
         } else {
-            echo '<div class="error"><p>' . esc_html__( 'Processing failed or postponed.', 'gemini-ai-writer' ) . '</p></div>';
+            echo '<div class="error"><p>' . esc_html__( 'پردازش ناموفق بود یا به تعویق افتاد.', 'gemini-ai-writer' ) . '</p></div>';
         }
     }
 
@@ -270,17 +270,17 @@ function gemini_ai_writer_render_queue_page() {
         if ( ! $deleted ) {
             update_post_meta( $item_id, '_status', 'failed' );
         }
-        echo '<div class="updated"><p>' . esc_html__( 'Item moved to trash.', 'gemini-ai-writer' ) . '</p></div>';
+        echo '<div class="updated"><p>' . esc_html__( 'آیتم به زباله‌دان منتقل شد.', 'gemini-ai-writer' ) . '</p></div>';
     }
 
     if ( 'restore' === $action && $item_id && wp_verify_nonce( $_GET['_wpnonce'], 'gemini_ai_writer_restore_' . $item_id ) ) {
         wp_untrash_post( $item_id );
-        echo '<div class="updated"><p>' . esc_html__( 'Item restored.', 'gemini-ai-writer' ) . '</p></div>';
+        echo '<div class="updated"><p>' . esc_html__( 'آیتم بازیابی شد.', 'gemini-ai-writer' ) . '</p></div>';
     }
 
     if ( 'force_delete' === $action && $item_id && wp_verify_nonce( $_GET['_wpnonce'], 'gemini_ai_writer_force_delete_' . $item_id ) ) {
         wp_delete_post( $item_id, true );
-        echo '<div class="updated"><p>' . esc_html__( 'Item permanently deleted.', 'gemini-ai-writer' ) . '</p></div>';
+        echo '<div class="updated"><p>' . esc_html__( 'آیتم به طور کامل حذف شد.', 'gemini-ai-writer' ) . '</p></div>';
     }
 
     if ( 'details' === $action && $item_id ) {
@@ -402,13 +402,13 @@ function gemini_ai_writer_ajax_delete_queue_item() {
 
     if ( $restore ) {
         wp_untrash_post( $id );
-        wp_send_json_success( __( 'Item restored.', 'gemini-ai-writer' ) );
+        wp_send_json_success( __( 'آیتم بازیابی شد.', 'gemini-ai-writer' ) );
     } elseif ( $force || 'trash' === get_post_status( $id ) ) {
         wp_delete_post( $id, true );
-        wp_send_json_success( __( 'Item permanently deleted.', 'gemini-ai-writer' ) );
+        wp_send_json_success( __( 'آیتم به طور کامل حذف شد.', 'gemini-ai-writer' ) );
     } else {
         wp_trash_post( $id );
-        wp_send_json_success( __( 'Item moved to trash.', 'gemini-ai-writer' ) );
+        wp_send_json_success( __( 'آیتم به زباله‌دان منتقل شد.', 'gemini-ai-writer' ) );
     }
 }
 add_action( 'wp_ajax_gemini_delete_queue_item', 'gemini_ai_writer_ajax_delete_queue_item' );
@@ -477,7 +477,7 @@ function gemini_get_queue_item_result() {
     ob_start();
     echo '<h2>' . esc_html__( 'مشاهده نتیجه', 'gemini-ai-writer' ) . '</h2>';
     if ( 'complete' === $status && ! empty( $result['edit_link'] ) ) {
-        echo '<p><a href="' . esc_url( $result['edit_link'] ) . '" target="_blank">' . esc_html__( 'Edit Content', 'gemini-ai-writer' ) . '</a></p>';
+        echo '<p><a href="' . esc_url( $result['edit_link'] ) . '" target="_blank">' . esc_html__( 'ویرایش محتوا', 'gemini-ai-writer' ) . '</a></p>';
     }
     if ( ! empty( $result['content_html'] ) ) {
         echo '<div class="gemini-queue-result">' . wp_kses_post( $result['content_html'] ) . '</div>';
@@ -515,7 +515,7 @@ function gemini_ai_writer_ajax_start_queue() {
     }
 
     if ( gemini_ai_writer_rate_limit_exceeded() ) {
-        wp_send_json_success( __( 'Queue started. Rate limit reached, processing paused.', 'gemini-ai-writer' ) );
+        wp_send_json_success( __( 'صف شروع شد. به دلیل محدودیت نرخ، پردازش متوقف شد.', 'gemini-ai-writer' ) );
     }
 
     wp_send_json_success( __( 'صف شروع شد.', 'gemini-ai-writer' ) );

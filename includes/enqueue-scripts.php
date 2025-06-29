@@ -69,7 +69,7 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             if ( gemini_ai_writer_user_can() ) {
                 add_action( 'admin_notices', function() use ( $hook_suffix ) {
                     echo '<div class="notice notice-info"><p>';
-                    echo sprintf( __( 'Gemini AI Writer scripts were skipped on this page (%s).', 'gemini-ai-writer' ), esc_html( $hook_suffix ) );
+                    echo sprintf( __( 'اسکریپت‌های Gemini AI Writer در این صفحه (%s) بارگذاری نشدند.', 'gemini-ai-writer' ), esc_html( $hook_suffix ) );
                     echo '</p></div>';
                 } );
             }
@@ -192,14 +192,14 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             // --- Queue page actions ---
             'processItemNonce'         => wp_create_nonce( 'gemini_ai_writer_process_item' ),
             'deleteItemNonce'          => wp_create_nonce( 'gemini_ai_writer_delete_item' ),
-            'queueItemDeleteConfirmText' => __( 'Are you sure you want to move this item to trash?', 'gemini-ai-writer' ),
+            'queueItemDeleteConfirmText' => __( 'آیا مطمئن هستید که می‌خواهید این آیتم را به زباله‌دان منتقل کنید؟', 'gemini-ai-writer' ),
             'itemProcessedText'        => __( 'آیتم پردازش شد.', 'gemini-ai-writer' ),
-            'itemDeletedText'          => __( 'Item moved to trash.', 'gemini-ai-writer' ),
-            'itemRestoredText'         => __( 'Item restored.', 'gemini-ai-writer' ),
-            'itemDeletedPermText'      => __( 'Item permanently deleted.', 'gemini-ai-writer' ),
+            'itemDeletedText'          => __( 'آیتم به زباله‌دان منتقل شد.', 'gemini-ai-writer' ),
+            'itemRestoredText'         => __( 'آیتم بازیابی شد.', 'gemini-ai-writer' ),
+            'itemDeletedPermText'      => __( 'آیتم به طور کامل حذف شد.', 'gemini-ai-writer' ),
             'startQueueNonce'          => wp_create_nonce( 'gemini_ai_writer_start_queue' ),
             'queueStartedText'         => __( 'صف شروع شد.', 'gemini-ai-writer' ),
-            'queuePausedText'          => __( 'Queue started. Rate limit reached, processing paused.', 'gemini-ai-writer' ),
+            'queuePausedText'          => __( 'صف شروع شد. به دلیل محدودیت نرخ، پردازش متوقف شد.', 'gemini-ai-writer' ),
             'getItemDetailsNonce'      => wp_create_nonce( 'gemini_ai_writer_get_item_details' ),
             'getItemResultNonce'       => wp_create_nonce( 'gemini_ai_writer_get_item_result' ),
         ]

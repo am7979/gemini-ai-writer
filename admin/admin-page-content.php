@@ -217,7 +217,7 @@ function gemini_ai_writer_render_settings_page() {
                     <?php if ( 'gemini-ai-writer' === $page_slug ) : ?>
                     <tr valign="top">
                         <th scope="row">
-                            <label for="gemini_temperature_setting"><?php _e( 'temperature', 'gemini-ai-writer' ); ?></label>
+                            <label for="gemini_temperature_setting"><?php _e( 'دما (temperature)', 'gemini-ai-writer' ); ?></label>
                         </th>
                         <td>
                             <?php $gemini_temp = get_option( 'gemini_ai_writer_temperature', '0.7' ); ?>
@@ -227,7 +227,7 @@ function gemini_ai_writer_render_settings_page() {
                     </tr>
                     <tr valign="top">
                         <th scope="row">
-                            <label for="gemini_top_k_setting"><?php _e( 'topK', 'gemini-ai-writer' ); ?></label>
+                            <label for="gemini_top_k_setting"><?php _e( 'مقدار topK', 'gemini-ai-writer' ); ?></label>
                         </th>
                         <td>
                             <?php $gemini_top_k = get_option( 'gemini_ai_writer_top_k', '40' ); ?>
@@ -237,7 +237,7 @@ function gemini_ai_writer_render_settings_page() {
                     </tr>
                     <tr valign="top">
                         <th scope="row">
-                            <label for="gemini_top_p_setting"><?php _e( 'topP', 'gemini-ai-writer' ); ?></label>
+                            <label for="gemini_top_p_setting"><?php _e( 'مقدار topP', 'gemini-ai-writer' ); ?></label>
                         </th>
                         <td>
                             <?php $gemini_top_p = get_option( 'gemini_ai_writer_top_p', '0.95' ); ?>
@@ -558,7 +558,7 @@ function gemini_ai_writer_render_settings_page() {
                                     'option_none_value' => '0',
                                 ]);
                             } else {
-                                echo '<em>' . esc_html__( 'Brand taxonomy not found.', 'gemini-ai-writer' ) . '</em>';
+                                echo '<em>' . esc_html__( 'طبقه‌بندی برند یافت نشد.', 'gemini-ai-writer' ) . '</em>';
                             }
                             ?>
                         </td>
@@ -577,7 +577,7 @@ function gemini_ai_writer_render_settings_page() {
                                     'show_option_none' => __( 'انتخاب کنید...', 'gemini-ai-writer' ),
                                 ]);
                             } else {
-                                echo '<em>' . esc_html__( 'Brand taxonomy not found.', 'gemini-ai-writer' ) . '</em>';
+                                echo '<em>' . esc_html__( 'طبقه‌بندی برند یافت نشد.', 'gemini-ai-writer' ) . '</em>';
                             }
                             ?>
                         </td>

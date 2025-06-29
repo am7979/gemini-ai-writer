@@ -24,7 +24,7 @@ function gemini_ai_writer_instruction_slugs() {
  */
 function gemini_ai_writer_render_instructions_page() {
     if ( ! gemini_ai_writer_user_can() ) {
-        wp_die( __( 'You do not have permission to perform this action.', 'gemini-ai-writer' ) );
+        wp_die( __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' ) );
     }
 
     $tabs      = gemini_ai_writer_instruction_slugs();
@@ -34,9 +34,9 @@ function gemini_ai_writer_render_instructions_page() {
         : $first_tab;
 
     if ( isset( $_GET['updated'] ) ) {
-        echo '<div class="updated notice is-dismissible"><p>' . esc_html__( 'Instruction saved.', 'gemini-ai-writer' ) . '</p></div>';
+        echo '<div class="updated notice is-dismissible"><p>' . esc_html__( 'دستور ذخیره شد.', 'gemini-ai-writer' ) . '</p></div>';
     } elseif ( isset( $_GET['reset'] ) ) {
-        echo '<div class="updated notice is-dismissible"><p>' . esc_html__( 'Instruction reset to default.', 'gemini-ai-writer' ) . '</p></div>';
+        echo '<div class="updated notice is-dismissible"><p>' . esc_html__( 'دستور به پیش‌فرض بازنشانی شد.', 'gemini-ai-writer' ) . '</p></div>';
     }
 
     echo '<div class="wrap">';

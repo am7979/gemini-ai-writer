@@ -98,7 +98,7 @@ function gemini_ai_writer_ajax_generate_content() {
         if ( is_admin() && gemini_ai_writer_user_can() ) {
             add_action( 'admin_notices', function() {
                 echo '<div class="notice notice-warning"><p>';
-                echo __( 'Unsupported model selected. Defaulting to Gemini 2.5 Flash.', 'gemini-ai-writer' );
+                echo __( 'مدل انتخابی پشتیبانی نمی‌شود. Gemini 2.5 Flash به طور پیش‌فرض انتخاب شد.', 'gemini-ai-writer' );
                 echo '</p></div>';
             });
         }
@@ -115,12 +115,12 @@ function gemini_ai_writer_ajax_generate_content() {
          wp_send_json( $response );
     }
     if ( empty( $content_type ) ) {
-         $response['message'] = __( 'Please select a content type.', 'gemini-ai-writer' ) ;
+         $response['message'] = __( 'لطفاً یک نوع محتوا انتخاب کنید.', 'gemini-ai-writer' );
          wp_send_json( $response );
     }
 
     if ( $ai_provider !== 'google' ) {
-         $response['message'] = __( 'Unsupported AI provider selected.', 'gemini-ai-writer' );
+         $response['message'] = __( 'ارائه‌دهنده هوش مصنوعی نامعتبر است.', 'gemini-ai-writer' );
          wp_send_json( $response );
     }
 
@@ -136,7 +136,7 @@ function gemini_ai_writer_ajax_generate_content() {
 
     if ( empty( $system_instruction ) ) {
         // Fallback or error if system instruction file is missing or empty
-        $response['message'] = sprintf( __( 'System instruction for content type "%s" is missing or empty. Please check the instruction files.', 'gemini-ai-writer' ), $content_type );
+        $response['message'] = sprintf( __( 'دستورالعمل سیستم برای نوع محتوای "%s" یافت نشد یا خالی است. لطفاً فایل‌های دستور را بررسی کنید.', 'gemini-ai-writer' ), $content_type );
         wp_send_json( $response );
         return; // Important to stop execution
     }
@@ -151,13 +151,13 @@ function gemini_ai_writer_ajax_generate_content() {
             $suggested_title = isset($_POST['blog_suggested_title']) ? sanitize_text_field(trim($_POST['blog_suggested_title'])) : '';
             $site_name = isset($_POST['site_name']) ? sanitize_text_field(trim($_POST['site_name'])) : '';
 
-            if (empty($keywords_str)) { $validation_error = __( 'Please provide keywords for this content type.', 'gemini-ai-writer' ); break; }
+            if (empty($keywords_str)) { $validation_error = __( 'لطفاً برای این نوع محتوا کلمات کلیدی وارد کنید.', 'gemini-ai-writer' ); break; }
 
             $user_request_prompt_details = "Keywords: {$keywords_str}";
             if (!empty($suggested_title)) { $user_request_prompt_details .= "\nSuggested Title: {$suggested_title}"; }
             if (!empty($site_name)) { $user_request_prompt_details .= "\nTarget Website Name (for context): {$site_name}"; }
 
-            $generated_post_title = !empty($suggested_title) ? $suggested_title : __( 'AI Blog Post Draft', 'gemini-ai-writer' ) . ' - ' . $keywords_str;
+            $generated_post_title = !empty($suggested_title) ? $suggested_title : __( 'پیش‌نویس مقاله بلاگ با هوش مصنوعی', 'gemini-ai-writer' ) . ' - ' . $keywords_str;
 
             $meta_data_to_save['_gemini_keywords'] = $keywords_str;
             $meta_data_to_save['_gemini_suggested_title'] = $suggested_title;
@@ -175,10 +175,10 @@ function gemini_ai_writer_ajax_generate_content() {
             $category_slug = isset($_POST['blog_category_slug']) ? sanitize_title(trim($_POST['blog_category_slug'])) : '';
             $category_parent = isset($_POST['blog_category_parent']) ? intval($_POST['blog_category_parent']) : 0;
             $existing_category = isset($_POST['existing_blog_category']) ? intval($_POST['existing_blog_category']) : 0;
-            if (empty($keywords_str)) { $validation_error = __( 'Please provide keywords for this content type.', 'gemini-ai-writer' ); break; }
+            if (empty($keywords_str)) { $validation_error = __( 'لطفاً برای این نوع محتوا کلمات کلیدی وارد کنید.', 'gemini-ai-writer' ); break; }
             $user_request_prompt_details = "Category Topic (based on keywords): {$keywords_str}";
             if (!empty($site_name)) { $user_request_prompt_details .= "\nTarget Website Name (for context): {$site_name}"; }
-            $generated_post_title = __( 'AI Blog Category Draft', 'gemini-ai-writer' ) . ' - ' . $keywords_str;
+            $generated_post_title = __( 'پیش‌نویس دسته‌بندی بلاگ با هوش مصنوعی', 'gemini-ai-writer' ) . ' - ' . $keywords_str;
             $meta_data_to_save['_gemini_keywords'] = $keywords_str;
             $meta_data_to_save['_gemini_site_name'] = $site_name;
             $meta_data_to_save['_gemini_category_mode'] = $category_mode;
@@ -196,11 +196,11 @@ function gemini_ai_writer_ajax_generate_content() {
             $product_keywords_str = isset($_POST['product_keywords']) ? sanitize_text_field(trim($_POST['product_keywords'])) : '';
             $product_site_name = isset($_POST['product_site_name']) ? sanitize_text_field(trim($_POST['product_site_name'])) : '';
             $product_identifier = isset($_POST['product_identifier']) ? sanitize_text_field(trim($_POST['product_identifier'])) : '';
-             if (empty($product_name) || empty($brand_name)) { $validation_error = __( 'Please provide product name and brand.', 'gemini-ai-writer' ); break; }
+             if (empty($product_name) || empty($brand_name)) { $validation_error = __( 'لطفاً نام محصول و نام برند را وارد کنید.', 'gemini-ai-writer' ); break; }
             $user_request_prompt_details = "Product Name: {$product_name}\nBrand: {$brand_name}";
             if (!empty($product_keywords_str)) { $user_request_prompt_details .= "\nProduct Keywords/Features: {$product_keywords_str}"; }
             if (!empty($product_site_name)) { $user_request_prompt_details .= "\nTarget Website Name (for context): {$product_site_name}"; }
-            $generated_post_title = __( 'AI Product Description Draft', 'gemini-ai-writer' ) . ' - ' . $product_name;
+            $generated_post_title = __( 'پیش‌نویس توضیحات محصول با هوش مصنوعی', 'gemini-ai-writer' ) . ' - ' . $product_name;
             $meta_data_to_save['_gemini_product_name'] = $product_name;
             $meta_data_to_save['_gemini_brand_name'] = $brand_name;
             $meta_data_to_save['_gemini_product_keywords'] = $product_keywords_str;
@@ -218,10 +218,10 @@ function gemini_ai_writer_ajax_generate_content() {
             $category_slug = isset($_POST['product_category_slug']) ? sanitize_title(trim($_POST['product_category_slug'])) : '';
             $category_parent = isset($_POST['product_category_parent']) ? intval($_POST['product_category_parent']) : 0;
             $existing_category = isset($_POST['existing_product_category']) ? intval($_POST['existing_product_category']) : 0;
-            if (empty($keywords_str)) { $validation_error = __( 'Please provide keywords for this content type.', 'gemini-ai-writer' ); break; }
+            if (empty($keywords_str)) { $validation_error = __( 'لطفاً برای این نوع محتوا کلمات کلیدی وارد کنید.', 'gemini-ai-writer' ); break; }
             $user_request_prompt_details = "Product Category Topic (based on keywords): {$keywords_str}";
             if (!empty($site_name)) { $user_request_prompt_details .= "\nTarget Website Name (for context): {$site_name}"; }
-            $generated_post_title = __( 'AI Product Category Draft', 'gemini-ai-writer' ) . ' - ' . $keywords_str;
+            $generated_post_title = __( 'پیش‌نویس دسته‌بندی محصول با هوش مصنوعی', 'gemini-ai-writer' ) . ' - ' . $keywords_str;
             $meta_data_to_save['_gemini_keywords'] = $keywords_str;
             $meta_data_to_save['_gemini_site_name'] = $site_name;
             $meta_data_to_save['_gemini_category_mode'] = $category_mode;
@@ -241,11 +241,11 @@ function gemini_ai_writer_ajax_generate_content() {
             $brand_slug = isset($_POST['brand_slug']) ? sanitize_title(trim($_POST['brand_slug'])) : '';
             $brand_parent = isset($_POST['brand_parent']) ? intval($_POST['brand_parent']) : 0;
             $existing_brand = isset($_POST['existing_brand']) ? intval($_POST['existing_brand']) : 0;
-            if (empty($brand_content_name)) { $validation_error = __( 'Please provide the brand name.', 'gemini-ai-writer' ); break; }
+            if (empty($brand_content_name)) { $validation_error = __( 'لطفاً نام برند را وارد کنید.', 'gemini-ai-writer' ); break; }
             $user_request_prompt_details = "Brand Name: {$brand_content_name}";
             if (!empty($brand_english_name)) { $user_request_prompt_details .= "\nBrand English Name: {$brand_english_name}"; }
             if (!empty($brand_site_name)) { $user_request_prompt_details .= "\nTarget Website Name (for context): {$brand_site_name}"; }
-            $generated_post_title = __( 'AI Brand Content Draft', 'gemini-ai-writer' ) . ' - ' . $brand_content_name;
+            $generated_post_title = __( 'پیش‌نویس محتوای برند با هوش مصنوعی', 'gemini-ai-writer' ) . ' - ' . $brand_content_name;
             $meta_data_to_save['_gemini_brand_content_name'] = $brand_content_name;
             $meta_data_to_save['_gemini_brand_english_name'] = $brand_english_name;
             $meta_data_to_save['_gemini_brand_site_name'] = $brand_site_name;
@@ -261,7 +261,7 @@ function gemini_ai_writer_ajax_generate_content() {
             $paragraph_type = isset($_POST['paragraph_type']) ? sanitize_text_field(trim($_POST['paragraph_type'])) : '';
             $paragraph_title = isset($_POST['paragraph_title']) ? sanitize_text_field(trim($_POST['paragraph_title'])) : '';
             $paragraph_keywords_str = isset($_POST['paragraph_keywords']) ? sanitize_text_field(trim($_POST['paragraph_keywords'])) : '';
-            if (empty($paragraph_title)) { $validation_error = __( 'Please provide the topic/title for the paragraph.', 'gemini-ai-writer' ); break; }
+            if (empty($paragraph_title)) { $validation_error = __( 'لطفاً موضوع یا عنوان پاراگراف را وارد کنید.', 'gemini-ai-writer' ); break; }
             $user_request_prompt_details = "Topic/Title for paragraph: {$paragraph_title}";
             if (!empty($paragraph_keywords_str)) { $user_request_prompt_details .= "\nKeywords: {$paragraph_keywords_str}"; }
             if (!empty($paragraph_type)) {
@@ -270,7 +270,7 @@ function gemini_ai_writer_ajax_generate_content() {
                  // Optionally refine the prompt goal if a specific type is given
                  $prompt_goal_for_user_request = sprintf(__( 'Generate a single text suitable for an %s HTML element based on the following details.', 'gemini-ai-writer' ), $paragraph_type);
             }
-            $generated_post_title = __( 'AI Paragraph Draft', 'gemini-ai-writer' ) . ' - ' . $paragraph_title;
+            $generated_post_title = __( 'پیش‌نویس پاراگراف با هوش مصنوعی', 'gemini-ai-writer' ) . ' - ' . $paragraph_title;
             $meta_data_to_save['_gemini_paragraph_title'] = $paragraph_title;
             $meta_data_to_save['_gemini_paragraph_keywords'] = $paragraph_keywords_str;
             break;
@@ -288,7 +288,7 @@ function gemini_ai_writer_ajax_generate_content() {
     $user_request_prompt = $prompt_goal_for_user_request . "\n\n" . "Details:\n" . $user_request_prompt_details;
 
     if (!empty($instructions)) {
-        $user_request_prompt .= "\n\n" . __( 'Additional User Instructions:', 'gemini-ai-writer' ) . "\n" . $instructions;
+        $user_request_prompt .= "\n\n" . __( 'دستورالعمل‌های تکمیلی کاربر:', 'gemini-ai-writer' ) . "\n" . $instructions;
         $meta_data_to_save['_gemini_prompt_instructions'] = sanitize_textarea_field($instructions);
     }
 
@@ -313,7 +313,7 @@ function gemini_ai_writer_ajax_generate_content() {
     $queue_id = gemini_ai_writer_enqueue_item( $queue_params );
 
     if ( is_wp_error( $queue_id ) || ! $queue_id ) {
-        $response['message'] = __( 'Failed to queue request.', 'gemini-ai-writer' );
+        $response['message'] = __( 'صف‌بندی درخواست انجام نشد.', 'gemini-ai-writer' );
     } else {
         if ( $process_immediately ) {
             $result = gemini_ai_writer_generate_content_from_queue( $queue_params );
@@ -668,7 +668,7 @@ function gemini_ai_writer_ajax_generate_product_content() {
     $post_id = wp_update_post( $post_update, true );
 
     if ( is_wp_error( $post_id ) ) {
-        $response['message'] = __( 'Error saving generated content: ', 'gemini-ai-writer' ) . $post_id->get_error_message();
+        $response['message'] = __( 'خطا در ذخیره محتوای تولید شده: ', 'gemini-ai-writer' ) . $post_id->get_error_message();
         wp_send_json( $response );
     }
 
