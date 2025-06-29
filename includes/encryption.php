@@ -16,7 +16,7 @@ function gemini_ai_writer_encrypt( $plain_text ) {
         if ( defined( 'GEMINI_AI_WRITER_DEBUG' ) && GEMINI_AI_WRITER_DEBUG ) {
             gemini_ai_writer_log_message( 'OpenSSL extension missing: cannot encrypt API key.' );
         }
-        if ( is_admin() && current_user_can( 'manage_options' ) ) {
+        if ( is_admin() && gemini_ai_writer_user_can() ) {
             add_action( 'admin_notices', function() {
                 echo '<div class="notice notice-error"><p>';
                 echo __( 'برای رمزنگاری کلید API نیاز به افزونه OpenSSL است.', 'gemini-ai-writer' );
@@ -37,7 +37,7 @@ function gemini_ai_writer_decrypt( $encrypted_text ) {
         if ( defined( 'GEMINI_AI_WRITER_DEBUG' ) && GEMINI_AI_WRITER_DEBUG ) {
             gemini_ai_writer_log_message( 'OpenSSL extension missing: cannot decrypt API key.' );
         }
-        if ( is_admin() && current_user_can( 'manage_options' ) ) {
+        if ( is_admin() && gemini_ai_writer_user_can() ) {
             add_action( 'admin_notices', function() {
                 echo '<div class="notice notice-error"><p>';
                 echo __( 'برای رمزنگاری کلید API نیاز به افزونه OpenSSL است.', 'gemini-ai-writer' );

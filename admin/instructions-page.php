@@ -23,7 +23,7 @@ function gemini_ai_writer_instruction_slugs() {
  * Render the instructions management page.
  */
 function gemini_ai_writer_render_instructions_page() {
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! gemini_ai_writer_user_can() ) {
         wp_die( __( 'You do not have permission to perform this action.', 'gemini-ai-writer' ) );
     }
 
