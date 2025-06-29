@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function gemini_ai_writer_render_logs_page() {
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! gemini_ai_writer_user_can() ) {
         wp_die( __( 'You do not have permission to perform this action.', 'gemini-ai-writer' ) );
     }
     echo '<div class="wrap">';

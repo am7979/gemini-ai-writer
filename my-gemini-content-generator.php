@@ -31,6 +31,7 @@ if ( ! defined( 'GEMINI_AI_WRITER_LOG_FILE' ) ) {
 
 require_once GEMINI_AI_WRITER_PATH . 'includes/encryption.php';
 require_once GEMINI_AI_WRITER_PATH . 'includes/logging.php';
+require_once GEMINI_AI_WRITER_PATH . 'includes/capabilities.php';
 
 // بارگذاری فایل‌های بخش مدیریت (Admin)
 if ( is_admin() ) {
@@ -63,6 +64,11 @@ function gemini_ai_writer_load_textdomain() {
 }
 add_action( 'plugins_loaded', 'gemini_ai_writer_load_textdomain' );
 
+// Ensure role capabilities are synced on each request.
+add_action( 'init', function() {
+    gemini_ai_writer_sync_role_caps( gemini_ai_writer_get_roles_with_cap() );
+} );
+
 
 // Flush rewrite rules on activation and deactivation.
 // این کار برای به‌روزرسانی قوانین URLها ضروری است، مخصوصا اگر CPT public داشتیم.
@@ -71,4 +77,5 @@ register_activation_hook( __FILE__, 'flush_rewrite_rules' );
 register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );
 register_activation_hook( __FILE__, 'gemini_ai_writer_schedule_queue_cron' );
 register_deactivation_hook( __FILE__, 'gemini_ai_writer_unschedule_queue_cron' );
+register_activation_hook( __FILE__, 'gemini_ai_writer_activate_capability' );
 ?>
