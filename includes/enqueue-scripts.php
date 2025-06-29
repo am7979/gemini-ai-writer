@@ -77,8 +77,8 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
         return;
     }
 
-    // برای نمایش ادیتور در صفحات تولید محتوا
-    if ( $is_generate_page ) {
+    // برای نمایش ادیتور در صفحات تولید محتوا (فقط زمانی که ویرایشگر کلاسیک فعال است)
+    if ( $is_generate_page && ( ! function_exists( 'use_block_editor_for_post_type' ) || ! use_block_editor_for_post_type( 'post' ) ) ) {
         wp_enqueue_editor();
     }
 
@@ -108,6 +108,7 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             'adminAjaxUrl'      => admin_url( 'admin-ajax.php' ),
             'debug'             => GEMINI_AI_WRITER_DEBUG,
             'loggingEnabled'    => GEMINI_AI_WRITER_DEBUG,
+            'isBlockEditor'     => function_exists( 'use_block_editor_for_post_type' ) && use_block_editor_for_post_type( 'post' ),
 
             // --- پیام‌های مربوط به کپی ---
             'copyText'          => __( 'کپی در کلیپ‌بورد', 'gemini-ai-writer' ),
