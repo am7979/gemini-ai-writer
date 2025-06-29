@@ -41,6 +41,11 @@ function gemini_ai_writer_render_instructions_page() {
 
     echo '<div class="wrap">';
     echo '<h1>' . esc_html__( 'دستورالعمل‌ها', 'gemini-ai-writer' ) . '</h1>';
+    echo '<p class="description">' .
+        __( 'برای مشاهده راهنمای نوشتن دستورالعمل (پرامپ) میتوانید از این لینک استفاده کنید:', 'gemini-ai-writer' ) .
+        ' <a href="https://ai.google.dev/gemini-api/docs/prompting-strategies?hl=fa" target="_blank">' .
+        __( 'مشاهده راهنما', 'gemini-ai-writer' ) .
+        '</a></p>';
 
     echo '<h2 class="nav-tab-wrapper">';
     foreach ( $tabs as $slug => $label ) {
@@ -62,20 +67,22 @@ function gemini_ai_writer_render_instructions_page() {
         }
 
         echo '<div id="gemini-instruction-panel-' . esc_attr( $slug ) . '" class="' . esc_attr( $panel_class ) . '">';
-        echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+        echo '<textarea form="gemini-save-form-' . esc_attr( $slug ) . '" name="instruction_text" rows="20" style="width:100%;max-width:800px;">' . esc_textarea( $instruction ) . '</textarea>';
+        echo '<div class="gemini-instruction-actions">';
+        echo '<form id="gemini-save-form-' . esc_attr( $slug ) . '" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
         wp_nonce_field( 'gemini_save_instructions', 'gemini_save_instructions_nonce' );
         echo '<input type="hidden" name="action" value="gemini_save_instructions" />';
         echo '<input type="hidden" name="instruction_slug" value="' . esc_attr( $slug ) . '" />';
-        echo '<textarea name="instruction_text" rows="20" style="width:100%;max-width:800px;">' . esc_textarea( $instruction ) . '</textarea>';
-        echo '<p><input type="submit" class="button button-primary" value="' . esc_attr__( 'ذخیره', 'gemini-ai-writer' ) . '" /></p>';
+        echo '<input type="submit" class="button button-primary" value="' . esc_attr__( 'ذخیره', 'gemini-ai-writer' ) . '" />';
         echo '</form>';
 
-        echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin-top:5px;">';
+        echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
         wp_nonce_field( 'gemini_reset_instruction', 'gemini_reset_instruction_nonce' );
         echo '<input type="hidden" name="action" value="gemini_reset_instruction" />';
         echo '<input type="hidden" name="instruction_slug" value="' . esc_attr( $slug ) . '" />';
         echo '<input type="submit" class="button" value="' . esc_attr__( 'بازنشانی به پیش‌فرض', 'gemini-ai-writer' ) . '" />';
         echo '</form>';
+        echo '</div>';
         echo '</div>';
     }
 
