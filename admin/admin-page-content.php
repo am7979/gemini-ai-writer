@@ -303,6 +303,7 @@ function gemini_ai_writer_render_settings_page() {
             wp_nonce_field( 'gemini_generate_action', 'gemini_generate_nonce' );
 
             $page_slug      = isset( $_GET['page'] ) ? sanitize_key( $_GET['page'] ) : '';
+            $default_type   = isset( $_GET['content_type'] ) ? sanitize_key( $_GET['content_type'] ) : '';
             $allowed_types  = [ 'blog-post', 'blog-category', 'product', 'product-category', 'brand-content', 'single-paragraph' ];
             if ( 'gemini-ai-writer-generate' === $page_slug ) {
                 $allowed_types = [ 'blog-post', 'blog-category', 'single-paragraph' ];
@@ -324,22 +325,22 @@ function gemini_ai_writer_render_settings_page() {
                             <select name="gemini_content_type" id="gemini_content_type" required>
                                 <option value=""><?php _e( 'انتخاب کنید...', 'gemini-ai-writer' ); ?></option>
                                 <?php if ( in_array( 'blog-post', $allowed_types, true ) ) : ?>
-                                    <option value="blog-post"><?php _e( 'مقاله وبلاگ', 'gemini-ai-writer' ); ?></option>
+                                    <option value="blog-post" <?php selected( $default_type, 'blog-post' ); ?>><?php _e( 'مقاله وبلاگ', 'gemini-ai-writer' ); ?></option>
                                 <?php endif; ?>
                                 <?php if ( in_array( 'blog-category', $allowed_types, true ) ) : ?>
-                                    <option value="blog-category"><?php _e( 'دسته بندی بلاگ', 'gemini-ai-writer' ); ?></option>
+                                    <option value="blog-category" <?php selected( $default_type, 'blog-category' ); ?>><?php _e( 'دسته بندی بلاگ', 'gemini-ai-writer' ); ?></option>
                                 <?php endif; ?>
                                 <?php if ( in_array( 'product', $allowed_types, true ) ) : ?>
-                                    <option value="product"><?php _e( 'محصول', 'gemini-ai-writer' ); ?></option>
+                                    <option value="product" <?php selected( $default_type, 'product' ); ?>><?php _e( 'محصول', 'gemini-ai-writer' ); ?></option>
                                 <?php endif; ?>
                                 <?php if ( in_array( 'product-category', $allowed_types, true ) ) : ?>
-                                    <option value="product-category"><?php _e( 'دسته بندی محصول', 'gemini-ai-writer' ); ?></option>
+                                    <option value="product-category" <?php selected( $default_type, 'product-category' ); ?>><?php _e( 'دسته بندی محصول', 'gemini-ai-writer' ); ?></option>
                                 <?php endif; ?>
                                 <?php if ( in_array( 'brand-content', $allowed_types, true ) ) : ?>
-                                    <option value="brand-content"><?php _e( 'محتوای برند', 'gemini-ai-writer' ); ?></option>
+                                    <option value="brand-content" <?php selected( $default_type, 'brand-content' ); ?>><?php _e( 'محتوای برند', 'gemini-ai-writer' ); ?></option>
                                 <?php endif; ?>
                                 <?php if ( in_array( 'single-paragraph', $allowed_types, true ) ) : ?>
-                                    <option value="single-paragraph"><?php _e( 'تک پاراگراف', 'gemini-ai-writer' ); ?></option>
+                                    <option value="single-paragraph" <?php selected( $default_type, 'single-paragraph' ); ?>><?php _e( 'تک پاراگراف', 'gemini-ai-writer' ); ?></option>
                                 <?php endif; ?>
                             </select>
                             <p id="woocommerce-status" style="display:none;color:<?php echo $woocommerce_active ? 'green' : 'red'; ?>;font-size:smaller;">
