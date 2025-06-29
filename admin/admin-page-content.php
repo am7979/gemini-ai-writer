@@ -7,8 +7,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * نمایش محتوای صفحه تنظیمات (فرم تولید محتوا) افزونه Gemini AI Writer
  */
 function gemini_ai_writer_render_settings_page() {
-    // بررسی سطح دسترسی کاربر. فقط کاربرانی با دسترسی 'manage_options' می‌توانند این صفحه را ببینند.
-    if ( ! current_user_can( 'manage_options' ) ) {
+    // بررسی سطح دسترسی کاربر. فقط کاربران مجاز می‌توانند این صفحه را ببینند.
+    if ( ! gemini_ai_writer_user_can() ) {
         // اگر کاربر دسترسی لازم را ندارد، یک پیام خطا نمایش داده و اجرای کد متوقف می‌شود.
         wp_die( __( 'شما دسترسی لازم برای مشاهده این صفحه را ندارید.', 'gemini-ai-writer' ) );
     }
@@ -95,6 +95,21 @@ function gemini_ai_writer_render_settings_page() {
                             <?php $logs_enabled = get_option( 'gemini_ai_writer_enable_logs', false ); ?>
                             <input type="checkbox" id="gemini_enable_logs_setting" name="gemini_enable_logs_setting" value="1" <?php checked( $logs_enabled, true ); ?> />
                             <p class="description"><?php _e( 'در حالت دیباگ، رویدادها در فایل لاگ ذخیره می‌شوند.', 'gemini-ai-writer' ); ?></p>
+                        </td>
+                    </tr>
+                    <tr valign="top">
+                        <th scope="row">
+                            <label><?php _e( 'سطوح دسترسی مجاز', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <?php
+                            global $wp_roles;
+                            $all_roles      = $wp_roles->role_names;
+                            $selected_roles = (array) get_option( 'gemini_ai_writer_roles', [ 'administrator' ] );
+                            foreach ( $all_roles as $slug => $name ) {
+                                echo '<label><input type="checkbox" name="gemini_roles[]" value="' . esc_attr( $slug ) . '" ' . checked( in_array( $slug, $selected_roles, true ), true, false ) . ' /> ' . esc_html( translate_user_role( $name ) ) . '</label><br />';
+                            }
+                            ?>
                         </td>
                     </tr>
                     <!-- فیلد انتخاب ارائه‌دهنده هوش مصنوعی -->

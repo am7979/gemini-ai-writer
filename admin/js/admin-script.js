@@ -140,6 +140,7 @@
         var $maxTokInput = $('#gemini_max_tokens_setting');
         var $saveSettingsButton = $('#gemini-save-settings-btn');
         var $saveSettingsStatus = $('#gemini-save-settings-status');
+        var $roleCheckboxes = $('input[name="gemini_roles[]"]');
 
         // --- منطق نمایش/پنهان کردن مدل بر اساس ارائه‌دهنده ---
         var $aiProviderDropdown = $('#gemini_ai_provider_setting');
@@ -203,7 +204,8 @@
                     temperature: $tempInput.val(),
                     top_k: $topKInput.val(),
                     top_p: $topPInput.val(),
-                    max_tokens: $maxTokInput.val()
+                    max_tokens: $maxTokInput.val(),
+                    roles: $roleCheckboxes.filter(':checked').map(function(){ return $(this).val(); }).get()
                 };
                 $saveSettingsStatus.text(geminiAiWriterAdmin.savingText || 'در حال ذخیره...').css('color', 'blue');
                 $saveSettingsButton.prop('disabled', true);

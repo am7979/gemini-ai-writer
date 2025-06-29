@@ -9,8 +9,8 @@ if ( ! class_exists( 'Parsedown' ) ) {
     if ( file_exists( $parsedown_path ) ) {
         require_once $parsedown_path;
     } else {
-         if ( is_admin() && current_user_can( 'manage_options' ) ) {
-             add_action( 'admin_notices', function() {
+        if ( is_admin() && gemini_ai_writer_user_can() ) {
+            add_action( 'admin_notices', function() {
                  echo '<div class="notice notice-error"><p>';
                  echo __( 'Error: Parsedown library not found. Markdown to HTML conversion will be skipped.', 'gemini-ai-writer' );
                  echo '</p></div>';
@@ -61,7 +61,7 @@ function gemini_ai_writer_ajax_generate_content() {
         $response['message'] = __( 'خطای امنیتی! Nonce نامعتبر است.', 'gemini-ai-writer' );
         wp_send_json( $response );
     }
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! gemini_ai_writer_user_can() ) {
         $response['message'] = __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' );
         wp_send_json( $response );
     }
@@ -82,7 +82,7 @@ function gemini_ai_writer_ajax_generate_content() {
 
     if ( ! in_array( $google_model, $supported_models, true ) ) {
         $google_model = 'gemini-2.5-flash';
-        if ( is_admin() && current_user_can( 'manage_options' ) ) {
+        if ( is_admin() && gemini_ai_writer_user_can() ) {
             add_action( 'admin_notices', function() {
                 echo '<div class="notice notice-warning"><p>';
                 echo __( 'Unsupported model selected. Defaulting to Gemini 2.5 Flash.', 'gemini-ai-writer' );
@@ -330,7 +330,7 @@ function gemini_ai_writer_ajax_save_internet_setting() {
         wp_send_json( $response );
     }
 
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! gemini_ai_writer_user_can() ) {
         $response['data'] = __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' );
         wp_send_json( $response );
     }
@@ -368,7 +368,7 @@ function gemini_ai_writer_ajax_save_generation_config() {
         wp_send_json( $response );
     }
 
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! gemini_ai_writer_user_can() ) {
         $response['data'] = __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' );
         wp_send_json( $response );
     }
@@ -410,7 +410,7 @@ function gemini_ai_writer_ajax_save_all_settings() {
         wp_send_json( $response );
     }
 
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! gemini_ai_writer_user_can() ) {
         $response['data'] = __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' );
         wp_send_json( $response );
     }
@@ -424,6 +424,7 @@ function gemini_ai_writer_ajax_save_all_settings() {
     $top_p         = isset( $_POST['top_p'] ) ? floatval( $_POST['top_p'] ) : get_option( 'gemini_ai_writer_top_p', 0.95 );
     $max_tokens_raw = isset( $_POST['max_tokens'] ) ? sanitize_text_field( $_POST['max_tokens'] ) : get_option( 'gemini_ai_writer_max_output_tokens', '8192' );
     $max_tokens    = ( 'dynamic' === $max_tokens_raw ) ? 'dynamic' : intval( $max_tokens_raw );
+    $roles         = isset( $_POST['roles'] ) ? array_map( 'sanitize_key', (array) $_POST['roles'] ) : get_option( 'gemini_ai_writer_roles', [ 'administrator' ] );
 
     $supported_models = [ 'gemini-2.0-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-flash' ];
     if ( ! in_array( $google_model, $supported_models, true ) ) {
@@ -441,6 +442,8 @@ function gemini_ai_writer_ajax_save_all_settings() {
     update_option( 'gemini_ai_writer_top_k', $top_k );
     update_option( 'gemini_ai_writer_top_p', $top_p );
     update_option( 'gemini_ai_writer_max_output_tokens', $max_tokens );
+    update_option( 'gemini_ai_writer_roles', $roles );
+    gemini_ai_writer_sync_roles( $roles );
 
     $response['success'] = true;
     $response['data']    = __( 'تنظیمات ذخیره شد.', 'gemini-ai-writer' );
@@ -459,7 +462,7 @@ function gemini_ai_writer_ajax_save_api_key() {
          $response['data'] = __( 'خطای امنیتی! Nonce نامعتبر است.', 'gemini-ai-writer' );
          wp_send_json( $response );
      }
-     if ( ! current_user_can( 'manage_options' ) ) {
+     if ( ! gemini_ai_writer_user_can() ) {
          $response['data'] = __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' );
          wp_send_json( $response );
      }
@@ -490,7 +493,7 @@ function gemini_ai_writer_ajax_test_api_key() {
         $response['data'] = __( 'خطای امنیتی! Nonce نامعتبر است.', 'gemini-ai-writer' );
         wp_send_json( $response );
     }
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! gemini_ai_writer_user_can() ) {
         $response['data'] = __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' );
         wp_send_json( $response );
     }
@@ -528,7 +531,7 @@ function gemini_ai_writer_ajax_generate_product_content() {
         wp_send_json( $response );
     }
 
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! gemini_ai_writer_user_can() ) {
         $response['message'] = __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' );
         wp_send_json( $response );
     }
@@ -675,7 +678,7 @@ add_action( 'wp_ajax_gemini_generate_product_content', 'gemini_ai_writer_ajax_ge
  * Save instruction text for a given slug.
  */
 function gemini_ai_writer_save_instructions() {
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! gemini_ai_writer_user_can() ) {
         wp_die( __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' ) );
     }
 
@@ -716,7 +719,7 @@ function gemini_ai_writer_ajax_fetch_instruction() {
         wp_send_json( $response );
     }
 
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! gemini_ai_writer_user_can() ) {
         $response['message'] = __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' );
         wp_send_json( $response );
     }

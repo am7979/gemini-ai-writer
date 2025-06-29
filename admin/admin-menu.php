@@ -12,7 +12,7 @@ function gemini_ai_writer_add_menus() {
     add_menu_page(
         __( 'تولید محتوای جدید با Gemini', 'gemini-ai-writer' ),
         __( 'محتواکاو', 'gemini-ai-writer' ),
-        'manage_options',
+        GEMINI_AI_WRITER_CAPABILITY,
         'gemini-ai-writer',
         'gemini_ai_writer_render_settings_page',
         'dashicons-edit',
@@ -24,7 +24,7 @@ function gemini_ai_writer_add_menus() {
         'gemini-ai-writer',
         __( 'تنظیمات', 'gemini-ai-writer' ),
         __( 'تنظیمات', 'gemini-ai-writer' ),
-        'manage_options',
+        GEMINI_AI_WRITER_CAPABILITY,
         'gemini-ai-writer',
         'gemini_ai_writer_render_settings_page'
     );
@@ -34,7 +34,7 @@ function gemini_ai_writer_add_menus() {
         'gemini-ai-writer',
         __( 'صف تولید', 'gemini-ai-writer' ),
         __( 'صف تولید', 'gemini-ai-writer' ),
-        'manage_options',
+        GEMINI_AI_WRITER_CAPABILITY,
         'gemini-ai-writer-queue',
         'gemini_ai_writer_render_queue_page'
     );
@@ -44,7 +44,7 @@ function gemini_ai_writer_add_menus() {
         'gemini-ai-writer',
         __( 'دستورالعمل‌ها', 'gemini-ai-writer' ),
         __( 'دستورالعمل‌ها', 'gemini-ai-writer' ),
-        'manage_options',
+        GEMINI_AI_WRITER_CAPABILITY,
         'gemini-ai-writer-instructions',
         'gemini_ai_writer_render_instructions_page'
     );
@@ -54,7 +54,7 @@ function gemini_ai_writer_add_menus() {
         'gemini-ai-writer',
         __( 'لاگ‌ها', 'gemini-ai-writer' ),
         __( 'لاگ‌ها', 'gemini-ai-writer' ),
-        'manage_options',
+        GEMINI_AI_WRITER_CAPABILITY,
         'gemini-ai-writer-logs',
         'gemini_ai_writer_render_logs_page'
     );
@@ -64,7 +64,7 @@ function gemini_ai_writer_add_menus() {
         'edit.php',
         __( 'تولید محتوای جدید با Gemini', 'gemini-ai-writer' ),
         __( 'محتوای جدید با AI', 'gemini-ai-writer' ),
-        'manage_options',
+        GEMINI_AI_WRITER_CAPABILITY,
         'gemini-ai-writer-generate',
         'gemini_ai_writer_render_settings_page'
     );
@@ -74,7 +74,7 @@ function gemini_ai_writer_add_menus() {
         'edit.php',
         __( 'همه تولیدات Gemini', 'gemini-ai-writer' ),
         __( 'همه تولیدات AI', 'gemini-ai-writer' ),
-        'manage_options',
+        GEMINI_AI_WRITER_CAPABILITY,
         'edit.php?post_type=post&meta_key=_generated_by_gemini&meta_compare=EXISTS&gemini_generated_filter=generated'
     );
 
@@ -84,7 +84,7 @@ function gemini_ai_writer_add_menus() {
             'edit.php?post_type=product',
             __( 'تولید محتوای جدید با Gemini', 'gemini-ai-writer' ),
             __( 'محتوای جدید با AI', 'gemini-ai-writer' ),
-            'manage_options',
+            GEMINI_AI_WRITER_CAPABILITY,
             'gemini-ai-writer-product',
             'gemini_ai_writer_render_settings_page'
         );

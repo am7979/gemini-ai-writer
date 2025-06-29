@@ -242,7 +242,7 @@ class Gemini_AI_Writer_Queue_Table extends WP_List_Table {
 }
 
 function gemini_ai_writer_render_queue_page() {
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! gemini_ai_writer_user_can() ) {
         wp_die( __( 'شما دسترسی لازم برای مشاهده این صفحه را ندارید.', 'gemini-ai-writer' ) );
     }
 
@@ -351,7 +351,7 @@ function gemini_ai_writer_render_queue_page() {
 }
 
 function gemini_ai_writer_ajax_process_queue_item() {
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! gemini_ai_writer_user_can() ) {
         wp_send_json_error( __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' ) );
     }
     $nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
@@ -384,7 +384,7 @@ function gemini_ai_writer_ajax_process_queue_item() {
 add_action( 'wp_ajax_gemini_process_queue_item', 'gemini_ai_writer_ajax_process_queue_item' );
 
 function gemini_ai_writer_ajax_delete_queue_item() {
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! gemini_ai_writer_user_can() ) {
         wp_send_json_error( __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' ) );
     }
     $nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
@@ -414,7 +414,7 @@ function gemini_ai_writer_ajax_delete_queue_item() {
 add_action( 'wp_ajax_gemini_delete_queue_item', 'gemini_ai_writer_ajax_delete_queue_item' );
 
 function gemini_get_queue_item_details() {
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! gemini_ai_writer_user_can() ) {
         wp_send_json_error( __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' ) );
     }
     $nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
@@ -458,7 +458,7 @@ function gemini_get_queue_item_details() {
 add_action( 'wp_ajax_gemini_get_queue_item_details', 'gemini_get_queue_item_details' );
 
 function gemini_get_queue_item_result() {
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! gemini_ai_writer_user_can() ) {
         wp_send_json_error( __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' ) );
     }
     $nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
@@ -488,7 +488,7 @@ function gemini_get_queue_item_result() {
 add_action( 'wp_ajax_gemini_get_queue_item_result', 'gemini_get_queue_item_result' );
 
 function gemini_ai_writer_ajax_start_queue() {
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! gemini_ai_writer_user_can() ) {
         wp_send_json_error( __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' ) );
     }
 

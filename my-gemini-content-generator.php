@@ -31,6 +31,7 @@ if ( ! defined( 'GEMINI_AI_WRITER_LOG_FILE' ) ) {
 
 require_once GEMINI_AI_WRITER_PATH . 'includes/encryption.php';
 require_once GEMINI_AI_WRITER_PATH . 'includes/logging.php';
+require_once GEMINI_AI_WRITER_PATH . 'includes/capabilities.php';
 
 // بارگذاری فایل‌های بخش مدیریت (Admin)
 if ( is_admin() ) {
@@ -71,4 +72,17 @@ register_activation_hook( __FILE__, 'flush_rewrite_rules' );
 register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );
 register_activation_hook( __FILE__, 'gemini_ai_writer_schedule_queue_cron' );
 register_deactivation_hook( __FILE__, 'gemini_ai_writer_unschedule_queue_cron' );
+register_activation_hook( __FILE__, 'gemini_ai_writer_activate_plugin' );
+
+/**
+ * Add default capability to administrator and saved roles on activation.
+ */
+function gemini_ai_writer_activate_plugin() {
+    $roles = get_option( 'gemini_ai_writer_roles', [ 'administrator' ] );
+    if ( empty( $roles ) || ! is_array( $roles ) ) {
+        $roles = [ 'administrator' ];
+    }
+    update_option( 'gemini_ai_writer_roles', $roles );
+    gemini_ai_writer_sync_roles( $roles );
+}
 ?>
