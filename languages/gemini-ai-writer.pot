@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-06-29 17:09+0000\n"
+"POT-Creation-Date: 2025-06-29 21:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,9 +17,294 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: admin/meta-boxes.php:23 admin/meta-boxes.php:43 admin/meta-boxes.php:55
-#: admin/meta-boxes.php:77
-msgid "تولید محتوا با AI"
+#: admin/handle-form.php:15
+msgid ""
+"Error: Parsedown library not found. Markdown to HTML conversion will be "
+"skipped."
+msgstr ""
+
+#: admin/handle-form.php:69
+msgid "خطای ناشناخته هنگام پردازش."
+msgstr ""
+
+#: admin/handle-form.php:74 admin/handle-form.php:342 admin/handle-form.php:380
+#: admin/handle-form.php:428 admin/handle-form.php:476
+#: admin/handle-form.php:507 admin/handle-form.php:544
+#: admin/handle-form.php:733
+msgid "خطای امنیتی! Nonce نامعتبر است."
+msgstr ""
+
+#: admin/handle-form.php:78 admin/handle-form.php:347 admin/handle-form.php:385
+#: admin/handle-form.php:433 admin/handle-form.php:480
+#: admin/handle-form.php:511 admin/handle-form.php:549
+#: admin/handle-form.php:696 admin/handle-form.php:738
+#: admin/handle-form.php:765 admin/instructions-page.php:27
+#: admin/queue-page.php:355 admin/queue-page.php:388 admin/queue-page.php:418
+#: admin/queue-page.php:462 admin/queue-page.php:492 admin/logs-page.php:8
+#: admin/logs-page.php:49 admin/logs-page.php:70
+msgid "شما اجازه انجام این عملیات را ندارید."
+msgstr ""
+
+#: admin/handle-form.php:101
+msgid "مدل انتخابی پشتیبانی نمی‌شود. Gemini 2.5 Flash به طور پیش‌فرض انتخاب شد."
+msgstr ""
+
+#: admin/handle-form.php:114 admin/handle-form.php:575
+msgid "لطفاً ابتدا کلید API خود را ذخیره کنید."
+msgstr ""
+
+#: admin/handle-form.php:118
+msgid "لطفاً یک نوع محتوا انتخاب کنید."
+msgstr ""
+
+#: admin/handle-form.php:123
+msgid "ارائه‌دهنده هوش مصنوعی نامعتبر است."
+msgstr ""
+
+#: admin/handle-form.php:139
+#, php-format
+msgid ""
+"دستورالعمل سیستم برای نوع محتوای \"%s\" یافت نشد یا خالی است. لطفاً فایل‌های "
+"دستور را بررسی کنید."
+msgstr ""
+
+#: admin/handle-form.php:147
+msgid "Generate a complete blog post based on the following details."
+msgstr ""
+
+#: admin/handle-form.php:154 admin/handle-form.php:178
+#: admin/handle-form.php:221
+msgid "لطفاً برای این نوع محتوا کلمات کلیدی وارد کنید."
+msgstr ""
+
+#: admin/handle-form.php:160
+msgid "پیش‌نویس مقاله بلاگ با هوش مصنوعی"
+msgstr ""
+
+#: admin/handle-form.php:168
+msgid ""
+"Generate a complete description for a blog category based on the following "
+"details."
+msgstr ""
+
+#: admin/handle-form.php:181
+msgid "پیش‌نویس دسته‌بندی بلاگ با هوش مصنوعی"
+msgstr ""
+
+#: admin/handle-form.php:192 admin/handle-form.php:622
+msgid ""
+"Generate a complete and compelling product description based on the "
+"following details."
+msgstr ""
+
+#: admin/handle-form.php:199
+msgid "لطفاً نام محصول و نام برند را وارد کنید."
+msgstr ""
+
+#: admin/handle-form.php:203
+msgid "پیش‌نویس توضیحات محصول با هوش مصنوعی"
+msgstr ""
+
+#: admin/handle-form.php:212
+msgid ""
+"Generate a complete description for a product category based on the "
+"following details."
+msgstr ""
+
+#: admin/handle-form.php:224
+msgid "پیش‌نویس دسته‌بندی محصول با هوش مصنوعی"
+msgstr ""
+
+#: admin/handle-form.php:235
+msgid ""
+"Generate complete content about the brand based on the following details."
+msgstr ""
+
+#: admin/handle-form.php:244
+msgid "لطفاً نام برند را وارد کنید."
+msgstr ""
+
+#: admin/handle-form.php:248
+msgid "پیش‌نویس محتوای برند با هوش مصنوعی"
+msgstr ""
+
+#: admin/handle-form.php:259
+msgid ""
+"Generate a concise single paragraph, or when a heading type is specified, "
+"produce that heading followed by a paragraph based on the following details."
+msgstr ""
+
+#: admin/handle-form.php:264
+msgid "لطفاً موضوع یا عنوان پاراگراف را وارد کنید."
+msgstr ""
+
+#: admin/handle-form.php:271
+#, php-format
+msgid ""
+"Generate a single text suitable for an %s HTML element based on the "
+"following details."
+msgstr ""
+
+#: admin/handle-form.php:273
+msgid "پیش‌نویس پاراگراف با هوش مصنوعی"
+msgstr ""
+
+#: admin/handle-form.php:279
+msgid "نوع محتوای انتخاب‌شده نامعتبر است."
+msgstr ""
+
+#: admin/handle-form.php:291
+msgid "دستورالعمل‌های تکمیلی کاربر:"
+msgstr ""
+
+#: admin/handle-form.php:316
+msgid "صف‌بندی درخواست انجام نشد."
+msgstr ""
+
+#: admin/handle-form.php:326
+msgid "درخواست در صف قرار گرفت."
+msgstr ""
+
+#: admin/handle-form.php:338 admin/handle-form.php:376
+#: admin/handle-form.php:424 admin/handle-form.php:473
+#: admin/handle-form.php:503 admin/handle-form.php:539
+#: admin/handle-form.php:729
+msgid "خطای ناشناخته."
+msgstr ""
+
+#: admin/handle-form.php:355
+msgid "مقدار استفاده از اینترنت نامعتبر است."
+msgstr ""
+
+#: admin/handle-form.php:363 admin/handle-form.php:414
+msgid "ذخیره شد."
+msgstr ""
+
+#: admin/handle-form.php:365
+msgid ""
+"تنظیمات استفاده از اینترنت ذخیره نشد (ممکن است مقدار همان باشد یا خطای "
+"پایگاه داده رخ داده باشد)."
+msgstr ""
+
+#: admin/handle-form.php:463 includes/enqueue-scripts.php:172
+msgid "تنظیمات ذخیره شد."
+msgstr ""
+
+#: admin/handle-form.php:485 admin/handle-form.php:517
+#: includes/enqueue-scripts.php:156
+msgid "کلید API نمی‌تواند خالی باشد."
+msgstr ""
+
+#: admin/handle-form.php:492 includes/enqueue-scripts.php:154
+msgid "کلید API ذخیره شد."
+msgstr ""
+
+#: admin/handle-form.php:494
+msgid ""
+"کلید API ذخیره نشد (ممکن است مقدار تکراری باشد یا خطای پایگاه داده رخ داده "
+"باشد)."
+msgstr ""
+
+#: admin/handle-form.php:528 includes/enqueue-scripts.php:159
+msgid "کلید معتبر است."
+msgstr ""
+
+#: admin/handle-form.php:554
+msgid "برای این عملیات نیاز به ووکامرس است."
+msgstr ""
+
+#: admin/handle-form.php:562
+msgid "شناسه محصول نامعتبر است."
+msgstr ""
+
+#: admin/handle-form.php:568
+msgid "محصول پیدا نشد."
+msgstr ""
+
+#: admin/handle-form.php:614
+msgid "دستورالعمل محصول موجود نیست یا خالی است."
+msgstr ""
+
+#: admin/handle-form.php:619
+msgid ""
+"Rewrite the following product description based on the provided details."
+msgstr ""
+
+#: admin/handle-form.php:658
+msgid ""
+"Warning: Parsedown library not found. Markdown to HTML conversion skipped."
+msgstr ""
+
+#: admin/handle-form.php:671 includes/queue-handler.php:455
+#: includes/queue-handler.php:482
+msgid "خطا در ذخیره محتوای تولید شده: "
+msgstr ""
+
+#: admin/handle-form.php:684 includes/queue-handler.php:495
+msgid "Content generated and saved successfully."
+msgstr ""
+
+#: admin/handle-form.php:744
+msgid "نامک دستورالعمل نامعتبر است."
+msgstr ""
+
+#: admin/handle-form.php:750
+msgid "دستورالعمل پیدا نشد."
+msgstr ""
+
+#: admin/instructions-page.php:13
+msgid "مقاله بلاگ"
+msgstr ""
+
+#: admin/instructions-page.php:14 admin/admin-page-content.php:331
+msgid "دسته بندی بلاگ"
+msgstr ""
+
+#: admin/instructions-page.php:15 admin/admin-page-content.php:334
+msgid "محصول"
+msgstr ""
+
+#: admin/instructions-page.php:16 admin/admin-page-content.php:337
+msgid "دسته بندی محصول"
+msgstr ""
+
+#: admin/instructions-page.php:17 admin/admin-page-content.php:340
+msgid "محتوای برند"
+msgstr ""
+
+#: admin/instructions-page.php:18 admin/admin-page-content.php:343
+msgid "تک پاراگراف"
+msgstr ""
+
+#: admin/instructions-page.php:37
+msgid "دستور ذخیره شد."
+msgstr ""
+
+#: admin/instructions-page.php:39
+msgid "دستور به پیش‌فرض بازنشانی شد."
+msgstr ""
+
+#: admin/instructions-page.php:43 admin/admin-menu.php:45
+#: admin/admin-menu.php:46
+msgid "دستورالعمل‌ها"
+msgstr ""
+
+#: admin/instructions-page.php:45
+msgid ""
+"برای مشاهده راهنمای نوشتن دستورالعمل (پرامپ) میتوانید از این لینک استفاده "
+"کنید:"
+msgstr ""
+
+#: admin/instructions-page.php:47
+msgid "مشاهده راهنما"
+msgstr ""
+
+#: admin/instructions-page.php:76
+msgid "ذخیره"
+msgstr ""
+
+#: admin/instructions-page.php:83
+msgid "بازنشانی به پیش‌فرض"
 msgstr ""
 
 #: admin/queue-page.php:37 admin/queue-page.php:96 admin/queue-page.php:288
@@ -78,12 +363,12 @@ msgid "شما دسترسی لازم برای مشاهده این صفحه را �
 msgstr ""
 
 #: admin/queue-page.php:256 admin/queue-page.php:273 admin/queue-page.php:411
-#: includes/enqueue-scripts.php:218
+#: includes/enqueue-scripts.php:233
 msgid "آیتم به زباله‌دان منتقل شد."
 msgstr ""
 
 #: admin/queue-page.php:262 admin/queue-page.php:379
-#: includes/enqueue-scripts.php:217
+#: includes/enqueue-scripts.php:232
 msgid "آیتم پردازش شد."
 msgstr ""
 
@@ -92,12 +377,12 @@ msgid "پردازش ناموفق بود یا به تعویق افتاد."
 msgstr ""
 
 #: admin/queue-page.php:278 admin/queue-page.php:405
-#: includes/enqueue-scripts.php:219
+#: includes/enqueue-scripts.php:234
 msgid "آیتم بازیابی شد."
 msgstr ""
 
 #: admin/queue-page.php:283 admin/queue-page.php:408
-#: includes/enqueue-scripts.php:220
+#: includes/enqueue-scripts.php:235
 msgid "آیتم به طور کامل حذف شد."
 msgstr ""
 
@@ -123,17 +408,6 @@ msgstr ""
 
 #: admin/queue-page.php:336
 msgid "مصرف API امروز"
-msgstr ""
-
-#: admin/queue-page.php:355 admin/queue-page.php:388 admin/queue-page.php:418
-#: admin/queue-page.php:462 admin/queue-page.php:492 admin/logs-page.php:8
-#: admin/logs-page.php:49 admin/logs-page.php:70 admin/instructions-page.php:27
-#: admin/handle-form.php:78 admin/handle-form.php:347 admin/handle-form.php:385
-#: admin/handle-form.php:433 admin/handle-form.php:480
-#: admin/handle-form.php:511 admin/handle-form.php:549
-#: admin/handle-form.php:696 admin/handle-form.php:738
-#: admin/handle-form.php:765
-msgid "شما اجازه انجام این عملیات را ندارید."
 msgstr ""
 
 #: admin/queue-page.php:359 admin/queue-page.php:392 admin/queue-page.php:422
@@ -167,7 +441,7 @@ msgid "استفاده از اینترنت"
 msgstr ""
 
 #: admin/queue-page.php:444 admin/admin-page-content.php:54
-#: admin/admin-page-content.php:178 includes/enqueue-scripts.php:185
+#: admin/admin-page-content.php:178 includes/enqueue-scripts.php:198
 msgid "مدل گوگل"
 msgstr ""
 
@@ -183,40 +457,12 @@ msgstr ""
 msgid "ویرایش محتوا"
 msgstr ""
 
-#: admin/queue-page.php:518 includes/enqueue-scripts.php:223
+#: admin/queue-page.php:518 includes/enqueue-scripts.php:238
 msgid "صف شروع شد. به دلیل محدودیت نرخ، پردازش متوقف شد."
 msgstr ""
 
-#: admin/queue-page.php:521 includes/enqueue-scripts.php:222
+#: admin/queue-page.php:521 includes/enqueue-scripts.php:237
 msgid "صف شروع شد."
-msgstr ""
-
-#: admin/logs-page.php:12
-msgid "لاگ‌های محتواکاو"
-msgstr ""
-
-#: admin/logs-page.php:15
-msgid "لاگ حذف شد."
-msgstr ""
-
-#: admin/logs-page.php:19
-msgid "حالت دیباگ فعال نیست."
-msgstr ""
-
-#: admin/logs-page.php:34
-msgid "کپی لاگ"
-msgstr ""
-
-#: admin/logs-page.php:35
-msgid "ذخیره لاگ"
-msgstr ""
-
-#: admin/logs-page.php:36
-msgid "حذف لاگ"
-msgstr ""
-
-#: admin/logs-page.php:41
-msgid "فایل لاگ پیدا نشد."
 msgstr ""
 
 #: admin/admin-page-content.php:30
@@ -228,7 +474,7 @@ msgid "کلید API خود را از Google AI Studio دریافت و در ای�
 msgstr ""
 
 #: admin/admin-page-content.php:40 admin/admin-page-content.php:108
-#: includes/enqueue-scripts.php:184
+#: includes/enqueue-scripts.php:197
 msgid "ارائه‌دهنده هوش مصنوعی"
 msgstr ""
 
@@ -245,17 +491,17 @@ msgid "مدل مورد نظر از گوگل را انتخاب کنید."
 msgstr ""
 
 #: admin/admin-page-content.php:75 admin/admin-page-content.php:199
-#: includes/enqueue-scripts.php:186
+#: includes/enqueue-scripts.php:199
 msgid "استفاده از اینترنت (Google Search)"
 msgstr ""
 
 #: admin/admin-page-content.php:82 admin/admin-page-content.php:207
-#: includes/enqueue-scripts.php:187
+#: includes/enqueue-scripts.php:200
 msgid "فعال"
 msgstr ""
 
 #: admin/admin-page-content.php:83 admin/admin-page-content.php:208
-#: includes/enqueue-scripts.php:188
+#: includes/enqueue-scripts.php:201
 msgid "غیرفعال"
 msgstr ""
 
@@ -381,7 +627,7 @@ msgid ""
 "2.5 مقدار پیشنهادی 65535 و برای مدل‌های قبلی 8192 است."
 msgstr ""
 
-#: admin/admin-page-content.php:283 includes/enqueue-scripts.php:158
+#: admin/admin-page-content.php:283 includes/enqueue-scripts.php:171
 msgid "ذخیره تنظیمات"
 msgstr ""
 
@@ -401,26 +647,6 @@ msgstr ""
 
 #: admin/admin-page-content.php:328
 msgid "مقاله وبلاگ"
-msgstr ""
-
-#: admin/admin-page-content.php:331 admin/instructions-page.php:14
-msgid "دسته بندی بلاگ"
-msgstr ""
-
-#: admin/admin-page-content.php:334 admin/instructions-page.php:15
-msgid "محصول"
-msgstr ""
-
-#: admin/admin-page-content.php:337 admin/instructions-page.php:16
-msgid "دسته بندی محصول"
-msgstr ""
-
-#: admin/admin-page-content.php:340 admin/instructions-page.php:17
-msgid "محتوای برند"
-msgstr ""
-
-#: admin/admin-page-content.php:343 admin/instructions-page.php:18
-msgid "تک پاراگراف"
 msgstr ""
 
 #: admin/admin-page-content.php:349
@@ -629,271 +855,45 @@ msgid ""
 "کلمات کلیدی باشد)، اینجا بنویسید."
 msgstr ""
 
-#: admin/admin-page-content.php:624 includes/enqueue-scripts.php:173
+#: admin/admin-page-content.php:624 includes/enqueue-scripts.php:186
 msgid "افزودن به صف تولید"
 msgstr ""
 
-#: admin/admin-page-content.php:625 includes/enqueue-scripts.php:174
+#: admin/admin-page-content.php:625 includes/enqueue-scripts.php:187
 msgid "تولید و پیش‌نویس"
 msgstr ""
 
-#: admin/instructions-page.php:13
-msgid "مقاله بلاگ"
+#: admin/logs-page.php:12
+msgid "لاگ‌های محتواکاو"
 msgstr ""
 
-#: admin/instructions-page.php:37
-msgid "دستور ذخیره شد."
+#: admin/logs-page.php:15
+msgid "لاگ حذف شد."
 msgstr ""
 
-#: admin/instructions-page.php:39
-msgid "دستور به پیش‌فرض بازنشانی شد."
+#: admin/logs-page.php:19
+msgid "حالت دیباگ فعال نیست."
 msgstr ""
 
-#: admin/instructions-page.php:43 admin/admin-menu.php:45
-#: admin/admin-menu.php:46
-msgid "دستورالعمل‌ها"
+#: admin/logs-page.php:34
+msgid "کپی لاگ"
 msgstr ""
 
-#: admin/instructions-page.php:45
-msgid ""
-"برای مشاهده راهنمای نوشتن دستورالعمل (پرامپ) میتوانید از این لینک استفاده "
-"کنید:"
+#: admin/logs-page.php:35
+msgid "ذخیره لاگ"
 msgstr ""
 
-#: admin/instructions-page.php:47
-msgid "مشاهده راهنما"
+#: admin/logs-page.php:36
+msgid "حذف لاگ"
 msgstr ""
 
-#: admin/instructions-page.php:76
-msgid "ذخیره"
+#: admin/logs-page.php:41
+msgid "فایل لاگ پیدا نشد."
 msgstr ""
 
-#: admin/instructions-page.php:83
-msgid "بازنشانی به پیش‌فرض"
-msgstr ""
-
-#: admin/handle-form.php:15
-msgid ""
-"Error: Parsedown library not found. Markdown to HTML conversion will be "
-"skipped."
-msgstr ""
-
-#: admin/handle-form.php:69
-msgid "خطای ناشناخته هنگام پردازش."
-msgstr ""
-
-#: admin/handle-form.php:74 admin/handle-form.php:342 admin/handle-form.php:380
-#: admin/handle-form.php:428 admin/handle-form.php:476
-#: admin/handle-form.php:507 admin/handle-form.php:544
-#: admin/handle-form.php:733
-msgid "خطای امنیتی! Nonce نامعتبر است."
-msgstr ""
-
-#: admin/handle-form.php:101
-msgid "مدل انتخابی پشتیبانی نمی‌شود. Gemini 2.5 Flash به طور پیش‌فرض انتخاب شد."
-msgstr ""
-
-#: admin/handle-form.php:114 admin/handle-form.php:575
-msgid "لطفاً ابتدا کلید API خود را ذخیره کنید."
-msgstr ""
-
-#: admin/handle-form.php:118
-msgid "لطفاً یک نوع محتوا انتخاب کنید."
-msgstr ""
-
-#: admin/handle-form.php:123
-msgid "ارائه‌دهنده هوش مصنوعی نامعتبر است."
-msgstr ""
-
-#: admin/handle-form.php:139
-#, php-format
-msgid ""
-"دستورالعمل سیستم برای نوع محتوای \"%s\" یافت نشد یا خالی است. لطفاً فایل‌های "
-"دستور را بررسی کنید."
-msgstr ""
-
-#: admin/handle-form.php:147
-msgid "Generate a complete blog post based on the following details."
-msgstr ""
-
-#: admin/handle-form.php:154 admin/handle-form.php:178
-#: admin/handle-form.php:221
-msgid "لطفاً برای این نوع محتوا کلمات کلیدی وارد کنید."
-msgstr ""
-
-#: admin/handle-form.php:160
-msgid "پیش‌نویس مقاله بلاگ با هوش مصنوعی"
-msgstr ""
-
-#: admin/handle-form.php:168
-msgid ""
-"Generate a complete description for a blog category based on the following "
-"details."
-msgstr ""
-
-#: admin/handle-form.php:181
-msgid "پیش‌نویس دسته‌بندی بلاگ با هوش مصنوعی"
-msgstr ""
-
-#: admin/handle-form.php:192 admin/handle-form.php:622
-msgid ""
-"Generate a complete and compelling product description based on the "
-"following details."
-msgstr ""
-
-#: admin/handle-form.php:199
-msgid "لطفاً نام محصول و نام برند را وارد کنید."
-msgstr ""
-
-#: admin/handle-form.php:203
-msgid "پیش‌نویس توضیحات محصول با هوش مصنوعی"
-msgstr ""
-
-#: admin/handle-form.php:212
-msgid ""
-"Generate a complete description for a product category based on the "
-"following details."
-msgstr ""
-
-#: admin/handle-form.php:224
-msgid "پیش‌نویس دسته‌بندی محصول با هوش مصنوعی"
-msgstr ""
-
-#: admin/handle-form.php:235
-msgid ""
-"Generate complete content about the brand based on the following details."
-msgstr ""
-
-#: admin/handle-form.php:244
-msgid "لطفاً نام برند را وارد کنید."
-msgstr ""
-
-#: admin/handle-form.php:248
-msgid "پیش‌نویس محتوای برند با هوش مصنوعی"
-msgstr ""
-
-#: admin/handle-form.php:259
-msgid ""
-"Generate a concise single paragraph, or when a heading type is specified, "
-"produce that heading followed by a paragraph based on the following details."
-msgstr ""
-
-#: admin/handle-form.php:264
-msgid "لطفاً موضوع یا عنوان پاراگراف را وارد کنید."
-msgstr ""
-
-#: admin/handle-form.php:271
-#, php-format
-msgid ""
-"Generate a single text suitable for an %s HTML element based on the "
-"following details."
-msgstr ""
-
-#: admin/handle-form.php:273
-msgid "پیش‌نویس پاراگراف با هوش مصنوعی"
-msgstr ""
-
-#: admin/handle-form.php:279
-msgid "نوع محتوای انتخاب‌شده نامعتبر است."
-msgstr ""
-
-#: admin/handle-form.php:291
-msgid "دستورالعمل‌های تکمیلی کاربر:"
-msgstr ""
-
-#: admin/handle-form.php:316
-msgid "صف‌بندی درخواست انجام نشد."
-msgstr ""
-
-#: admin/handle-form.php:326
-msgid "درخواست در صف قرار گرفت."
-msgstr ""
-
-#: admin/handle-form.php:338 admin/handle-form.php:376
-#: admin/handle-form.php:424 admin/handle-form.php:473
-#: admin/handle-form.php:503 admin/handle-form.php:539
-#: admin/handle-form.php:729
-msgid "خطای ناشناخته."
-msgstr ""
-
-#: admin/handle-form.php:355
-msgid "مقدار استفاده از اینترنت نامعتبر است."
-msgstr ""
-
-#: admin/handle-form.php:363 admin/handle-form.php:414
-msgid "ذخیره شد."
-msgstr ""
-
-#: admin/handle-form.php:365
-msgid ""
-"تنظیمات استفاده از اینترنت ذخیره نشد (ممکن است مقدار همان باشد یا خطای "
-"پایگاه داده رخ داده باشد)."
-msgstr ""
-
-#: admin/handle-form.php:463 includes/enqueue-scripts.php:159
-msgid "تنظیمات ذخیره شد."
-msgstr ""
-
-#: admin/handle-form.php:485 admin/handle-form.php:517
-#: includes/enqueue-scripts.php:143
-msgid "کلید API نمی‌تواند خالی باشد."
-msgstr ""
-
-#: admin/handle-form.php:492 includes/enqueue-scripts.php:141
-msgid "کلید API ذخیره شد."
-msgstr ""
-
-#: admin/handle-form.php:494
-msgid ""
-"کلید API ذخیره نشد (ممکن است مقدار تکراری باشد یا خطای پایگاه داده رخ داده "
-"باشد)."
-msgstr ""
-
-#: admin/handle-form.php:528 includes/enqueue-scripts.php:146
-msgid "کلید معتبر است."
-msgstr ""
-
-#: admin/handle-form.php:554
-msgid "برای این عملیات نیاز به ووکامرس است."
-msgstr ""
-
-#: admin/handle-form.php:562
-msgid "شناسه محصول نامعتبر است."
-msgstr ""
-
-#: admin/handle-form.php:568
-msgid "محصول پیدا نشد."
-msgstr ""
-
-#: admin/handle-form.php:614
-msgid "دستورالعمل محصول موجود نیست یا خالی است."
-msgstr ""
-
-#: admin/handle-form.php:619
-msgid ""
-"Rewrite the following product description based on the provided details."
-msgstr ""
-
-#: admin/handle-form.php:658
-msgid ""
-"Warning: Parsedown library not found. Markdown to HTML conversion skipped."
-msgstr ""
-
-#: admin/handle-form.php:671 includes/queue-handler.php:455
-#: includes/queue-handler.php:482
-msgid "خطا در ذخیره محتوای تولید شده: "
-msgstr ""
-
-#: admin/handle-form.php:684 includes/queue-handler.php:495
-msgid "Content generated and saved successfully."
-msgstr ""
-
-#: admin/handle-form.php:744
-msgid "نامک دستورالعمل نامعتبر است."
-msgstr ""
-
-#: admin/handle-form.php:750
-msgid "دستورالعمل پیدا نشد."
+#: admin/meta-boxes.php:23 admin/meta-boxes.php:43 admin/meta-boxes.php:55
+#: admin/meta-boxes.php:77
+msgid "تولید محتوا با AI"
 msgstr ""
 
 #: admin/admin-menu.php:13 admin/admin-menu.php:67 admin/admin-menu.php:87
@@ -926,6 +926,207 @@ msgstr ""
 
 #: includes/encryption.php:22 includes/encryption.php:43
 msgid "برای رمزنگاری کلید API نیاز به افزونه OpenSSL است."
+msgstr ""
+
+#: includes/enqueue-scripts.php:104
+#, php-format
+msgid "اسکریپت‌های Gemini AI Writer در این صفحه (%s) بارگذاری نشدند."
+msgstr ""
+
+#: includes/enqueue-scripts.php:146
+msgid "کپی در کلیپ‌بورد"
+msgstr ""
+
+#: includes/enqueue-scripts.php:147
+msgid "محتوا با موفقیت در کلیپ‌بورد کپی شد."
+msgstr ""
+
+#: includes/enqueue-scripts.php:148
+msgid "خطا در کپی کردن. لطفاً دستی کپی کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:153
+msgid "در حال ذخیره..."
+msgstr ""
+
+#: includes/enqueue-scripts.php:155
+msgid "خطا در ذخیره کلید API."
+msgstr ""
+
+#: includes/enqueue-scripts.php:158
+msgid "در حال آزمون..."
+msgstr ""
+
+#: includes/enqueue-scripts.php:160
+msgid "کلید نامعتبر است."
+msgstr ""
+
+#: includes/enqueue-scripts.php:161
+msgid "خطا در تست کلید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:165
+msgid "تنظیمات استفاده از اینترنت ذخیره شد."
+msgstr ""
+
+#: includes/enqueue-scripts.php:166
+msgid "خطا در ذخیره تنظیمات استفاده از اینترنت."
+msgstr ""
+
+#: includes/enqueue-scripts.php:168
+msgid "تنظیمات تولید ذخیره شد."
+msgstr ""
+
+#: includes/enqueue-scripts.php:169
+msgid "خطا در ذخیره تنظیمات تولید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:173
+msgid "خطا در ذخیره تنظیمات."
+msgstr ""
+
+#: includes/enqueue-scripts.php:179
+msgid "در حال پردازش..."
+msgstr ""
+
+#: includes/enqueue-scripts.php:182
+msgid "موفقیت! در حال انتقال به صفحه ویرایش..."
+msgstr ""
+
+#: includes/enqueue-scripts.php:183
+msgid "در صف تولید قرار گرفت."
+msgstr ""
+
+#: includes/enqueue-scripts.php:184
+msgid "خطا در پردازش:"
+msgstr ""
+
+#: includes/enqueue-scripts.php:185
+msgid "خطای ورودی:"
+msgstr ""
+
+#: includes/enqueue-scripts.php:190
+msgid "لطفا یک گزینه را انتخاب کنید:"
+msgstr ""
+
+#: includes/enqueue-scripts.php:191
+msgid "تولید محتوای جدید"
+msgstr ""
+
+#: includes/enqueue-scripts.php:192
+msgid "بازنویسی محتوای فعلی"
+msgstr ""
+
+#: includes/enqueue-scripts.php:193
+msgid "بعد از ساخت محصول با AI، قیمت و سایر ویژگی‌ها را به‌صورت دستی تکمیل کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:194
+msgid "برای بازنویسی ارسال شد لطفا کمی صبر کنید"
+msgstr ""
+
+#: includes/enqueue-scripts.php:207
+msgid "لطفا نوع محتوا را انتخاب کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:208
+msgid "لطفا کلمه کلیدی را برای این نوع محتوا وارد کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:209
+msgid "لطفا نام محصول و برند را وارد کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:210
+msgid "لطفا نام برند را وارد کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:211
+msgid "لطفا عنوان یا موضوع پاراگراف را وارد کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:212
+msgid "لطفا نام دسته را وارد کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:213
+msgid "لطفا یک دسته موجود را انتخاب کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:214
+msgid "لطفا کلید API Gemini را ابتدا ذخیره کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:217
+msgid "لینک ویرایش در پاسخ دریافت نشد."
+msgstr ""
+
+#: includes/enqueue-scripts.php:218
+msgid "خطای ناشناخته رخ داد. لطفاً دوباره تلاش کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:219
+msgid "کلمه کلیدی یافت نشد، لطفاً به صورت دستی وارد کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:226
+msgid "آیا مطمئن هستید که می‌خواهید لاگ را حذف کنید؟"
+msgstr ""
+
+#: includes/enqueue-scripts.php:231
+msgid "آیا مطمئن هستید که می‌خواهید این آیتم را به زباله‌دان منتقل کنید؟"
+msgstr ""
+
+#: includes/queue-handler.php:275
+msgid "کلید API موجود نیست."
+msgstr ""
+
+#: includes/queue-handler.php:302
+msgid "پاراگراف با موفقیت تولید شد."
+msgstr ""
+
+#: includes/queue-handler.php:317 includes/queue-handler.php:354
+msgid "خطا در به‌روزرسانی دسته‌بندی: "
+msgstr ""
+
+#: includes/queue-handler.php:321 includes/queue-handler.php:358
+msgid "دسته‌بندی با موفقیت به‌روزرسانی شد."
+msgstr ""
+
+#: includes/queue-handler.php:334 includes/queue-handler.php:370
+msgid "خطای نامشخص هنگام ایجاد دسته‌بندی."
+msgstr ""
+
+#: includes/queue-handler.php:335 includes/queue-handler.php:371
+msgid "خطا در ایجاد دسته‌بندی: "
+msgstr ""
+
+#: includes/queue-handler.php:339 includes/queue-handler.php:376
+msgid "دسته‌بندی با موفقیت ایجاد شد."
+msgstr ""
+
+#: includes/queue-handler.php:397
+msgid "خطا در به‌روزرسانی برند: "
+msgstr ""
+
+#: includes/queue-handler.php:401
+msgid "برند با موفقیت به‌روزرسانی شد."
+msgstr ""
+
+#: includes/queue-handler.php:413
+msgid "خطای نامشخص هنگام ایجاد برند."
+msgstr ""
+
+#: includes/queue-handler.php:414
+msgid "خطا در ایجاد برند: "
+msgstr ""
+
+#: includes/queue-handler.php:419
+msgid "برند با موفقیت ایجاد شد."
+msgstr ""
+
+#: includes/queue-handler.php:467
+msgid "محتوا با موفقیت تولید و ذخیره شد."
 msgstr ""
 
 #: includes/gemini-api-handler.php:36 includes/gemini-api-handler.php:111
@@ -996,203 +1197,6 @@ msgstr ""
 msgid "تولید یا بازنویسی با AI"
 msgstr ""
 
-#: includes/queue-handler.php:275
-msgid "کلید API موجود نیست."
-msgstr ""
-
-#: includes/queue-handler.php:302
-msgid "پاراگراف با موفقیت تولید شد."
-msgstr ""
-
-#: includes/queue-handler.php:317 includes/queue-handler.php:354
-msgid "خطا در به‌روزرسانی دسته‌بندی: "
-msgstr ""
-
-#: includes/queue-handler.php:321 includes/queue-handler.php:358
-msgid "دسته‌بندی با موفقیت به‌روزرسانی شد."
-msgstr ""
-
-#: includes/queue-handler.php:334 includes/queue-handler.php:370
-msgid "خطای نامشخص هنگام ایجاد دسته‌بندی."
-msgstr ""
-
-#: includes/queue-handler.php:335 includes/queue-handler.php:371
-msgid "خطا در ایجاد دسته‌بندی: "
-msgstr ""
-
-#: includes/queue-handler.php:339 includes/queue-handler.php:376
-msgid "دسته‌بندی با موفقیت ایجاد شد."
-msgstr ""
-
-#: includes/queue-handler.php:397
-msgid "خطا در به‌روزرسانی برند: "
-msgstr ""
-
-#: includes/queue-handler.php:401
-msgid "برند با موفقیت به‌روزرسانی شد."
-msgstr ""
-
-#: includes/queue-handler.php:413
-msgid "خطای نامشخص هنگام ایجاد برند."
-msgstr ""
-
-#: includes/queue-handler.php:414
-msgid "خطا در ایجاد برند: "
-msgstr ""
-
-#: includes/queue-handler.php:419
-msgid "برند با موفقیت ایجاد شد."
-msgstr ""
-
-#: includes/queue-handler.php:467
-msgid "محتوا با موفقیت تولید و ذخیره شد."
-msgstr ""
-
-#: includes/enqueue-scripts.php:91
-#, php-format
-msgid "اسکریپت‌های Gemini AI Writer در این صفحه (%s) بارگذاری نشدند."
-msgstr ""
-
-#: includes/enqueue-scripts.php:133
-msgid "کپی در کلیپ‌بورد"
-msgstr ""
-
-#: includes/enqueue-scripts.php:134
-msgid "محتوا با موفقیت در کلیپ‌بورد کپی شد."
-msgstr ""
-
-#: includes/enqueue-scripts.php:135
-msgid "خطا در کپی کردن. لطفاً دستی کپی کنید."
-msgstr ""
-
-#: includes/enqueue-scripts.php:140
-msgid "در حال ذخیره..."
-msgstr ""
-
-#: includes/enqueue-scripts.php:142
-msgid "خطا در ذخیره کلید API."
-msgstr ""
-
-#: includes/enqueue-scripts.php:145
-msgid "در حال آزمون..."
-msgstr ""
-
-#: includes/enqueue-scripts.php:147
-msgid "کلید نامعتبر است."
-msgstr ""
-
-#: includes/enqueue-scripts.php:148
-msgid "خطا در تست کلید."
-msgstr ""
-
-#: includes/enqueue-scripts.php:152
-msgid "تنظیمات استفاده از اینترنت ذخیره شد."
-msgstr ""
-
-#: includes/enqueue-scripts.php:153
-msgid "خطا در ذخیره تنظیمات استفاده از اینترنت."
-msgstr ""
-
-#: includes/enqueue-scripts.php:155
-msgid "تنظیمات تولید ذخیره شد."
-msgstr ""
-
-#: includes/enqueue-scripts.php:156
-msgid "خطا در ذخیره تنظیمات تولید."
-msgstr ""
-
-#: includes/enqueue-scripts.php:160
-msgid "خطا در ذخیره تنظیمات."
-msgstr ""
-
-#: includes/enqueue-scripts.php:166
-msgid "در حال پردازش..."
-msgstr ""
-
-#: includes/enqueue-scripts.php:169
-msgid "موفقیت! در حال انتقال به صفحه ویرایش..."
-msgstr ""
-
-#: includes/enqueue-scripts.php:170
-msgid "در صف تولید قرار گرفت."
-msgstr ""
-
-#: includes/enqueue-scripts.php:171
-msgid "خطا در پردازش:"
-msgstr ""
-
-#: includes/enqueue-scripts.php:172
-msgid "خطای ورودی:"
-msgstr ""
-
-#: includes/enqueue-scripts.php:177
-msgid "لطفا یک گزینه را انتخاب کنید:"
-msgstr ""
-
-#: includes/enqueue-scripts.php:178
-msgid "تولید محتوای جدید"
-msgstr ""
-
-#: includes/enqueue-scripts.php:179
-msgid "بازنویسی محتوای فعلی"
-msgstr ""
-
-#: includes/enqueue-scripts.php:180
-msgid "بعد از ساخت محصول با AI، قیمت و سایر ویژگی‌ها را به‌صورت دستی تکمیل کنید."
-msgstr ""
-
-#: includes/enqueue-scripts.php:181
-msgid "برای بازنویسی ارسال شد لطفا کمی صبر کنید"
-msgstr ""
-
-#: includes/enqueue-scripts.php:194
-msgid "لطفا نوع محتوا را انتخاب کنید."
-msgstr ""
-
-#: includes/enqueue-scripts.php:195
-msgid "لطفا کلمه کلیدی را برای این نوع محتوا وارد کنید."
-msgstr ""
-
-#: includes/enqueue-scripts.php:196
-msgid "لطفا نام محصول و برند را وارد کنید."
-msgstr ""
-
-#: includes/enqueue-scripts.php:197
-msgid "لطفا نام برند را وارد کنید."
-msgstr ""
-
-#: includes/enqueue-scripts.php:198
-msgid "لطفا عنوان یا موضوع پاراگراف را وارد کنید."
-msgstr ""
-
-#: includes/enqueue-scripts.php:199
-msgid "لطفا نام دسته را وارد کنید."
-msgstr ""
-
-#: includes/enqueue-scripts.php:200
-msgid "لطفا یک دسته موجود را انتخاب کنید."
-msgstr ""
-
-#: includes/enqueue-scripts.php:201
-msgid "لطفا کلید API Gemini را ابتدا ذخیره کنید."
-msgstr ""
-
-#: includes/enqueue-scripts.php:204
-msgid "لینک ویرایش در پاسخ دریافت نشد."
-msgstr ""
-
-#: includes/enqueue-scripts.php:205
-msgid "خطای ناشناخته رخ داد. لطفاً دوباره تلاش کنید."
-msgstr ""
-
-#: includes/enqueue-scripts.php:206
-msgid "کلمه کلیدی یافت نشد، لطفاً به صورت دستی وارد کنید."
-msgstr ""
-
-#: includes/enqueue-scripts.php:211
-msgid "آیا مطمئن هستید که می‌خواهید لاگ را حذف کنید؟"
-msgstr ""
-
-#: includes/enqueue-scripts.php:216
-msgid "آیا مطمئن هستید که می‌خواهید این آیتم را به زباله‌دان منتقل کنید؟"
+#: includes/debug-notice.php:12
+msgid "حالت دیباگ فعال است. ممکن است لاگ‌های اضافی نوشته شود."
 msgstr ""
