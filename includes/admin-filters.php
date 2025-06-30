@@ -201,8 +201,10 @@ add_action( 'admin_init', 'gemini_ai_writer_maybe_add_product_row_actions' );
  */
 function gemini_ai_writer_post_row_actions( $actions, $post ) {
     if ( 'post' === $post->post_type ) {
-        $link  = '<a href="' . admin_url( 'admin.php?page=gemini-ai-writer&content_type=blog-post&rewrite_id=' . absint( $post->ID ) ) . '" class="gemini-generate-post">';
-        $link .= esc_html__( 'تولید یا بازنویسی با AI', 'gemini-ai-writer' ) . '</a>';
+        $link  = '<a href="#" class="gemini-ai-open-modal"';
+        $link .= ' data-content-type="blog-post"';
+        $link .= ' data-rewrite-id="' . absint( $post->ID ) . '"';
+        $link .= '>' . esc_html__( 'تولید یا بازنویسی با AI', 'gemini-ai-writer' ) . '</a>';
         $actions['gemini_generate_post'] = $link;
     }
     return $actions;
@@ -223,8 +225,10 @@ function gemini_ai_writer_taxonomy_row_actions( $actions, $tag ) {
 
     if ( isset( $supported[ $taxonomy ] ) ) {
         $type = $supported[ $taxonomy ];
-        $url  = admin_url( 'admin.php?page=gemini-ai-writer&content_type=' . $type . '&term_id=' . absint( $tag->term_id ) );
-        $link = '<a href="' . esc_url( $url ) . '" class="gemini-generate-term">' . esc_html__( 'تولید یا بازنویسی با AI', 'gemini-ai-writer' ) . '</a>';
+        $link  = '<a href="#" class="gemini-ai-open-modal"';
+        $link .= ' data-content-type="' . esc_attr( $type ) . '"';
+        $link .= ' data-term-id="' . absint( $tag->term_id ) . '"';
+        $link .= '>' . esc_html__( 'تولید یا بازنویسی با AI', 'gemini-ai-writer' ) . '</a>';
         $actions['gemini_generate_term'] = $link;
     }
 

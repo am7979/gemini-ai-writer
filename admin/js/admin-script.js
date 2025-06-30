@@ -1034,9 +1034,15 @@
 
         // --- popup for meta box and term edit buttons ---
         // --- popup for meta box and term edit buttons ---
-        window.geminiAiWriterOpenModal = function(type) {
+        window.geminiAiWriterOpenModal = function(type, rewriteId, termId) {
             type = type || 'blog-post';
             var baseUrl = geminiAiWriterAdmin.generatePageUrl + '&gemini_popup=1&content_type=' + encodeURIComponent(type);
+            if (rewriteId) {
+                baseUrl += '&rewrite_id=' + encodeURIComponent(rewriteId);
+            }
+            if (termId) {
+                baseUrl += '&term_id=' + encodeURIComponent(termId);
+            }
             var postId = $('#post_ID').val() || '';
             if (typeof wp !== 'undefined' && wp.data && wp.data.select) {
                 var bId = wp.data.select('core/editor').getCurrentPostId();
@@ -1079,7 +1085,9 @@
         $(document).on('click', '.gemini-ai-open-modal', function(e) {
             e.preventDefault();
             var type = $(this).data('content-type') || 'blog-post';
-            window.geminiAiWriterOpenModal(type);
+            var rewriteId = $(this).data('rewrite-id');
+            var termId = $(this).data('term-id');
+            window.geminiAiWriterOpenModal(type, rewriteId, termId);
         });
 
         $(document).on('click', '.gemini-ai-popup-close, #gemini-ai-popup-overlay', function() {
