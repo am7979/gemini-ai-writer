@@ -212,7 +212,8 @@ add_filter( 'post_row_actions', 'gemini_ai_writer_post_row_actions', 20, 2 );
 /**
  * Add row action for categories and custom taxonomies.
  */
-function gemini_ai_writer_taxonomy_row_actions( $actions, $tag, $taxonomy ) {
+function gemini_ai_writer_taxonomy_row_actions( $actions, $tag ) {
+    $taxonomy = $tag->taxonomy;
     $supported = [
         'category'     => 'blog-category',
         'product_cat'  => 'product-category',
@@ -229,6 +230,6 @@ function gemini_ai_writer_taxonomy_row_actions( $actions, $tag, $taxonomy ) {
 
     return $actions;
 }
-add_filter( 'tag_row_actions', 'gemini_ai_writer_taxonomy_row_actions', 20, 3 );
+add_filter( 'tag_row_actions', 'gemini_ai_writer_taxonomy_row_actions', 20, 2 );
 
 ?>
