@@ -77,6 +77,7 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
 
     // flag for standard post edit/create pages
     $is_post_page = (
+    $is_elementor_editor = ( 'post.php' === $hook_suffix && isset( $_GET['action'] ) && 'elementor' === $_GET['action'] );
         (
             'post.php' === $hook_suffix &&
             isset( $_GET['post'] ) &&
@@ -95,7 +96,7 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
     );
 
     // اگر در هیچ یک از صفحات هدف نبودیم، فایل‌ها را بارگذاری نکن
-    if ( ! $is_generate_page && ! $is_product_list_page && ! $is_product_single_page && ! $is_post_single_page && ! $is_post_page && ! $is_term_edit_page && ! $is_instructions_page && ! $is_queue_page && ! $is_logs_page ) {
+    if ( ! $is_generate_page && ! $is_product_list_page && ! $is_product_single_page && ! $is_post_single_page && ! $is_post_page && ! $is_elementor_editor && ! $is_term_edit_page && ! $is_instructions_page && ! $is_queue_page && ! $is_logs_page ) {
         if ( defined( 'GEMINI_AI_WRITER_DEBUG' ) && GEMINI_AI_WRITER_DEBUG ) {
             error_log( 'Gemini AI Writer: scripts skipped on page ' . $hook_suffix );
             if ( gemini_ai_writer_user_can() ) {
@@ -131,6 +132,15 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
         true // بارگذاری در فوتر (توصیه می‌شود)
     );
 
+    if ( $is_elementor_editor ) {
+        wp_enqueue_script(
+            "gemini-ai-writer-elementor",
+            GEMINI_AI_WRITER_URL . "admin/js/elementor-integration.js",
+            ["jquery", "gemini-ai-writer-admin-script"],
+            GEMINI_AI_WRITER_VERSION,
+            true
+        );
+    }
     // ارسال داده‌ها به JS (ترجمه‌ها، URL ادمین Ajax، Nonces، پیام‌های وضعیت)
     wp_localize_script(
         'gemini-ai-writer-admin-script', // باید با نام (handle) اسکریپت بالا یکی باشد
@@ -238,6 +248,7 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             'queuePausedText'          => __( 'صف شروع شد. به دلیل محدودیت نرخ، پردازش متوقف شد.', 'gemini-ai-writer' ),
             'getItemDetailsNonce'      => wp_create_nonce( 'gemini_ai_writer_get_item_details' ),
             'getItemResultNonce'       => wp_create_nonce( 'gemini_ai_writer_get_item_result' ),
+            'elementorButtonText'       => __( 'تولید محتوا با AI', 'gemini-ai-writer' ),
         ]
     );
 }
