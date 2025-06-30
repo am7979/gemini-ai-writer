@@ -1045,8 +1045,11 @@
             }
             var postId = $('#post_ID').val() || '';
             if (typeof wp !== 'undefined' && wp.data && wp.data.select) {
-                var bId = wp.data.select('core/editor').getCurrentPostId();
-                if (bId) { postId = bId; }
+                var editorStore = wp.data.select('core/editor');
+                if (editorStore && typeof editorStore.getCurrentPostId === 'function') {
+                    var bId = editorStore.getCurrentPostId();
+                    if (bId) { postId = bId; }
+                }
             }
 
             function openModal(kw) {
