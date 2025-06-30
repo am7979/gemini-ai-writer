@@ -18,17 +18,19 @@ function gemini_ai_writer_register_button_metabox( $post_type, $post ) {
         return;
     }
 
-    add_meta_box(
-        'gemini_ai_writer_button',
-        __( 'تولید محتوا با AI', 'gemini-ai-writer' ),
-        'gemini_ai_writer_render_button_metabox',
-        $post_type,
-        'side',
-        'high'
-    );
-
     if ( function_exists( 'use_block_editor_for_post_type' ) && ! use_block_editor_for_post_type( $post_type ) ) {
+        // Classic editor: only inject the button into the submit box.
         add_action( 'post_submitbox_misc_actions', 'gemini_ai_writer_submitbox_button' );
+    } else {
+        // Block editor: show a dedicated meta box with the button.
+        add_meta_box(
+            'gemini_ai_writer_button',
+            __( 'تولید محتوا با AI', 'gemini-ai-writer' ),
+            'gemini_ai_writer_render_button_metabox',
+            $post_type,
+            'side',
+            'high'
+        );
     }
 }
 add_action( 'add_meta_boxes', 'gemini_ai_writer_register_button_metabox', 10, 2 );
