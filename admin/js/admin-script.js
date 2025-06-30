@@ -1090,7 +1090,68 @@
             var type = $(this).data('content-type') || 'blog-post';
             var rewriteId = $(this).data('rewrite-id');
             var termId = $(this).data('term-id');
+
+            var modalHtml = '<div id="gemini-generic-overlay" class="gemini-product-modal-overlay gemini-modal-overlay">' +
+                '<div id="gemini-generic-modal" class="gemini-product-modal gemini-modal">' +
+                '<button class="gemini-generic-close" type="button">×</button>' +
+                '<p>' + (geminiAiWriterAdmin.chooseProductActionText || 'یک گزینه را انتخاب کنید:') + '</p>' +
+                '<div class="gemini-generic-actions">' +
+                    '<button class="gemini-generic-action" data-mode="new" data-type="' + type + '" data-rewrite-id="' + (rewriteId || '') + '" data-term-id="' + (termId || '') + '">' + (geminiAiWriterAdmin.newContentText || 'تولید محتوای جدید') + '</button>' +
+                    '<button class="gemini-generic-action" data-mode="rewrite" data-type="' + type + '" data-rewrite-id="' + (rewriteId || '') + '" data-term-id="' + (termId || '') + '">' + (geminiAiWriterAdmin.rewriteContentText || 'بازنویسی محتوای فعلی') + '</button>' +
+                '</div></div></div>';
+            $('body').append(modalHtml);
+        });
+
+        $(document).on('click', '.gemini-generic-close, #gemini-generic-overlay, .gemini-modal-overlay', function() {
+            $('.gemini-modal-overlay').remove();
+            $('#gemini-post-loading-overlay').remove();
+        });
+
+        $(document).on('click', '#gemini-generic-modal, .gemini-modal', function(e) {
+            e.stopPropagation();
+        });
+
+        $(document).on('click', '.gemini-generic-action', function(e) {
+            e.preventDefault();
+            var mode = $(this).data('mode');
+            var type = $(this).data('type');
+            var rewriteId = $(this).data('rewrite-id');
+            var termId = $(this).data('term-id');
+
+            $('#gemini-generic-overlay').remove();
+
+            if (mode === 'rewrite' && type === 'blog-post' && rewriteId) {
+                var loadingHtml = '<div id="gemini-post-loading-overlay" class="gemini-product-modal-overlay gemini-modal-overlay"><div class="gemini-loading-message">' + (geminiAiWriterAdmin.rewriteLoadingText || 'برای بازنویسی ارسال شد لطفا کمی صبر کنید') + '</div></div>';
+                $('body').append(loadingHtml);
+                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                    action: 'gemini_rewrite_blog_post',
+                    post_id: rewriteId,
+                    nonce: geminiAiWriterAdmin.generateContentNonce,
+                    gemini_ai_provider: geminiAiWriterAdmin.defaultAiProvider || 'google',
+                    gemini_google_model: geminiAiWriterAdmin.defaultGoogleModel || 'gemini-2.5-flash',
+                    gemini_internet_usage: geminiAiWriterAdmin.currentInternetUsage || 'enabled'
+                }, function(response) {
+                    $(document).trigger('gemini_post_generation_response', response);
+                }).fail(function(jqXHR, textStatus, errorThrown) {
+                    $(document).trigger('gemini_post_generation_response', {
+                        success: false,
+                        message: (geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + errorThrown
+                    });
+                });
+                return;
+            }
+
             window.geminiAiWriterOpenModal(type, rewriteId, termId);
+        });
+
+        $(document).on('gemini_post_generation_response', function(e, resp) {
+            if (resp && resp.message) {
+                alert(resp.message);
+            }
+            if (resp && resp.success && resp.edit_link) {
+                window.location.href = resp.edit_link;
+            }
+            $('#gemini-post-loading-overlay').remove();
         });
 
         $(document).on('click', '.gemini-ai-popup-close, #gemini-ai-popup-overlay, .gemini-modal-overlay', function() {
