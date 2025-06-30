@@ -54,6 +54,9 @@ is added later.
 ## Editor compatibility
 All plugin features must work with both the Classic Editor and the Gutenberg block editor. Future updates should be tested in both editors and avoid relying on one editor being active.
 
+## Elementor compatibility
+Ensure the plugin works inside the Elementor editor as well. When updating the plugin verify that AI generation features and modals function correctly with Elementor active.
+
 ## Extending the plugin
 
 To add a new content type or modify the prompts:
