@@ -783,6 +783,107 @@ function gemini_ai_writer_reset_instruction() {
 add_action( 'admin_post_gemini_reset_instruction', 'gemini_ai_writer_reset_instruction' );
 
 /**
+ * AJAX handler to rewrite a blog post directly.
+ */
+function gemini_ai_writer_ajax_rewrite_blog_post() {
+    $response = [
+        'success'   => false,
+        'message'   => __( 'خطای ناشناخته.', 'gemini-ai-writer' ),
+        'edit_link' => '',
+    ];
+
+    if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'gemini_generate_action' ) ) {
+        $response['message'] = __( 'خطای امنیتی! Nonce نامعتبر است.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    if ( ! gemini_ai_writer_user_can() ) {
+        $response['message'] = __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    $post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
+    if ( ! $post_id ) {
+        $response['message'] = __( 'شناسه نوشته نامعتبر است.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    $post = get_post( $post_id );
+    if ( ! $post || 'post' !== $post->post_type ) {
+        $response['message'] = __( 'نوشته پیدا نشد.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    $encrypted_api_key = get_option( 'gemini_ai_writer_api_key', '' );
+    $api_key = $encrypted_api_key ? gemini_ai_writer_decrypt( $encrypted_api_key ) : '';
+    if ( empty( $api_key ) ) {
+        $response['message'] = __( 'لطفاً ابتدا کلید API خود را ذخیره کنید.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    $google_model = isset( $_POST['gemini_google_model'] ) ? sanitize_text_field( trim( $_POST['gemini_google_model'] ) ) : 'gemini-2.5-flash';
+    $supported_models = [ 'gemini-2.0-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-flash' ];
+    if ( ! in_array( $google_model, $supported_models, true ) ) {
+        $google_model = 'gemini-2.5-flash';
+    }
+
+    $internet_usage_setting = isset( $_POST['gemini_internet_usage'] ) ? sanitize_text_field( trim( $_POST['gemini_internet_usage'] ) ) : get_option( 'gemini_ai_writer_internet_usage', 'enabled' );
+    if ( ! in_array( $internet_usage_setting, [ 'enabled', 'disabled' ], true ) ) {
+        $internet_usage_setting = 'enabled';
+    }
+
+    $system_instruction = gemini_ai_writer_get_system_instruction( 'blog-post' );
+    if ( empty( $system_instruction ) ) {
+        $response['message'] = __( 'دستورالعمل نوشته موجود نیست یا خالی است.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    $existing_content = strip_tags( $post->post_content );
+    $prompt_goal_for_user_request = __( 'Rewrite the following blog post based on the provided details.', 'gemini-ai-writer' );
+    $user_request_prompt_details = "Title: {$post->post_title}\nExisting Content: {$existing_content}";
+    $user_request_prompt = $prompt_goal_for_user_request . "\n\n" . "Details:\n" . $user_request_prompt_details;
+
+    $markdown = gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request_prompt, $internet_usage_setting, $google_model );
+    if ( is_wp_error( $markdown ) ) {
+        $response['message'] = $markdown->get_error_message();
+        $error_data = $markdown->get_error_data();
+        if ( is_array( $error_data ) && isset( $error_data['debug_response_body'] ) ) {
+            error_log( 'Gemini API Error - Full Response Body: ' . $error_data['debug_response_body'] );
+        }
+        wp_send_json( $response );
+    }
+
+    $html_content = $markdown;
+    if ( class_exists( 'Parsedown' ) ) {
+        $Parsedown = new Parsedown();
+        $html_content = $Parsedown->text( $markdown );
+    } else {
+        error_log( __( 'Warning: Parsedown library not found. Markdown to HTML conversion skipped.', 'gemini-ai-writer' ) );
+    }
+    $html_content = wp_kses_post( $html_content );
+
+    $post_update = [
+        'ID'           => $post_id,
+        'post_content' => $html_content,
+    ];
+    $result_id = wp_update_post( $post_update, true );
+    if ( is_wp_error( $result_id ) ) {
+        $response['message'] = __( 'خطا در ذخیره محتوای تولید شده: ', 'gemini-ai-writer' ) . $result_id->get_error_message();
+        wp_send_json( $response );
+    }
+
+    update_post_meta( $post_id, '_generated_by_gemini', true );
+    update_post_meta( $post_id, '_gemini_content_type', 'blog-post' );
+
+    $response['success']   = true;
+    $response['message']   = __( 'محتوا با موفقیت بازنویسی شد.', 'gemini-ai-writer' );
+    $response['edit_link'] = get_edit_post_link( $post_id, 'raw' );
+
+    wp_send_json( $response );
+}
+add_action( 'wp_ajax_gemini_rewrite_blog_post', 'gemini_ai_writer_ajax_rewrite_blog_post' );
+
+/**
  * AJAX handler to fetch focus keywords from active SEO plugin.
  */
 function gemini_ai_writer_ajax_get_focus_keywords() {

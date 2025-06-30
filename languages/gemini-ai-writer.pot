@@ -1200,3 +1200,19 @@ msgstr ""
 #: includes/debug-notice.php:12
 msgid "حالت دیباگ فعال است. ممکن است لاگ‌های اضافی نوشته شود."
 msgstr ""
+
+#: admin/handle-form.php
+msgid "شناسه نوشته نامعتبر است."
+msgstr ""
+
+#: admin/handle-form.php
+msgid "نوشته پیدا نشد."
+msgstr ""
+
+#: admin/handle-form.php
+msgid "دستورالعمل نوشته موجود نیست یا خالی است."
+msgstr ""
+
+#: admin/handle-form.php
+msgid "محتوا با موفقیت بازنویسی شد."
+msgstr ""
