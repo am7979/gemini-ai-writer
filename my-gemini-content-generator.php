@@ -37,6 +37,7 @@ require_once GEMINI_AI_WRITER_PATH . 'includes/capabilities.php';
 // بارگذاری فایل‌های بخش مدیریت (Admin)
 if ( is_admin() ) {
     require_once GEMINI_AI_WRITER_PATH . 'admin/admin-menu.php';
+    require_once GEMINI_AI_WRITER_PATH . 'admin/settings-fields.php';
     require_once GEMINI_AI_WRITER_PATH . 'admin/admin-page-content.php';
     require_once GEMINI_AI_WRITER_PATH . 'admin/instructions-page.php';
     require_once GEMINI_AI_WRITER_PATH . 'admin/queue-page.php';
