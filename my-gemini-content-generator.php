@@ -33,6 +33,7 @@ require_once GEMINI_AI_WRITER_PATH . 'includes/encryption.php';
 require_once GEMINI_AI_WRITER_PATH . 'includes/logging.php';
 require_once GEMINI_AI_WRITER_PATH . 'includes/debug-notice.php';
 require_once GEMINI_AI_WRITER_PATH . 'includes/capabilities.php';
+require_once GEMINI_AI_WRITER_PATH . 'includes/dns-config.php';
 
 // بارگذاری فایل‌های بخش مدیریت (Admin)
 if ( is_admin() ) {

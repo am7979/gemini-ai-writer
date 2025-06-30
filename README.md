@@ -52,6 +52,16 @@ define( 'GEMINI_AI_WRITER_DEBUG', true );
 
 2. Reload the admin page and open your browser's developer tools console. All debug messages are prefixed with `[MohtavaKav]` so you can easily tell them apart from logs created by other plugins.
 
+## Custom DNS
+
+If your server requires specific DNS resolvers to reach the Gemini API, define `GEMINI_AI_WRITER_DNS_SERVERS` in `wp-config.php`:
+
+```php
+define( 'GEMINI_AI_WRITER_DNS_SERVERS', '78.157.42.100,78.157.42.101' );
+```
+
+The plugin applies this list via `CURLOPT_DNS_SERVERS` for all outgoing HTTP requests.
+
 ## Third-party libraries
 
 This plugin bundles [Parsedown](https://github.com/erusev/parsedown) for converting Markdown output into HTML. Parsedown is released under the MIT License. A copy of the license is provided in `includes/lib/Parsedown-LICENSE.txt`.
