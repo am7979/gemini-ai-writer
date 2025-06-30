@@ -1033,9 +1033,9 @@
         }
 
         // --- popup for meta box and term edit buttons ---
-        $(document).on('click', '.gemini-ai-open-modal', function(e) {
-            e.preventDefault();
-            var type = $(this).data('content-type') || 'blog-post';
+        // --- popup for meta box and term edit buttons ---
+        window.geminiAiWriterOpenModal = function(type) {
+            type = type || 'blog-post';
             var baseUrl = geminiAiWriterAdmin.generatePageUrl + '&gemini_popup=1&content_type=' + encodeURIComponent(type);
             var postId = $('#post_ID').val() || '';
             if (typeof wp !== 'undefined' && wp.data && wp.data.select) {
@@ -1051,7 +1051,7 @@
                 var modalHtml = '<div id="gemini-ai-popup-overlay" class="gemini-product-modal-overlay">' +
                     '<div id="gemini-ai-popup-modal" class="gemini-product-modal">' +
                     '<button type="button" class="gemini-ai-popup-close">×</button>' +
-                    '<iframe src="' + url + '" style="width:100%;height:80vh;border:0;"></iframe>' +
+                    '<iframe src="' + url + '" style="width:100%;height:80vh;border:0;\"></iframe>' +
                     '</div></div>';
                 $('body').append(modalHtml);
                 if (!kw && geminiAiWriterAdmin.seoKeywordNotFoundText) {
@@ -1074,6 +1074,12 @@
             } else {
                 openModal('');
             }
+        };
+
+        $(document).on('click', '.gemini-ai-open-modal', function(e) {
+            e.preventDefault();
+            var type = $(this).data('content-type') || 'blog-post';
+            window.geminiAiWriterOpenModal(type);
         });
 
         $(document).on('click', '.gemini-ai-popup-close, #gemini-ai-popup-overlay', function() {
