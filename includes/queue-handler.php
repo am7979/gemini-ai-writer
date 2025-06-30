@@ -492,7 +492,7 @@ function gemini_ai_writer_generate_content_from_queue( $params ) {
     }
 
     $result['success'] = true;
-    $result['message'] = __( 'Content generated and saved successfully.', 'gemini-ai-writer' );
+    $result['message'] = __( 'محتوا با موفقیت تولید و ذخیره شد.', 'gemini-ai-writer' );
     $result['edit_link'] = get_edit_post_link( $post_id, 'raw' );
     return $result;
 }

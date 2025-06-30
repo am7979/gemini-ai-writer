@@ -681,7 +681,7 @@ function gemini_ai_writer_ajax_generate_product_content() {
     }
 
     $response['success']   = true;
-    $response['message']   = __( 'Content generated and saved successfully.', 'gemini-ai-writer' );
+    $response['message']   = __( 'محتوا با موفقیت تولید و ذخیره شد.', 'gemini-ai-writer' );
     $response['edit_link'] = get_edit_post_link( $product_id, 'raw' );
 
     wp_send_json( $response );
