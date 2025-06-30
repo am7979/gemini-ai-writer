@@ -1,6 +1,5 @@
 === محتواکاو (MohtavaKav) ===
-Contributors: (نام کاربری وردپرس.org شما، اگر در آینده به مخزن وردپرس اضافه می‌کنید)
-Donate Link: https://sinsatech.com/donate (اختیاری: لینک صفحه حمایت مالی شما)
+Donate Link: https://sinsatech.com/donate
 Tags: ai, artificial intelligence, content generation, content writer, wordpress, gemini api, google ai, blog post, product description, seo content, prompt engineering, writing assistant, draft, content creation, farsiyab
 Requires at least: 5.9
 Tested up to: 6.5.2
