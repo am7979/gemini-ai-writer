@@ -1036,52 +1036,56 @@
         // --- popup for meta box and term edit buttons ---
         window.geminiAiWriterOpenModal = function(type, rewriteId, termId) {
             type = type || 'blog-post';
-            var baseUrl = geminiAiWriterAdmin.generatePageUrl + '&gemini_popup=1&content_type=' + encodeURIComponent(type);
-            if (rewriteId) {
-                baseUrl += '&rewrite_id=' + encodeURIComponent(rewriteId);
-            }
-            if (termId) {
-                baseUrl += '&term_id=' + encodeURIComponent(termId);
-            }
-            var postId = $('#post_ID').val() || '';
-            if (typeof wp !== 'undefined' && wp.data && wp.data.select) {
-                var editorStore = wp.data.select('core/editor');
-                if (editorStore && typeof editorStore.getCurrentPostId === 'function') {
-                    var bId = editorStore.getCurrentPostId();
-                    if (bId) { postId = bId; }
-                }
+
+            var modalHtml = '<div id="gemini-ai-popup-overlay" class="gemini-product-modal-overlay gemini-modal-overlay">' +
+                '<div id="gemini-ai-popup-modal" class="gemini-product-modal gemini-modal">' +
+                '<button type="button" class="gemini-ai-popup-close">×</button>' +
+                '<form id="gemini-ai-generic-form">';
+
+            if (type === 'blog-post') {
+                modalHtml +=
+                    '<label class="gemini-field-blog-keywords">کلمه کلیدی<br><input type="text" id="blog_keyword_input_modal" class="regular-text gemini-tag-input" data-target="#blog_keywords_hidden_modal"></label>' +
+                    '<div class="gemini-tags-display" id="blog_keywords_display_modal"></div>' +
+                    '<input type="hidden" name="blog_keywords" id="blog_keywords_hidden_modal" value="">' +
+                    '<label class="gemini-field-suggested-title">عنوان پیشنهادی (اختیاری)<br><input type="text" name="blog_suggested_title" class="regular-text"></label>' +
+                    '<label class="gemini-field-site-name">نام سایت شما(اختیاری)<br><input type="text" name="site_name" value="' + (geminiAiWriterAdmin.defaultSiteName || '') + '" class="regular-text"></label>';
+            } else if (type === 'blog-category') {
+                modalHtml +=
+                    '<label class="gemini-field-blog-keywords">کلمه کلیدی<br><input type="text" id="blog_keyword_input_modal" class="regular-text gemini-tag-input" data-target="#blog_keywords_hidden_modal"></label>' +
+                    '<div class="gemini-tags-display" id="blog_keywords_display_modal"></div>' +
+                    '<input type="hidden" name="blog_keywords" id="blog_keywords_hidden_modal" value="">' +
+                    '<label class="gemini-field-site-name">نام سایت شما(اختیاری)<br><input type="text" name="site_name" value="' + (geminiAiWriterAdmin.defaultSiteName || '') + '" class="regular-text"></label>' +
+                    '<input type="hidden" name="blog_category_mode" value="' + (termId ? 'existing' : 'new') + '">' +
+                    '<input type="hidden" name="existing_blog_category" value="' + (termId || '') + '">';
+            } else if (type === 'product-category') {
+                modalHtml +=
+                    '<label class="gemini-field-blog-keywords">کلمه کلیدی<br><input type="text" id="blog_keyword_input_modal" class="regular-text gemini-tag-input" data-target="#blog_keywords_hidden_modal"></label>' +
+                    '<div class="gemini-tags-display" id="blog_keywords_display_modal"></div>' +
+                    '<input type="hidden" name="blog_keywords" id="blog_keywords_hidden_modal" value="">' +
+                    '<label class="gemini-field-site-name">نام سایت شما(اختیاری)<br><input type="text" name="site_name" value="' + (geminiAiWriterAdmin.defaultSiteName || '') + '" class="regular-text"></label>' +
+                    '<input type="hidden" name="product_category_mode" value="' + (termId ? 'existing' : 'new') + '">' +
+                    '<input type="hidden" name="existing_product_category" value="' + (termId || '') + '">';
+            } else if (type === 'brand-content') {
+                modalHtml +=
+                    '<label class="gemini-field-brand-content-name">نام برند<br><input type="text" name="brand_content_name" class="regular-text"></label>' +
+                    '<label class="gemini-field-brand-english-name">نام انگلیسی برند (اختیاری)<br><input type="text" name="brand_english_name" class="regular-text"></label>' +
+                    '<label class="gemini-field-site-name">نام سایت شما(اختیاری)<br><input type="text" name="brand_site_name" value="' + (geminiAiWriterAdmin.defaultSiteName || '') + '" class="regular-text"></label>' +
+                    '<input type="hidden" name="brand_mode" value="' + (termId ? 'existing' : 'new') + '">' +
+                    '<input type="hidden" name="existing_brand" value="' + (termId || '') + '">';
             }
 
-            function openModal(kw) {
-                var url = baseUrl;
-                if (kw) {
-                    url += '&focus_keywords=' + encodeURIComponent(kw);
-                }
-                var modalHtml = '<div id="gemini-ai-popup-overlay" class="gemini-product-modal-overlay gemini-modal-overlay">' +
-                    '<div id="gemini-ai-popup-modal" class="gemini-product-modal gemini-modal">' +
-                    '<button type="button" class="gemini-ai-popup-close">×</button>' +
-                    '<iframe src="' + url + '" style="width:100%;height:80vh;border:0;\"></iframe>' +
-                    '</div></div>';
-                $('body').append(modalHtml);
-                if (!kw && geminiAiWriterAdmin.seoKeywordNotFoundText) {
-                    alert(geminiAiWriterAdmin.seoKeywordNotFoundText);
-                }
-            }
+            modalHtml +=
+                '<label class="gemini-field-extra-instructions">' + (geminiAiWriterAdmin.extraInstructionsLabel || 'دستورالعمل اضافی (اختیاری)') + '<br><textarea name="prompt_instructions" rows="3" class="large-text code"></textarea></label>' +
+                '<input type="hidden" name="gemini_content_type" value="' + type + '">' +
+                '<input type="hidden" name="gemini_generate_nonce" value="' + geminiAiWriterAdmin.generateContentNonce + '">' +
+                '<input type="hidden" name="process_immediately" id="generic_process_immediately" value="0">' +
+                '<button type="submit" class="button button-primary gemini-generic-submit">' + (geminiAiWriterAdmin.generateButtonDefaultText || 'افزودن به صف تولید') + '</button>' +
+                '<button type="button" class="button gemini-generic-draft-submit">' + (geminiAiWriterAdmin.generateAndDraftButtonText || 'تولید و پیش‌نویس') + '</button>' +
+                '</form></div></div>';
 
-            if (postId) {
-                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
-                    action: 'gemini_get_focus_keywords',
-                    nonce: geminiAiWriterAdmin.getFocusKeywordNonce,
-                    post_id: postId
-                }, function(resp) {
-                    if (resp && resp.success && resp.data && resp.data.keywords) {
-                        openModal(resp.data.keywords);
-                    } else {
-                        openModal('');
-                    }
-                }).fail(function() { openModal(''); });
-            } else {
-                openModal('');
+            $('body').append(modalHtml);
+            if ($('#blog_keyword_input_modal').length) {
+                initGeminiTagInput($('#blog_keyword_input_modal'));
             }
         };
 
@@ -1144,6 +1148,49 @@
             window.geminiAiWriterOpenModal(type, rewriteId, termId);
         });
 
+        $(document).on('click', '.gemini-generic-draft-submit', function(e) {
+            e.preventDefault();
+            $('#generic_process_immediately').val('1');
+            $('#gemini-ai-generic-form').trigger('submit');
+        });
+
+        $(document).on('click', '.gemini-generic-submit', function() {
+            $('#generic_process_immediately').val('0');
+        });
+
+        $(document).on('submit', '#gemini-ai-generic-form', function(e) {
+            e.preventDefault();
+            var $form = $(this);
+            var $btn = $form.find('.gemini-generic-submit');
+            var $feedback = $('#gemini-generic-feedback');
+            if (!$feedback.length) {
+                $feedback = $('<div id="gemini-generic-feedback" style="margin-top:10px;"></div>').appendTo($form);
+            }
+            $btn.prop('disabled', true).text(geminiAiWriterAdmin.processingText || 'در حال پردازش...');
+            $feedback.text(geminiAiWriterAdmin.processingText || 'در حال پردازش...').css('color','blue');
+
+            var formData = $form.serialize();
+            formData += '&action=gemini_generate_content';
+            var providerVal = $('#gemini_ai_provider_setting').val();
+            if (typeof providerVal === 'undefined') { providerVal = geminiAiWriterAdmin.defaultAiProvider || 'google'; }
+            formData += '&gemini_ai_provider=' + encodeURIComponent(providerVal);
+            var googleModelVal = $('#gemini_google_model_setting').val();
+            if (typeof googleModelVal === 'undefined') { googleModelVal = geminiAiWriterAdmin.defaultGoogleModel || 'gemini-2.5-flash'; }
+            formData += '&gemini_google_model=' + encodeURIComponent(googleModelVal);
+            var internetUsageVal = $('#gemini_internet_usage_setting').val();
+            if (typeof internetUsageVal === 'undefined') { internetUsageVal = geminiAiWriterAdmin.currentInternetUsage || 'enabled'; }
+            formData += '&gemini_internet_usage=' + encodeURIComponent(internetUsageVal);
+
+            $.post(geminiAiWriterAdmin.adminAjaxUrl, formData, function(response) {
+                $(document).trigger('gemini_post_generation_response', response);
+            }).fail(function(jqXHR, textStatus, errorThrown) {
+                $(document).trigger('gemini_post_generation_response', {
+                    success: false,
+                    message: (geminiAiWriterAdmin.processingErrorText || 'خطا:') + ' ' + errorThrown
+                });
+            });
+        });
+
         $(document).on('gemini_post_generation_response', function(e, resp) {
             if (resp && resp.message) {
                 alert(resp.message);
@@ -1152,6 +1199,7 @@
                 window.location.href = resp.edit_link;
             }
             $('#gemini-post-loading-overlay').remove();
+            $('#gemini-ai-popup-overlay').remove();
         });
 
         $(document).on('click', '.gemini-ai-popup-close, #gemini-ai-popup-overlay, .gemini-modal-overlay', function() {
