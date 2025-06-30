@@ -89,7 +89,8 @@
     background-color: #f9e5e5; /* پس زمینه قرمز روشن */
 }
 
-/* Modal for product generation */
+/* Generic modal overlay */
+.gemini-modal-overlay,
 .gemini-product-modal-overlay {
     position: fixed;
     top: 0;
@@ -113,7 +114,9 @@
 
 #gemini-product-modal,
 #gemini-product-detail-modal,
-#gemini-queue-modal {
+#gemini-queue-modal,
+#gemini-ai-popup-modal,
+.gemini-modal {
     background: #fff;
     padding: 24px;
     max-width: 70vw;
