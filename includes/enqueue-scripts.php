@@ -77,7 +77,6 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
 
     // flag for standard post edit/create pages
     $is_post_page = (
-    $is_elementor_editor = ( 'post.php' === $hook_suffix && isset( $_GET['action'] ) && 'elementor' === $_GET['action'] );
         (
             'post.php' === $hook_suffix &&
             isset( $_GET['post'] ) &&
@@ -87,6 +86,13 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             'post-new.php' === $hook_suffix &&
             ( ! isset( $_GET['post_type'] ) || 'post' === $_GET['post_type'] )
         )
+    );
+
+    // flag for Elementor editor
+    $is_elementor_editor = (
+        'post.php' === $hook_suffix &&
+        isset( $_GET['action'] ) &&
+        'elementor' === $_GET['action']
     );
 
     // صفحه ویرایش ترم‌ها
