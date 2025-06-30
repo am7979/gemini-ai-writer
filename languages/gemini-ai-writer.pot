@@ -239,11 +239,6 @@ msgstr ""
 #: includes/queue-handler.php:482
 msgid "خطا در ذخیره محتوای تولید شده: "
 msgstr ""
-
-#: admin/handle-form.php:684 includes/queue-handler.php:495
-msgid "Content generated and saved successfully."
-msgstr ""
-
 #: admin/handle-form.php:744
 msgid "نامک دستورالعمل نامعتبر است."
 msgstr ""
@@ -1125,7 +1120,7 @@ msgstr ""
 msgid "برند با موفقیت ایجاد شد."
 msgstr ""
 
-#: includes/queue-handler.php:467
+#: includes/queue-handler.php:467 includes/queue-handler.php:495 admin/handle-form.php:684
 msgid "محتوا با موفقیت تولید و ذخیره شد."
 msgstr ""
 
