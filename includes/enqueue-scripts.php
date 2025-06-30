@@ -45,6 +45,12 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
         || ( isset( $_GET['page'] ) && 'gemini-ai-writer-logs' === $_GET['page'] )
     );
 
+    // صفحه فهرست نوشته‌ها
+    $is_post_list_page = ( 'edit.php' === $hook_suffix && ( ! isset( $_GET['post_type'] ) || 'post' === $_GET['post_type'] ) );
+
+    // صفحه فهرست دسته‌ها و برچسب‌ها
+    $is_term_list_page = ( 'edit-tags.php' === $hook_suffix );
+
     // صفحه فهرست محصولات ووکامرس
     $is_product_list_page = ( 'edit.php' === $hook_suffix && isset( $_GET['post_type'] ) && 'product' === $_GET['post_type'] );
 
@@ -102,7 +108,7 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
     );
 
     // اگر در هیچ یک از صفحات هدف نبودیم، فایل‌ها را بارگذاری نکن
-    if ( ! $is_generate_page && ! $is_product_list_page && ! $is_product_single_page && ! $is_post_single_page && ! $is_post_page && ! $is_elementor_editor && ! $is_term_edit_page && ! $is_instructions_page && ! $is_queue_page && ! $is_logs_page ) {
+    if ( ! $is_generate_page && ! $is_product_list_page && ! $is_post_list_page && ! $is_product_single_page && ! $is_post_single_page && ! $is_post_page && ! $is_elementor_editor && ! $is_term_edit_page && ! $is_term_list_page && ! $is_instructions_page && ! $is_queue_page && ! $is_logs_page ) {
         if ( defined( 'GEMINI_AI_WRITER_DEBUG' ) && GEMINI_AI_WRITER_DEBUG ) {
             error_log( 'Gemini AI Writer: scripts skipped on page ' . $hook_suffix );
             if ( gemini_ai_writer_user_can() ) {
