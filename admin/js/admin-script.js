@@ -438,8 +438,8 @@
                 console.log('[MohtavaKav] .gemini-generate-product clicked', productId);
             }
 
-            var modalHtml = '<div id="gemini-product-modal-overlay" class="gemini-product-modal-overlay">' +
-                '<div id="gemini-product-modal" class="gemini-product-modal">' +
+            var modalHtml = '<div id="gemini-product-modal-overlay" class="gemini-product-modal-overlay gemini-modal-overlay">' +
+                '<div id="gemini-product-modal" class="gemini-product-modal gemini-modal">' +
                 '<button class="gemini-product-close" type="button">×</button>' +
                 '<p>' + (geminiAiWriterAdmin.chooseProductActionText || 'یک گزینه را انتخاب کنید:') + '</p>' +
                 '<div class="gemini-product-actions">' +
@@ -452,12 +452,12 @@
             $('body').append(modalHtml);
         });
 
-        $(document).on('click', '.gemini-product-close, #gemini-product-modal-overlay', function() {
-            $('#gemini-product-modal-overlay').remove();
+        $(document).on('click', '.gemini-product-close, #gemini-product-modal-overlay, .gemini-modal-overlay', function() {
+            $('.gemini-modal-overlay').remove();
             $('#gemini-product-loading-overlay').remove();
         });
 
-        $(document).on('click', '#gemini-product-modal', function(e) {
+        $(document).on('click', '#gemini-product-modal, .gemini-modal', function(e) {
             e.stopPropagation();
         });
 
@@ -472,7 +472,7 @@
             $('#gemini-product-modal-overlay').remove();
 
             if (mode === 'rewrite') {
-                var loadingHtml = '<div id="gemini-product-loading-overlay" class="gemini-product-modal-overlay"><div class="gemini-loading-message">' + (geminiAiWriterAdmin.rewriteLoadingText || 'برای بازنویسی ارسال شد لطفا کمی صبر کنید') + '</div></div>';
+                var loadingHtml = '<div id="gemini-product-loading-overlay" class="gemini-product-modal-overlay gemini-modal-overlay"><div class="gemini-loading-message">' + (geminiAiWriterAdmin.rewriteLoadingText || 'برای بازنویسی ارسال شد لطفا کمی صبر کنید') + '</div></div>';
                 $('body').append(loadingHtml);
 
                 $.post(geminiAiWriterAdmin.adminAjaxUrl, {
@@ -497,8 +497,8 @@
             var brand = $trigger.data('brand') || '';
             var identifierReadonly = ($trigger.data('sku') && $trigger.data('sku').toString().trim() !== '') ? ' readonly' : '';
 
-            var detailHtml = '<div id="gemini-product-detail-overlay" class="gemini-product-modal-overlay">' +
-                '<div id="gemini-product-detail-modal" class="gemini-product-modal">' +
+            var detailHtml = '<div id="gemini-product-detail-overlay" class="gemini-product-modal-overlay gemini-modal-overlay">' +
+                '<div id="gemini-product-detail-modal" class="gemini-product-modal gemini-modal">' +
                 '<button class="gemini-product-close" type="button">×</button>' +
                 '<form id="gemini-product-detail-form">' +
                 '<label class="gemini-field-product-name">' + (geminiAiWriterAdmin.productNameLabel || 'نام محصول') + '<br><input type="text" name="product_name" value="' + name + '" class="regular-text" required></label>' +
@@ -578,11 +578,11 @@
             });
         });
 
-        $(document).on('click', '.gemini-product-close, #gemini-product-detail-overlay', function() {
-            $('#gemini-product-detail-overlay').remove();
+        $(document).on('click', '.gemini-product-close, #gemini-product-detail-overlay, .gemini-modal-overlay', function() {
+            $('.gemini-modal-overlay').remove();
         });
 
-        $(document).on('click', '#gemini-product-detail-modal', function(e) {
+        $(document).on('click', '#gemini-product-detail-modal, .gemini-modal', function(e) {
             e.stopPropagation();
         });
 
@@ -941,8 +941,8 @@
            $.post(geminiAiWriterAdmin.adminAjaxUrl, params, function(resp) {
                 if (debug && loggingEnabled) { console.log('[MohtavaKav] queue details response', resp); }
                 if (resp && resp.success) {
-                    var modalHtml = '<div id="gemini-queue-modal-overlay" class="gemini-product-modal-overlay">' +
-                        '<div id="gemini-queue-modal" class="gemini-product-modal">' +
+                    var modalHtml = '<div id="gemini-queue-modal-overlay" class="gemini-product-modal-overlay gemini-modal-overlay">' +
+                        '<div id="gemini-queue-modal" class="gemini-product-modal gemini-modal">' +
                         '<button type="button" class="gemini-queue-modal-close">×</button>' +
                         resp.data +
                         '</div></div>';
@@ -956,11 +956,11 @@
             });
         });
 
-        $(document).on('click', '.gemini-queue-modal-close, #gemini-queue-modal-overlay', function() {
-            $('#gemini-queue-modal-overlay').remove();
+        $(document).on('click', '.gemini-queue-modal-close, #gemini-queue-modal-overlay, .gemini-modal-overlay', function() {
+            $('.gemini-modal-overlay').remove();
         });
 
-        $(document).on('click', '#gemini-queue-modal', function(e) {
+        $(document).on('click', '#gemini-queue-modal, .gemini-modal', function(e) {
             e.stopPropagation();
         });
 
@@ -1054,8 +1054,8 @@
                 if (kw) {
                     url += '&focus_keywords=' + encodeURIComponent(kw);
                 }
-                var modalHtml = '<div id="gemini-ai-popup-overlay" class="gemini-product-modal-overlay">' +
-                    '<div id="gemini-ai-popup-modal" class="gemini-product-modal">' +
+                var modalHtml = '<div id="gemini-ai-popup-overlay" class="gemini-product-modal-overlay gemini-modal-overlay">' +
+                    '<div id="gemini-ai-popup-modal" class="gemini-product-modal gemini-modal">' +
                     '<button type="button" class="gemini-ai-popup-close">×</button>' +
                     '<iframe src="' + url + '" style="width:100%;height:80vh;border:0;\"></iframe>' +
                     '</div></div>';
@@ -1090,11 +1090,11 @@
             window.geminiAiWriterOpenModal(type, rewriteId, termId);
         });
 
-        $(document).on('click', '.gemini-ai-popup-close, #gemini-ai-popup-overlay', function() {
-            $('#gemini-ai-popup-overlay').remove();
+        $(document).on('click', '.gemini-ai-popup-close, #gemini-ai-popup-overlay, .gemini-modal-overlay', function() {
+            $('.gemini-modal-overlay').remove();
         });
 
-        $(document).on('click', '#gemini-ai-popup-modal', function(e) {
+        $(document).on('click', '#gemini-ai-popup-modal, .gemini-modal', function(e) {
             e.stopPropagation();
         });
 
