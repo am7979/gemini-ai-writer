@@ -42,6 +42,27 @@ function gemini_ai_writer_set_dns_servers( $handle, $parsed_args, $url ) {
 add_action( 'http_api_curl', 'gemini_ai_writer_set_dns_servers', 10, 3 );
 
 /**
+ * Check if cURL and custom DNS option are available.
+ *
+ * @return true|WP_Error True when requirements met or WP_Error otherwise.
+ */
+function gemini_ai_writer_dns_requirements_met() {
+    if ( ! function_exists( 'curl_version' ) ) {
+        return new WP_Error(
+            'curl_missing',
+            __( 'برای استفاده از DNS سفارشی لازم است افزونه cURL بر روی سرور فعال باشد.', 'gemini-ai-writer' )
+        );
+    }
+    if ( ! defined( 'CURLOPT_DNS_SERVERS' ) ) {
+        return new WP_Error(
+            'curlopt_missing',
+            __( 'نسخه فعلی cURL از قابلیت تنظیم DNS سفارشی پشتیبانی نمی‌کند.', 'gemini-ai-writer' )
+        );
+    }
+    return true;
+}
+
+/**
  * Ensure cURL transport is used when custom DNS is configured.
  */
 function gemini_ai_writer_force_curl_for_dns( $transports ) {
@@ -62,23 +83,12 @@ function gemini_ai_writer_dns_init() {
         return;
     }
 
-    if ( ! function_exists( 'curl_version' ) ) {
+    $check = gemini_ai_writer_dns_requirements_met();
+    if ( is_wp_error( $check ) ) {
         if ( is_admin() && gemini_ai_writer_user_can() ) {
-            add_action( 'admin_notices', function() {
-                echo '<div class="notice notice-error"><p>' .
-                    esc_html__( 'برای استفاده از DNS سفارشی لازم است افزونه cURL بر روی سرور فعال باشد.', 'gemini-ai-writer' ) .
-                    '</p></div>';
-            } );
-        }
-        return;
-    }
-
-    if ( ! defined( 'CURLOPT_DNS_SERVERS' ) ) {
-        if ( is_admin() && gemini_ai_writer_user_can() ) {
-            add_action( 'admin_notices', function() {
-                echo '<div class="notice notice-error"><p>' .
-                    esc_html__( 'نسخه فعلی cURL از قابلیت تنظیم DNS سفارشی پشتیبانی نمی‌کند.', 'gemini-ai-writer' ) .
-                    '</p></div>';
+            $msg = $check->get_error_message();
+            add_action( 'admin_notices', function() use ( $msg ) {
+                echo '<div class="notice notice-error"><p>' . esc_html( $msg ) . '</p></div>';
             } );
         }
         return;

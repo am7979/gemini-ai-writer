@@ -556,6 +556,12 @@ function gemini_ai_writer_ajax_test_dns() {
         wp_send_json( $response );
     }
 
+    $check = gemini_ai_writer_dns_requirements_met();
+    if ( is_wp_error( $check ) ) {
+        $response['data'] = $check->get_error_message();
+        wp_send_json( $response );
+    }
+
     $dns1 = isset( $_POST['dns1'] ) ? sanitize_text_field( $_POST['dns1'] ) : '';
     $dns2 = isset( $_POST['dns2'] ) ? sanitize_text_field( $_POST['dns2'] ) : '';
     $servers = trim( $dns1 . ',' . $dns2, ',' );
