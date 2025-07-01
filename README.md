@@ -52,6 +52,16 @@ define( 'GEMINI_AI_WRITER_DEBUG', true );
 
 2. Reload the admin page and open your browser's developer tools console. All debug messages are prefixed with `[MohtavaKav]` so you can easily tell them apart from logs created by other plugins.
 
+## Custom DNS
+
+If API requests fail, enable **Custom DNS** in the plugin settings. Choose one of three modes:
+
+1. **DNS Servers** – sets `CURLOPT_DNS_SERVERS` with your chosen servers.
+2. **DNS over HTTPS** – uses `CURLOPT_DOH_URL` and a DoH provider URL.
+3. **Resolve** – resolves the host via `nslookup` on a selected DNS server and applies `CURLOPT_RESOLVE`.
+
+Each mode requires support for the related cURL option on your server.
+
 ## Third-party libraries
 
 This plugin bundles [Parsedown](https://github.com/erusev/parsedown) for converting Markdown output into HTML. Parsedown is released under the MIT License. A copy of the license is provided in `includes/lib/Parsedown-LICENSE.txt`.
