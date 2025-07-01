@@ -106,9 +106,6 @@ msgstr ""
 msgid "ارتباط برقرار شد."
 msgstr ""
 
-#: includes/enqueue-scripts.php:186
-msgid "خطا در ارتباط DNS."
-msgstr ""
 
 #: includes/enqueue-scripts.php:190
 msgid "تنظیمات استفاده از اینترنت ذخیره شد."
@@ -371,21 +368,6 @@ msgstr ""
 msgid "تولید شده با AI"
 msgstr ""
 
-#: includes/dns-config.php:134
-msgid "برای استفاده از DNS سفارشی لازم است افزونه cURL بر روی سرور فعال باشد."
-msgstr ""
-
-#: includes/dns-config.php:144
-msgid "نسخه فعلی cURL از قابلیت تنظیم DNS سفارشی پشتیبانی نمی‌کند."
-msgstr ""
-
-#: includes/dns-config.php:151
-msgid "cURL در این سرور از DNS over HTTPS پشتیبانی نمی‌کند."
-msgstr ""
-
-#: includes/dns-config.php:158
-msgid "cURL در این سرور از گزینه RESOLVE پشتیبانی نمی‌کند."
-msgstr ""
 
 #: includes/encryption.php:22 includes/encryption.php:43
 msgid "برای رمزنگاری کلید API نیاز به افزونه OpenSSL است."
@@ -928,39 +910,6 @@ msgid ""
 "استفاده کند."
 msgstr ""
 
-#: admin/settings-fields.php:63
-msgid "استفاده از DNS سفارشی"
-msgstr ""
-
-#: admin/settings-fields.php:72
-msgid "DNS Servers"
-msgstr ""
-
-#: admin/settings-fields.php:73
-msgid "DNS over HTTPS"
-msgstr ""
-
-#: admin/settings-fields.php:74
-msgid "Resolve"
-msgstr ""
-
-#: admin/settings-fields.php:83
-msgid "سفارشی"
-msgstr ""
-
-#: admin/settings-fields.php:108
-msgid "تست DNS"
-msgstr ""
-
-#: admin/settings-fields.php:111
-msgid ""
-"اگر تست API با خطا مواجه شد، این گزینه را فعال کنید و یکی از DNS‌ها را انتخاب "
-"نمایید."
-msgstr ""
-
-#: admin/settings-fields.php:114
-msgid "سرور شما از cURL و قابلیت DNS سفارشی پشتیبانی می‌کند."
-msgstr ""
 
 #: admin/handle-form.php:15
 msgid ""
@@ -1129,13 +1078,6 @@ msgid ""
 "باشد)."
 msgstr ""
 
-#: admin/handle-form.php:593 admin/handle-form.php:613
-msgid "مقدار DNS نامعتبر است."
-msgstr ""
-
-#: admin/handle-form.php:602
-msgid "آدرس DoH نامعتبر است."
-msgstr ""
 
 #: admin/handle-form.php:677
 msgid "برای این عملیات نیاز به ووکامرس است."
