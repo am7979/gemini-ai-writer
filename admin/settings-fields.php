@@ -92,11 +92,15 @@ function gemini_ai_writer_render_dns_fields() {
                 <button type="button" class="button" id="gemini-test-dns-btn"<?php echo $btn_disabled; ?>><?php _e( 'تست DNS', 'gemini-ai-writer' ); ?></button>
                 <span id="gemini-test-dns-status"></span>
             </div>
-            <p class="description"><?php _e( 'اگر در ارتباط با Gemini مشکل userlocation دارید، این گزینه را فعال کنید و یکی از DNS‌ها را انتخاب نمایید.', 'gemini-ai-writer' ); ?></p>
+            <p class="description"><?php _e( 'اگر تست API با خطا مواجه شد، این گزینه را فعال کنید و یکی از DNS‌ها را انتخاب نمایید.', 'gemini-ai-writer' ); ?></p>
             <?php
+            $status_color = 'green';
+            $status_msg   = __( 'سرور شما از cURL و قابلیت DNS سفارشی پشتیبانی می‌کند.', 'gemini-ai-writer' );
             if ( is_wp_error( $dns_check ) ) {
-                echo '<p class="description error">' . esc_html( $dns_check->get_error_message() ) . '</p>';
+                $status_msg   = $dns_check->get_error_message();
+                $status_color = ( 'curl_missing' === $dns_check->get_error_code() ) ? 'red' : 'orange';
             }
+            echo '<p class="description" style="color:' . esc_attr( $status_color ) . ';">' . esc_html( $status_msg ) . '</p>';
             ?>
         </td>
     </tr>

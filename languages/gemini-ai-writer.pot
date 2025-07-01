@@ -909,7 +909,11 @@ msgid "تست DNS"
 msgstr ""
 
 #: admin/settings-fields.php:93
-msgid "اگر در ارتباط با Gemini مشکل userlocation دارید، این گزینه را فعال کنید و یکی از DNS‌ها را انتخاب نمایید."
+msgid "اگر تست API با خطا مواجه شد، این گزینه را فعال کنید و یکی از DNS‌ها را انتخاب نمایید."
+msgstr ""
+
+#: admin/settings-fields.php:101
+msgid "سرور شما از cURL و قابلیت DNS سفارشی پشتیبانی می‌کند."
 msgstr ""
 
 #: includes/admin-filters.php:22
