@@ -90,7 +90,7 @@ function gemini_ai_writer_render_dns_fields() {
                 <button type="button" class="button" id="gemini-test-dns-btn"><?php _e( 'تست DNS', 'gemini-ai-writer' ); ?></button>
                 <span id="gemini-test-dns-status"></span>
             </div>
-            <p class="description"><?php _e( 'در صورت نیاز برای استفاده از DNS سفارشی.', 'gemini-ai-writer' ); ?></p>
+            <p class="description"><?php _e( 'اگر در ارتباط با Gemini مشکل userlocation دارید، این گزینه را فعال کنید و یکی از DNS‌ها را انتخاب نمایید.', 'gemini-ai-writer' ); ?></p>
         </td>
     </tr>
     <?php
