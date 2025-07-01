@@ -64,20 +64,6 @@ function gemini_ai_writer_render_settings_page() {
                             <p class="description"><?php _e( 'انتخاب کنید کدام نقش‌ها امکان استفاده از افزونه را داشته باشند.', 'gemini-ai-writer' ); ?></p>
                         </td>
                     </tr>
-                    <!-- فیلد انتخاب ارائه‌دهنده هوش مصنوعی -->
-                    <tr valign="top">
-                        <th scope="row">
-                            <label for="gemini_ai_provider_setting"><?php _e( 'ارائه‌دهنده هوش مصنوعی', 'gemini-ai-writer' ); ?></label>
-                        </th>
-                        <td>
-                            <?php $selected_provider = get_option( 'gemini_ai_writer_ai_provider', 'google' ); ?>
-                            <select name="gemini_ai_provider_setting" id="gemini_ai_provider_setting">
-                                <option value="google" <?php selected( $selected_provider, 'google' ); ?>>Google</option>
-                                <option value="coming-soon" disabled><?php _e( 'به زودی مدل‌های جدید اضافه می‌گردد', 'gemini-ai-writer' ); ?></option>
-                            </select>
-                            <p class="description"><?php _e( 'ابتدا ارائه‌دهنده هوش مصنوعی را انتخاب کنید.', 'gemini-ai-writer' ); ?></p>
-                        </td>
-                    </tr>
                     <?php if ( 'gemini-ai-writer' === $page_slug ) : ?>
                     <tr valign="top">
                         <th scope="row">
