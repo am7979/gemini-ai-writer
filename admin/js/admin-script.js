@@ -133,10 +133,13 @@
         var $internetUsageStatusSpan = $('#gemini-internet-usage-status-setting');
         var $dnsEnabledDropdown = $('#gemini_dns_enabled');
         var $dnsSettingsDiv = $('#gemini-dns-settings');
+        var $dnsModeSelect = $('#gemini_dns_mode');
         var $dnsPresetSelect = $('#gemini_dns_preset_select');
         var $dnsCustomWrapper = $('#gemini-dns-custom');
         var $dnsCustom1 = $('#gemini_dns_custom_1');
         var $dnsCustom2 = $('#gemini_dns_custom_2');
+        var $dohUrl = $('#gemini_doh_url');
+        var $nslookupDns = $('#gemini_nslookup_dns');
         var $dnsTestButton = $('#gemini-test-dns-btn');
         var $dnsTestStatus = $('#gemini-test-dns-status');
 
@@ -156,9 +159,20 @@
             }
         }
 
+        function toggleDnsMode() {
+            var mode = $dnsModeSelect.val();
+            $('#gemini-dns-mode-servers').toggle(mode === 'servers');
+            $('#gemini-dns-mode-doh').toggle(mode === 'doh');
+            $('#gemini-dns-mode-resolve').toggle(mode === 'resolve');
+        }
+
         if ($dnsEnabledDropdown.length) {
             toggleDnsSection();
             $dnsEnabledDropdown.on('change', toggleDnsSection);
+        }
+        if ($dnsModeSelect.length) {
+            toggleDnsMode();
+            $dnsModeSelect.on('change', toggleDnsMode);
         }
         if ($dnsPresetSelect.length) {
             toggleDnsCustom();
@@ -166,24 +180,33 @@
         }
         if ($dnsTestButton.length) {
             $dnsTestButton.on('click', function(){
-                var preset = $dnsPresetSelect.val();
-                var dns1 = '', dns2 = '';
-                if (preset === 'custom') {
-                    dns1 = $dnsCustom1.val().trim();
-                    dns2 = $dnsCustom2.val().trim();
-                } else {
-                    var parts = preset.split(',');
-                    dns1 = parts[0] || '';
-                    dns2 = parts[1] || '';
-                }
-                $dnsTestStatus.text(geminiAiWriterAdmin.testingText || 'در حال آزمون...').css('color','blue');
-                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                var mode = $dnsModeSelect.val();
+                var data = {
                     action: 'gemini_test_dns',
                     nonce: geminiAiWriterAdmin.testDnsNonce,
-                    dns1: dns1,
-                    dns2: dns2
-                }, function(resp){
-                    if (debug) { console.log('[MohtavaKav] dns test', {dns1:dns1,dns2:dns2}, resp); }
+                    mode: mode
+                };
+                if (mode === 'servers') {
+                    var preset = $dnsPresetSelect.val();
+                    var dns1 = '', dns2 = '';
+                    if (preset === 'custom') {
+                        dns1 = $dnsCustom1.val().trim();
+                        dns2 = $dnsCustom2.val().trim();
+                    } else {
+                        var parts = preset.split(',');
+                        dns1 = parts[0] || '';
+                        dns2 = parts[1] || '';
+                    }
+                    data.dns1 = dns1;
+                    data.dns2 = dns2;
+                } else if (mode === 'doh') {
+                    data.doh_url = $dohUrl.val().trim();
+                } else if (mode === 'resolve') {
+                    data.ns_server = $nslookupDns.val().trim();
+                }
+                $dnsTestStatus.text(geminiAiWriterAdmin.testingText || 'در حال آزمون...').css('color','blue');
+                $.post(geminiAiWriterAdmin.adminAjaxUrl, data, function(resp){
+                    if (debug) { console.log('[MohtavaKav] dns test', data, resp); }
                     if (resp.success) {
                         $dnsTestStatus.text(resp.data || (geminiAiWriterAdmin.dnsTestSuccessText || 'موفق')).css('color','green');
                     } else {
@@ -258,12 +281,21 @@
         if ($saveSettingsButton.length) {
             $saveSettingsButton.on('click', function() {
                var dnsServersVal = '';
+               var dohUrlVal = '';
+               var nslookupVal = '';
+               var dnsModeVal = $dnsModeSelect.val();
                if ($dnsEnabledDropdown.val() === 'enabled') {
-                    var presetVal = $dnsPresetSelect.val();
-                    if (presetVal === 'custom') {
-                        dnsServersVal = $dnsCustom1.val().trim() + ',' + $dnsCustom2.val().trim();
-                    } else {
-                        dnsServersVal = presetVal;
+                    if (dnsModeVal === 'servers') {
+                        var presetVal = $dnsPresetSelect.val();
+                        if (presetVal === 'custom') {
+                            dnsServersVal = $dnsCustom1.val().trim() + ',' + $dnsCustom2.val().trim();
+                        } else {
+                            dnsServersVal = presetVal;
+                        }
+                    } else if (dnsModeVal === 'doh') {
+                        dohUrlVal = $dohUrl.val().trim();
+                    } else if (dnsModeVal === 'resolve') {
+                        nslookupVal = $nslookupDns.val().trim();
                     }
                }
 
@@ -274,7 +306,10 @@
                     google_model: $googleModelDropdown.val(),
                     internet_usage: $internetUsageDropdown.val(),
                     dns_enabled: $dnsEnabledDropdown.val(),
+                    dns_mode: dnsModeVal,
                     dns_servers: dnsServersVal,
+                    doh_url: dohUrlVal,
+                    nslookup_dns: nslookupVal,
                     temperature: $tempInput.val(),
                     top_k: $topKInput.val(),
                     top_p: $topPInput.val(),

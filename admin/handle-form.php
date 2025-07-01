@@ -438,7 +438,10 @@ function gemini_ai_writer_ajax_save_all_settings() {
     $google_model  = isset( $_POST['google_model'] ) ? sanitize_text_field( $_POST['google_model'] ) : get_option( 'gemini_ai_writer_google_model', 'gemini-2.5-flash' );
     $internet_usage = isset( $_POST['internet_usage'] ) ? sanitize_text_field( $_POST['internet_usage'] ) : get_option( 'gemini_ai_writer_internet_usage', 'enabled' );
     $dns_enabled   = isset( $_POST['dns_enabled'] ) ? sanitize_text_field( $_POST['dns_enabled'] ) : get_option( 'gemini_ai_writer_dns_enabled', 'disabled' );
+    $dns_mode      = isset( $_POST['dns_mode'] ) ? sanitize_text_field( $_POST['dns_mode'] ) : get_option( 'gemini_ai_writer_dns_mode', 'servers' );
     $dns_servers   = isset( $_POST['dns_servers'] ) ? sanitize_text_field( $_POST['dns_servers'] ) : get_option( 'gemini_ai_writer_dns_servers', '' );
+    $doh_url       = isset( $_POST['doh_url'] ) ? esc_url_raw( $_POST['doh_url'] ) : get_option( 'gemini_ai_writer_doh_url', '' );
+    $nslookup_dns  = isset( $_POST['nslookup_dns'] ) ? sanitize_text_field( $_POST['nslookup_dns'] ) : get_option( 'gemini_ai_writer_nslookup_dns', '' );
     $temperature   = isset( $_POST['temperature'] ) ? floatval( $_POST['temperature'] ) : get_option( 'gemini_ai_writer_temperature', 0.7 );
     $top_k         = isset( $_POST['top_k'] ) ? intval( $_POST['top_k'] ) : get_option( 'gemini_ai_writer_top_k', 40 );
     $top_p         = isset( $_POST['top_p'] ) ? floatval( $_POST['top_p'] ) : get_option( 'gemini_ai_writer_top_p', 0.95 );
@@ -452,8 +455,11 @@ function gemini_ai_writer_ajax_save_all_settings() {
     if ( ! in_array( $internet_usage, ['enabled', 'disabled'], true ) ) {
         $internet_usage = 'enabled';
     }
-    if ( ! in_array( $dns_enabled, ['enabled', 'disabled'], true ) ) {
+    if ( ! in_array( $dns_enabled, [ 'enabled', 'disabled' ], true ) ) {
         $dns_enabled = 'disabled';
+    }
+    if ( ! in_array( $dns_mode, [ 'servers', 'doh', 'resolve' ], true ) ) {
+        $dns_mode = 'servers';
     }
 
     update_option( 'gemini_ai_writer_ai_provider', $ai_provider );
@@ -461,9 +467,24 @@ function gemini_ai_writer_ajax_save_all_settings() {
     update_option( 'gemini_ai_writer_internet_usage', $internet_usage );
     update_option( 'gemini_ai_writer_dns_enabled', $dns_enabled );
     if ( 'enabled' === $dns_enabled ) {
-        update_option( 'gemini_ai_writer_dns_servers', $dns_servers );
+        update_option( 'gemini_ai_writer_dns_mode', $dns_mode );
+        if ( 'servers' === $dns_mode ) {
+            update_option( 'gemini_ai_writer_dns_servers', $dns_servers );
+            update_option( 'gemini_ai_writer_doh_url', '' );
+            update_option( 'gemini_ai_writer_nslookup_dns', '' );
+        } elseif ( 'doh' === $dns_mode ) {
+            update_option( 'gemini_ai_writer_doh_url', $doh_url );
+            update_option( 'gemini_ai_writer_dns_servers', '' );
+            update_option( 'gemini_ai_writer_nslookup_dns', '' );
+        } else { // resolve
+            update_option( 'gemini_ai_writer_nslookup_dns', $nslookup_dns );
+            update_option( 'gemini_ai_writer_dns_servers', '' );
+            update_option( 'gemini_ai_writer_doh_url', '' );
+        }
     } else {
         update_option( 'gemini_ai_writer_dns_servers', '' );
+        update_option( 'gemini_ai_writer_doh_url', '' );
+        update_option( 'gemini_ai_writer_nslookup_dns', '' );
     }
     update_option( 'gemini_ai_writer_temperature', $temperature );
     update_option( 'gemini_ai_writer_top_k', $top_k );
@@ -556,26 +577,70 @@ function gemini_ai_writer_ajax_test_dns() {
         wp_send_json( $response );
     }
 
-    $check = gemini_ai_writer_dns_requirements_met();
+    $mode  = isset( $_POST['mode'] ) ? sanitize_text_field( $_POST['mode'] ) : 'servers';
+    $check = gemini_ai_writer_dns_requirements_met( $mode );
     if ( is_wp_error( $check ) ) {
         $response['data'] = $check->get_error_message();
         wp_send_json( $response );
     }
 
-    $dns1 = isset( $_POST['dns1'] ) ? sanitize_text_field( $_POST['dns1'] ) : '';
-    $dns2 = isset( $_POST['dns2'] ) ? sanitize_text_field( $_POST['dns2'] ) : '';
-    $servers = trim( $dns1 . ',' . $dns2, ',' );
-    if ( empty( $servers ) ) {
-        $response['data'] = __( 'مقدار DNS نامعتبر است.', 'gemini-ai-writer' );
-        wp_send_json( $response );
+    $hook = null;
+    if ( 'servers' === $mode ) {
+        $dns1 = isset( $_POST['dns1'] ) ? sanitize_text_field( $_POST['dns1'] ) : '';
+        $dns2 = isset( $_POST['dns2'] ) ? sanitize_text_field( $_POST['dns2'] ) : '';
+        $servers = trim( $dns1 . ',' . $dns2, ',' );
+        if ( empty( $servers ) ) {
+            $response['data'] = __( 'مقدار DNS نامعتبر است.', 'gemini-ai-writer' );
+            wp_send_json( $response );
+        }
+        $hook = function ( $handle ) use ( $servers ) {
+            curl_setopt( $handle, CURLOPT_DNS_SERVERS, $servers );
+        };
+    } elseif ( 'doh' === $mode ) {
+        $doh_url = isset( $_POST['doh_url'] ) ? esc_url_raw( $_POST['doh_url'] ) : '';
+        if ( empty( $doh_url ) ) {
+            $response['data'] = __( 'آدرس DoH نامعتبر است.', 'gemini-ai-writer' );
+            wp_send_json( $response );
+        }
+        $hook = function ( $handle ) use ( $doh_url ) {
+            if ( defined( 'CURLOPT_DOH_URL' ) ) {
+                curl_setopt( $handle, CURLOPT_DOH_URL, $doh_url );
+            }
+        };
+    } elseif ( 'resolve' === $mode ) {
+        $ns_server = isset( $_POST['ns_server'] ) ? sanitize_text_field( $_POST['ns_server'] ) : '';
+        if ( empty( $ns_server ) ) {
+            $response['data'] = __( 'مقدار DNS نامعتبر است.', 'gemini-ai-writer' );
+            wp_send_json( $response );
+        }
+        $hook = function ( $handle, $args, $url ) use ( $ns_server ) {
+            $host   = parse_url( $url, PHP_URL_HOST );
+            $scheme = parse_url( $url, PHP_URL_SCHEME );
+            $port   = ( 'https' === $scheme ) ? 443 : 80;
+            $cmd    = 'nslookup ' . escapeshellarg( $host ) . ' ' . escapeshellarg( $ns_server );
+            @exec( $cmd, $out, $ret );
+            if ( 0 === $ret ) {
+                $ip = '';
+                foreach ( $out as $line ) {
+                    if ( preg_match( '/^Address:\s*([0-9a-fA-F\.:]+)/', trim( $line ), $m ) ) {
+                        $ip = $m[1];
+                        break;
+                    }
+                }
+                if ( $ip && defined( 'CURLOPT_RESOLVE' ) ) {
+                    curl_setopt( $handle, CURLOPT_RESOLVE, [ "$host:$port:$ip" ] );
+                    curl_setopt( $handle, CURLOPT_HTTPHEADER, [ 'Host: ' . $host ] );
+                }
+            }
+        };
     }
-
-    $hook = function ( $handle ) use ( $servers ) {
-        curl_setopt( $handle, CURLOPT_DNS_SERVERS, $servers );
-    };
-    add_action( 'http_api_curl', $hook );
+    if ( $hook ) {
+        add_action( 'http_api_curl', $hook, 10, 3 );
+    }
     $result = wp_remote_get( 'https://generativelanguage.googleapis.com' );
-    remove_action( 'http_api_curl', $hook );
+    if ( $hook ) {
+        remove_action( 'http_api_curl', $hook, 10 );
+    }
 
     if ( is_wp_error( $result ) ) {
         $response['data'] = $result->get_error_message();
