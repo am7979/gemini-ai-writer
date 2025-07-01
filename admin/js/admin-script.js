@@ -159,46 +159,53 @@
             toggleProxySettings();
             $proxyEnabledDropdown.on('change', toggleProxySettings);
         }
+        function geminiTestSelectedProxy() {
+            var host, port, type;
+            if ($proxyChoiceSelect.val() === 'custom') {
+                host = $customProxyHost.val().trim();
+                port = $customProxyPort.val().trim();
+                type = $customProxyType.val();
+            } else {
+                var parts = $proxyChoiceSelect.val().split('|');
+                var hp = parts[0].split(':');
+                host = hp[0];
+                port = hp[1];
+                type = parts[1] || 'http';
+            }
+            if (!host || !port) {
+                $testProxyStatus.text('پراکسی نامعتبر است.').css('color','red');
+                return;
+            }
+            $testProxyStatus.text(geminiAiWriterAdmin.testingText || 'در حال آزمون...').css('color','blue');
+            $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                action: 'gemini_test_proxy',
+                nonce: geminiAiWriterAdmin.testProxyNonce,
+                proxy_host: host,
+                proxy_port: port,
+                proxy_type: type
+            }, function(response){
+                if (response.success) {
+                    $testProxyStatus.text(response.data).css('color','green');
+                } else {
+                    $testProxyStatus.text(response.data).css('color','red');
+                }
+            }).fail(function(){
+                $testProxyStatus.text(geminiAiWriterAdmin.apiKeyTestErrorText || 'خطا در تست کلید.').css('color','red');
+            });
+        }
+
         if ($proxyChoiceSelect.length) {
             toggleCustomProxy();
-            $proxyChoiceSelect.on('change', toggleCustomProxy);
+            $proxyChoiceSelect.on('change', function(){
+                toggleCustomProxy();
+                if ($proxyChoiceSelect.val() !== 'custom') {
+                    geminiTestSelectedProxy();
+                }
+            });
         }
 
         if ($testProxyButton.length) {
-            $testProxyButton.on('click', function(){
-                var host, port, type;
-                if ($proxyChoiceSelect.val() === 'custom') {
-                    host = $customProxyHost.val().trim();
-                    port = $customProxyPort.val().trim();
-                    type = $customProxyType.val();
-                } else {
-                    var parts = $proxyChoiceSelect.val().split('|');
-                    var hp = parts[0].split(':');
-                    host = hp[0];
-                    port = hp[1];
-                    type = parts[1] || 'http';
-                }
-                if (!host || !port) {
-                    $testProxyStatus.text('پراکسی نامعتبر است.').css('color','red');
-                    return;
-                }
-                $testProxyStatus.text(geminiAiWriterAdmin.testingText || 'در حال آزمون...').css('color','blue');
-                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
-                    action: 'gemini_test_proxy',
-                    nonce: geminiAiWriterAdmin.testProxyNonce,
-                    proxy_host: host,
-                    proxy_port: port,
-                    proxy_type: type
-                }, function(response){
-                    if (response.success) {
-                        $testProxyStatus.text(response.data).css('color','green');
-                    } else {
-                        $testProxyStatus.text(response.data).css('color','red');
-                    }
-                }).fail(function(){
-                    $testProxyStatus.text(geminiAiWriterAdmin.apiKeyTestErrorText || 'خطا در تست کلید.').css('color','red');
-                });
-            });
+            $testProxyButton.on('click', geminiTestSelectedProxy);
         }
 
         var $internetUsageDropdown = $('#gemini_internet_usage_setting');

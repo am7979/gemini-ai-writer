@@ -1186,3 +1186,7 @@ msgstr ""
 #: admin/handle-form.php
 msgid "کلید API موجود نیست."
 msgstr ""
+
+#: admin/admin-page-content.php
+msgid "پس از انتخاب، پراکسی به صورت خودکار آزمایش می‌شود."
+msgstr ""

@@ -157,6 +157,7 @@ function gemini_ai_writer_render_settings_page() {
                                 <?php _e( 'تست ارتباط', 'gemini-ai-writer' ); ?>
                             </button>
                             <span id="gemini-test-proxy-status"></span>
+                            <p class="description"><?php _e( 'پس از انتخاب، پراکسی به صورت خودکار آزمایش می‌شود.', 'gemini-ai-writer' ); ?></p>
                         </td>
                     </tr>
                     <?php endif; ?>
