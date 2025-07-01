@@ -33,7 +33,6 @@ function gemini_ai_writer_render_settings_page() {
         <div id="gemini-api-key-section">
             <table class="form-table" role="presentation">
                 <tbody>
-                    <?php if ( 'gemini-ai-writer' !== $page_slug ) : ?>
                     <!-- فیلد انتخاب ارائه‌دهنده هوش مصنوعی -->
                     <tr valign="top">
                         <th scope="row">
@@ -50,7 +49,6 @@ function gemini_ai_writer_render_settings_page() {
                     </tr>
                     <?php gemini_ai_writer_render_google_fields(); ?>
                     <?php gemini_ai_writer_render_dns_fields(); ?>
-                    <?php endif; ?>
                     <tr valign="top">
                         <th scope="row">
                             <label><?php _e( 'نقش‌های مجاز', 'gemini-ai-writer' ); ?></label>
