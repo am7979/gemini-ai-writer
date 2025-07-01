@@ -54,7 +54,7 @@ define( 'GEMINI_AI_WRITER_DEBUG', true );
 
 ## Custom DNS
 
-If you encounter "userlocation" errors when contacting the Gemini API, open the plugin settings page and enable the **Custom DNS** option. Select one of the built‑in DNS pairs (Shecan, 403, Begzar, Electro) or enter your own primary and alternate values. Use the **Test DNS** button to ensure connectivity.
+If you encounter "userlocation" errors when contacting the Gemini API, open the plugin settings page and enable the **Custom DNS** option. Select one of the built‑in DNS pairs (Shecan, 403, Begzar, Electro) or enter your own primary and alternate values. Use the **Test DNS** button to ensure connectivity. Custom DNS requires the cURL extension so WordPress can set `CURLOPT_DNS_SERVERS`.
 
 For advanced setups you may also define `GEMINI_AI_WRITER_DNS_SERVERS` in `wp-config.php`. This constant overrides the plugin setting and is applied via `CURLOPT_DNS_SERVERS` for all outgoing HTTP requests.
 
