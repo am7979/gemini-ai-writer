@@ -47,23 +47,6 @@ function gemini_ai_writer_render_settings_page() {
                             <p class="description"><?php _e( 'ابتدا ارائه‌دهنده هوش مصنوعی را انتخاب کنید.', 'gemini-ai-writer' ); ?></p>
                         </td>
                     </tr>
-                    <?php gemini_ai_writer_render_google_fields(); ?>
-                    <?php gemini_ai_writer_render_dns_fields(); ?>
-                    <tr valign="top">
-                        <th scope="row">
-                            <label><?php _e( 'نقش‌های مجاز', 'gemini-ai-writer' ); ?></label>
-                        </th>
-                        <td>
-                            <?php
-                            $roles        = wp_roles()->roles;
-                            $allowed_roles = get_option( 'gemini_ai_writer_roles_with_cap', [ 'administrator' ] );
-                            foreach ( $roles as $role_key => $role ) {
-                                echo '<label><input type="checkbox" name="gemini_roles_with_cap[]" value="' . esc_attr( $role_key ) . '" ' . checked( in_array( $role_key, $allowed_roles, true ), true, false ) . '> ' . esc_html( translate_user_role( $role['name'] ) ) . '</label><br />';
-                            }
-                            ?>
-                            <p class="description"><?php _e( 'انتخاب کنید کدام نقش‌ها امکان استفاده از افزونه را داشته باشند.', 'gemini-ai-writer' ); ?></p>
-                        </td>
-                    </tr>
                     <?php if ( 'gemini-ai-writer' === $page_slug ) : ?>
                     <tr valign="top">
                         <th scope="row">
@@ -79,11 +62,11 @@ function gemini_ai_writer_render_settings_page() {
 
                             // آرایه‌ای برای نگهداری ویژگی‌های تگ input
                             $input_attributes = [
-                                'type' => 'password', // استفاده از type="password" برای پنهان کردن مقدار
-                                'id' => 'gemini_api_key', // ID برای استفاده در جاوااسکریپت و label
-                                'name' => 'gemini_api_key', // نام برای ارسال احتمالی (اگرچه با AJAX جداگانه هندل می‌شود)
+                                'type'  => 'password', // استفاده از type="password" برای پنهان کردن مقدار
+                                'id'    => 'gemini_api_key', // ID برای استفاده در جاوااسکریپت و label
+                                'name'  => 'gemini_api_key', // نام برای ارسال احتمالی (اگرچه با AJAX جداگانه هندل می‌شود)
                                 'value' => esc_attr( $saved_api_key ), // نمایش مقدار ذخیره شده (با esc_attr برای امنیت)
-                                'size' => '50', // اندازه فیلد ورودی
+                                'size'  => '50', // اندازه فیلد ورودی
                                 'class' => 'regular-text', // کلاس استاندارد وردپرس برای استایل‌دهی
                             ];
 
@@ -120,6 +103,7 @@ function gemini_ai_writer_render_settings_page() {
                         </td>
                     </tr>
                     <?php endif; ?>
+                    <?php gemini_ai_writer_render_dns_fields(); ?>
                     <?php gemini_ai_writer_render_google_fields(); ?>
 
 
@@ -187,6 +171,21 @@ function gemini_ai_writer_render_settings_page() {
                         </td>
                     </tr>
                     <?php endif; ?>
+                    <tr valign="top">
+                        <th scope="row">
+                            <label><?php _e( 'نقش‌های مجاز', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <?php
+                            $roles        = wp_roles()->roles;
+                            $allowed_roles = get_option( 'gemini_ai_writer_roles_with_cap', [ 'administrator' ] );
+                            foreach ( $roles as $role_key => $role ) {
+                                echo '<label><input type="checkbox" name="gemini_roles_with_cap[]" value="' . esc_attr( $role_key ) . '" ' . checked( in_array( $role_key, $allowed_roles, true ), true, false ) . '> ' . esc_html( translate_user_role( $role['name'] ) ) . '</label><br />';
+                            }
+                            ?>
+                            <p class="description"><?php _e( 'انتخاب کنید کدام نقش‌ها امکان استفاده از افزونه را داشته باشند.', 'gemini-ai-writer' ); ?></p>
+                        </td>
+                    </tr>
                     <tr valign="top">
                         <th scope="row" colspan="2">
                             <button type="button" class="button button-primary" id="gemini-save-settings-btn">
