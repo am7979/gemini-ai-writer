@@ -52,12 +52,6 @@ define( 'GEMINI_AI_WRITER_DEBUG', true );
 
 2. Reload the admin page and open your browser's developer tools console. All debug messages are prefixed with `[MohtavaKav]` so you can easily tell them apart from logs created by other plugins.
 
-## Custom DNS
-
-If you encounter "userlocation" errors when contacting the Gemini API, open the plugin settings page and enable the **Custom DNS** option. Select one of the built‑in DNS pairs (Shecan, 403, Begzar, Electro) or enter your own primary and alternate values. Use the **Test DNS** button to ensure connectivity. Custom DNS requires the cURL extension so WordPress can set `CURLOPT_DNS_SERVERS`.
-
-For advanced setups you may also define `GEMINI_AI_WRITER_DNS_SERVERS` in `wp-config.php`. This constant overrides the plugin setting and is applied via `CURLOPT_DNS_SERVERS` for all outgoing HTTP requests.
-
 ## Third-party libraries
 
 This plugin bundles [Parsedown](https://github.com/erusev/parsedown) for converting Markdown output into HTML. Parsedown is released under the MIT License. A copy of the license is provided in `includes/lib/Parsedown-LICENSE.txt`.
