@@ -52,6 +52,8 @@ function gemini_ai_writer_render_dns_fields() {
     $dns_enabled  = get_option( 'gemini_ai_writer_dns_enabled', 'disabled' );
     $servers_saved = get_option( 'gemini_ai_writer_dns_servers', '' );
     list( $dns1_val, $dns2_val ) = array_pad( explode( ',', $servers_saved ), 2, '' );
+    $dns_check = gemini_ai_writer_dns_requirements_met();
+    $btn_disabled = is_wp_error( $dns_check ) ? ' disabled="disabled"' : '';
     ?>
     <tr valign="top">
         <th scope="row">
@@ -87,10 +89,15 @@ function gemini_ai_writer_render_dns_fields() {
                     <input type="text" id="gemini_dns_custom_1" value="<?php echo esc_attr( $dns1_val ); ?>" class="regular-text" placeholder="DNS1" />
                     <input type="text" id="gemini_dns_custom_2" value="<?php echo esc_attr( $dns2_val ); ?>" class="regular-text" placeholder="DNS2" />
                 </div>
-                <button type="button" class="button" id="gemini-test-dns-btn"><?php _e( 'تست DNS', 'gemini-ai-writer' ); ?></button>
+                <button type="button" class="button" id="gemini-test-dns-btn"<?php echo $btn_disabled; ?>><?php _e( 'تست DNS', 'gemini-ai-writer' ); ?></button>
                 <span id="gemini-test-dns-status"></span>
             </div>
             <p class="description"><?php _e( 'اگر در ارتباط با Gemini مشکل userlocation دارید، این گزینه را فعال کنید و یکی از DNS‌ها را انتخاب نمایید.', 'gemini-ai-writer' ); ?></p>
+            <?php
+            if ( is_wp_error( $dns_check ) ) {
+                echo '<p class="description error">' . esc_html( $dns_check->get_error_message() ) . '</p>';
+            }
+            ?>
         </td>
     </tr>
     <?php

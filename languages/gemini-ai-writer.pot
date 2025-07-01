@@ -655,6 +655,14 @@ msgstr ""
 msgid "ارتباط برقرار شد."
 msgstr ""
 
+#: includes/dns-config.php:75
+msgid "برای استفاده از DNS سفارشی لازم است افزونه cURL بر روی سرور فعال باشد."
+msgstr ""
+
+#: includes/dns-config.php:81
+msgid "نسخه فعلی cURL از قابلیت تنظیم DNS سفارشی پشتیبانی نمی‌کند."
+msgstr ""
+
 #: admin/handle-form.php:606
 msgid "برای این عملیات نیاز به ووکامرس است."
 msgstr ""
