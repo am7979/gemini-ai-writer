@@ -131,6 +131,69 @@
 
         var $internetUsageDropdown = $('#gemini_internet_usage_setting');
         var $internetUsageStatusSpan = $('#gemini-internet-usage-status-setting');
+        var $dnsEnabledDropdown = $('#gemini_dns_enabled');
+        var $dnsSettingsDiv = $('#gemini-dns-settings');
+        var $dnsPresetSelect = $('#gemini_dns_preset_select');
+        var $dnsCustomWrapper = $('#gemini-dns-custom');
+        var $dnsCustom1 = $('#gemini_dns_custom_1');
+        var $dnsCustom2 = $('#gemini_dns_custom_2');
+        var $dnsTestButton = $('#gemini-test-dns-btn');
+        var $dnsTestStatus = $('#gemini-test-dns-status');
+
+        function toggleDnsSection() {
+            if ($dnsEnabledDropdown.val() === 'enabled') {
+                $dnsSettingsDiv.show();
+            } else {
+                $dnsSettingsDiv.hide();
+            }
+        }
+
+        function toggleDnsCustom() {
+            if ($dnsPresetSelect.val() === 'custom') {
+                $dnsCustomWrapper.show();
+            } else {
+                $dnsCustomWrapper.hide();
+            }
+        }
+
+        if ($dnsEnabledDropdown.length) {
+            toggleDnsSection();
+            $dnsEnabledDropdown.on('change', toggleDnsSection);
+        }
+        if ($dnsPresetSelect.length) {
+            toggleDnsCustom();
+            $dnsPresetSelect.on('change', toggleDnsCustom);
+        }
+        if ($dnsTestButton.length) {
+            $dnsTestButton.on('click', function(){
+                var preset = $dnsPresetSelect.val();
+                var dns1 = '', dns2 = '';
+                if (preset === 'custom') {
+                    dns1 = $dnsCustom1.val().trim();
+                    dns2 = $dnsCustom2.val().trim();
+                } else {
+                    var parts = preset.split(',');
+                    dns1 = parts[0] || '';
+                    dns2 = parts[1] || '';
+                }
+                $dnsTestStatus.text(geminiAiWriterAdmin.testingText || 'در حال آزمون...').css('color','blue');
+                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                    action: 'gemini_test_dns',
+                    nonce: geminiAiWriterAdmin.testDnsNonce,
+                    dns1: dns1,
+                    dns2: dns2
+                }, function(resp){
+                    if (debug) { console.log('[MohtavaKav] dns test', {dns1:dns1,dns2:dns2}, resp); }
+                    if (resp.success) {
+                        $dnsTestStatus.text(resp.data || (geminiAiWriterAdmin.dnsTestSuccessText || 'موفق')).css('color','green');
+                    } else {
+                        $dnsTestStatus.text((resp.data || geminiAiWriterAdmin.dnsTestFailText || 'خطا')).css('color','red');
+                    }
+                }).fail(function(){
+                    $dnsTestStatus.text(geminiAiWriterAdmin.dnsTestFailText || 'خطا').css('color','red');
+                });
+            });
+        }
 
         // --- تنظیمات مربوط به پارامترهای مدل ---
         var $genStatusSpan = $('#gemini-generation-config-status');
@@ -194,12 +257,24 @@
 
         if ($saveSettingsButton.length) {
             $saveSettingsButton.on('click', function() {
+               var dnsServersVal = '';
+               if ($dnsEnabledDropdown.val() === 'enabled') {
+                    var presetVal = $dnsPresetSelect.val();
+                    if (presetVal === 'custom') {
+                        dnsServersVal = $dnsCustom1.val().trim() + ',' + $dnsCustom2.val().trim();
+                    } else {
+                        dnsServersVal = presetVal;
+                    }
+               }
+
                var data = {
                     action: 'gemini_save_all_settings',
                     nonce: geminiAiWriterAdmin.saveAllSettingsNonce,
                     ai_provider: $aiProviderDropdown.val(),
                     google_model: $googleModelDropdown.val(),
                     internet_usage: $internetUsageDropdown.val(),
+                    dns_enabled: $dnsEnabledDropdown.val(),
+                    dns_servers: dnsServersVal,
                     temperature: $tempInput.val(),
                     top_k: $topKInput.val(),
                     top_p: $topPInput.val(),

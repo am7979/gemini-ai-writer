@@ -6,11 +6,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 // includes/dns-config.php
 
 /**
- * DNS servers used for plugin HTTP requests.
- * Override by defining GEMINI_AI_WRITER_DNS_SERVERS in wp-config.php.
+ * Retrieve DNS servers configuration.
+ *
+ * Priority: constant GEMINI_AI_WRITER_DNS_SERVERS, then plugin options.
+ *
+ * @return string Comma separated DNS servers or empty string.
  */
-if ( ! defined( 'GEMINI_AI_WRITER_DNS_SERVERS' ) ) {
-    define( 'GEMINI_AI_WRITER_DNS_SERVERS', '78.157.42.100,78.157.42.101' );
+function gemini_ai_writer_get_dns_servers() {
+    if ( defined( 'GEMINI_AI_WRITER_DNS_SERVERS' ) ) {
+        return GEMINI_AI_WRITER_DNS_SERVERS;
+    }
+    $enabled = get_option( 'gemini_ai_writer_dns_enabled', 'disabled' );
+    if ( 'enabled' !== $enabled ) {
+        return '';
+    }
+    return get_option( 'gemini_ai_writer_dns_servers', '' );
 }
 
 /**
@@ -21,8 +31,12 @@ if ( ! defined( 'GEMINI_AI_WRITER_DNS_SERVERS' ) ) {
  * @param string   $url         Request URL.
  */
 function gemini_ai_writer_set_dns_servers( $handle, $parsed_args, $url ) {
-    if ( defined( 'GEMINI_AI_WRITER_DNS_SERVERS' ) && GEMINI_AI_WRITER_DNS_SERVERS ) {
-        curl_setopt( $handle, CURLOPT_DNS_SERVERS, GEMINI_AI_WRITER_DNS_SERVERS );
+    $servers = gemini_ai_writer_get_dns_servers();
+    if ( $servers ) {
+        curl_setopt( $handle, CURLOPT_DNS_SERVERS, $servers );
+        if ( defined( 'GEMINI_AI_WRITER_DEBUG' ) && GEMINI_AI_WRITER_DEBUG ) {
+            gemini_ai_writer_log_message( 'Apply DNS: ' . $servers );
+        }
     }
 }
 add_action( 'http_api_curl', 'gemini_ai_writer_set_dns_servers', 10, 3 );

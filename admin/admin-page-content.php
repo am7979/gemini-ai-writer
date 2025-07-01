@@ -49,6 +49,7 @@ function gemini_ai_writer_render_settings_page() {
                         </td>
                     </tr>
                     <?php gemini_ai_writer_render_google_fields(); ?>
+                    <?php gemini_ai_writer_render_dns_fields(); ?>
                     <?php endif; ?>
                     <tr valign="top">
                         <th scope="row">
