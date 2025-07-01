@@ -103,7 +103,6 @@ function gemini_ai_writer_render_settings_page() {
                         </td>
                     </tr>
                     <?php endif; ?>
-                    <?php gemini_ai_writer_render_dns_fields(); ?>
                     <?php gemini_ai_writer_render_google_fields(); ?>
 
 
