@@ -437,6 +437,8 @@ function gemini_ai_writer_ajax_save_all_settings() {
     $ai_provider   = isset( $_POST['ai_provider'] ) ? sanitize_text_field( $_POST['ai_provider'] ) : get_option( 'gemini_ai_writer_ai_provider', 'google' );
     $google_model  = isset( $_POST['google_model'] ) ? sanitize_text_field( $_POST['google_model'] ) : get_option( 'gemini_ai_writer_google_model', 'gemini-2.5-flash' );
     $internet_usage = isset( $_POST['internet_usage'] ) ? sanitize_text_field( $_POST['internet_usage'] ) : get_option( 'gemini_ai_writer_internet_usage', 'enabled' );
+    $dns_enabled   = isset( $_POST['dns_enabled'] ) ? sanitize_text_field( $_POST['dns_enabled'] ) : get_option( 'gemini_ai_writer_dns_enabled', 'disabled' );
+    $dns_servers   = isset( $_POST['dns_servers'] ) ? sanitize_text_field( $_POST['dns_servers'] ) : get_option( 'gemini_ai_writer_dns_servers', '' );
     $temperature   = isset( $_POST['temperature'] ) ? floatval( $_POST['temperature'] ) : get_option( 'gemini_ai_writer_temperature', 0.7 );
     $top_k         = isset( $_POST['top_k'] ) ? intval( $_POST['top_k'] ) : get_option( 'gemini_ai_writer_top_k', 40 );
     $top_p         = isset( $_POST['top_p'] ) ? floatval( $_POST['top_p'] ) : get_option( 'gemini_ai_writer_top_p', 0.95 );
@@ -450,10 +452,19 @@ function gemini_ai_writer_ajax_save_all_settings() {
     if ( ! in_array( $internet_usage, ['enabled', 'disabled'], true ) ) {
         $internet_usage = 'enabled';
     }
+    if ( ! in_array( $dns_enabled, ['enabled', 'disabled'], true ) ) {
+        $dns_enabled = 'disabled';
+    }
 
     update_option( 'gemini_ai_writer_ai_provider', $ai_provider );
     update_option( 'gemini_ai_writer_google_model', $google_model );
     update_option( 'gemini_ai_writer_internet_usage', $internet_usage );
+    update_option( 'gemini_ai_writer_dns_enabled', $dns_enabled );
+    if ( 'enabled' === $dns_enabled ) {
+        update_option( 'gemini_ai_writer_dns_servers', $dns_servers );
+    } else {
+        update_option( 'gemini_ai_writer_dns_servers', '' );
+    }
     update_option( 'gemini_ai_writer_temperature', $temperature );
     update_option( 'gemini_ai_writer_top_k', $top_k );
     update_option( 'gemini_ai_writer_top_p', $top_p );
@@ -529,6 +540,47 @@ function gemini_ai_writer_ajax_test_api_key() {
     wp_send_json( $response );
 }
 add_action( 'wp_ajax_gemini_test_api_key', 'gemini_ai_writer_ajax_test_api_key' );
+
+function gemini_ai_writer_ajax_test_dns() {
+    $response = [
+        'success' => false,
+        'data'    => __( 'خطای ناشناخته.', 'gemini-ai-writer' ),
+    ];
+
+    if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'gemini-test-dns-nonce' ) ) {
+        $response['data'] = __( 'خطای امنیتی! Nonce نامعتبر است.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+    if ( ! gemini_ai_writer_user_can() ) {
+        $response['data'] = __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    $dns1 = isset( $_POST['dns1'] ) ? sanitize_text_field( $_POST['dns1'] ) : '';
+    $dns2 = isset( $_POST['dns2'] ) ? sanitize_text_field( $_POST['dns2'] ) : '';
+    $servers = trim( $dns1 . ',' . $dns2, ',' );
+    if ( empty( $servers ) ) {
+        $response['data'] = __( 'مقدار DNS نامعتبر است.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+
+    $hook = function ( $handle ) use ( $servers ) {
+        curl_setopt( $handle, CURLOPT_DNS_SERVERS, $servers );
+    };
+    add_action( 'http_api_curl', $hook );
+    $result = wp_remote_get( 'https://generativelanguage.googleapis.com' );
+    remove_action( 'http_api_curl', $hook );
+
+    if ( is_wp_error( $result ) ) {
+        $response['data'] = $result->get_error_message();
+        wp_send_json( $response );
+    }
+
+    $response['success'] = true;
+    $response['data']    = __( 'ارتباط برقرار شد.', 'gemini-ai-writer' );
+    wp_send_json( $response );
+}
+add_action( 'wp_ajax_gemini_test_dns', 'gemini_ai_writer_ajax_test_dns' );
 
 /**
  * AJAX handler to generate or rewrite product content.

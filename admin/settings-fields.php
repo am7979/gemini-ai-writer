@@ -48,3 +48,51 @@ function gemini_ai_writer_render_google_fields() {
     </tr>
     <?php
 }
+function gemini_ai_writer_render_dns_fields() {
+    $dns_enabled  = get_option( 'gemini_ai_writer_dns_enabled', 'disabled' );
+    $servers_saved = get_option( 'gemini_ai_writer_dns_servers', '' );
+    list( $dns1_val, $dns2_val ) = array_pad( explode( ',', $servers_saved ), 2, '' );
+    ?>
+    <tr valign="top">
+        <th scope="row">
+            <label for="gemini_dns_enabled"><?php _e( 'استفاده از DNS سفارشی', 'gemini-ai-writer' ); ?></label>
+        </th>
+        <td>
+            <select name="gemini_dns_enabled" id="gemini_dns_enabled">
+                <option value="enabled" <?php selected( $dns_enabled, 'enabled' ); ?>><?php _e( 'فعال', 'gemini-ai-writer' ); ?></option>
+                <option value="disabled" <?php selected( $dns_enabled, 'disabled' ); ?>><?php _e( 'غیرفعال', 'gemini-ai-writer' ); ?></option>
+            </select>
+            <div id="gemini-dns-settings" style="<?php echo ( 'enabled' === $dns_enabled ) ? '' : 'display:none;'; ?>">
+                <?php
+                $presets = [
+                    '178.22.122.100,185.51.200.2' => 'Shecan',
+                    '10.202.10.202,10.202.10.102' => '403',
+                    '185.55.226.26,185.55.225.25' => 'Begzar',
+                    '78.157.42.100,78.157.42.101' => 'Electro',
+                    'custom' => __( 'سفارشی', 'gemini-ai-writer' ),
+                ];
+                $current = $servers_saved;
+                if ( ! array_key_exists( $current, $presets ) && 'enabled' === $dns_enabled ) {
+                    $current = 'custom';
+                }
+                ?>
+                <select id="gemini_dns_preset_select">
+                    <?php
+                    foreach ( $presets as $val => $label ) {
+                        echo '<option value="' . esc_attr( $val ) . '"' . selected( $current, $val, false ) . '>' . esc_html( $label ) . '</option>';
+                    }
+                    ?>
+                </select>
+                <div id="gemini-dns-custom" style="<?php echo ( 'custom' === $current ) ? '' : 'display:none;'; ?>">
+                    <input type="text" id="gemini_dns_custom_1" value="<?php echo esc_attr( $dns1_val ); ?>" class="regular-text" placeholder="DNS1" />
+                    <input type="text" id="gemini_dns_custom_2" value="<?php echo esc_attr( $dns2_val ); ?>" class="regular-text" placeholder="DNS2" />
+                </div>
+                <button type="button" class="button" id="gemini-test-dns-btn"><?php _e( 'تست DNS', 'gemini-ai-writer' ); ?></button>
+                <span id="gemini-test-dns-status"></span>
+            </div>
+            <p class="description"><?php _e( 'در صورت نیاز برای استفاده از DNS سفارشی.', 'gemini-ai-writer' ); ?></p>
+        </td>
+    </tr>
+    <?php
+}
+
