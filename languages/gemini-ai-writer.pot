@@ -901,7 +901,7 @@ msgid "تست DNS"
 msgstr ""
 
 #: admin/settings-fields.php:93
-msgid "در صورت نیاز برای استفاده از DNS سفارشی."
+msgid "اگر در ارتباط با Gemini مشکل userlocation دارید، این گزینه را فعال کنید و یکی از DNS‌ها را انتخاب نمایید."
 msgstr ""
 
 #: includes/admin-filters.php:22

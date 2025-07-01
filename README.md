@@ -54,13 +54,9 @@ define( 'GEMINI_AI_WRITER_DEBUG', true );
 
 ## Custom DNS
 
-If your server requires specific DNS resolvers to reach the Gemini API, define `GEMINI_AI_WRITER_DNS_SERVERS` in `wp-config.php`:
+If you encounter "userlocation" errors when contacting the Gemini API, open the plugin settings page and enable the **Custom DNS** option. Select one of the built‑in DNS pairs (Shecan, 403, Begzar, Electro) or enter your own primary and alternate values. Use the **Test DNS** button to ensure connectivity.
 
-```php
-define( 'GEMINI_AI_WRITER_DNS_SERVERS', '78.157.42.100,78.157.42.101' );
-```
-
-The plugin applies this list via `CURLOPT_DNS_SERVERS` for all outgoing HTTP requests.
+For advanced setups you may also define `GEMINI_AI_WRITER_DNS_SERVERS` in `wp-config.php`. This constant overrides the plugin setting and is applied via `CURLOPT_DNS_SERVERS` for all outgoing HTTP requests.
 
 ## Third-party libraries
 
