@@ -44,12 +44,6 @@
         var $statusSpan = $('#gemini-api-key-status');
         var $testButton = $('#gemini-test-api-key-btn');
         var $testStatus = $('#gemini-test-api-key-status');
-        var $proxyEnabled = $('#gemini_proxy_enabled');
-        var $proxyList = $('#gemini_proxy_list');
-        var $updateProxiesBtn = $('#gemini-update-proxies-btn');
-        var $updateProxiesStatus = $('#gemini-update-proxies-status');
-        var $testProxyBtn = $('#gemini-test-proxy-btn');
-        var $testProxyStatus = $('#gemini-test-proxy-status');
 
         if ($apiKeyInput.length) {
             if ($apiKeyInput.val().trim() !== '') {
@@ -135,43 +129,6 @@
             });
         }
 
-        if ($updateProxiesBtn.length) {
-            $updateProxiesBtn.on('click', function() {
-                $updateProxiesStatus.text(geminiAiWriterAdmin.testingText || 'در حال آزمون...').css('color', 'blue');
-                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
-                    action: 'gemini_update_proxies',
-                    nonce: geminiAiWriterAdmin.updateProxiesNonce
-                }, function(response){
-                    if (response.success) {
-                        $proxyList.val(response.data.list || '');
-                        $updateProxiesStatus.text(geminiAiWriterAdmin.proxiesUpdatedText || 'بروز شد.').css('color', 'green');
-                    } else {
-                        $updateProxiesStatus.text((response.data || geminiAiWriterAdmin.proxiesUpdateErrorText || 'خطا')).css('color', 'red');
-                    }
-                }).fail(function(){
-                    $updateProxiesStatus.text(geminiAiWriterAdmin.proxiesUpdateErrorText || 'خطا').css('color', 'red');
-                });
-            });
-        }
-
-        if ($testProxyBtn.length) {
-            $testProxyBtn.on('click', function() {
-                $testProxyStatus.text(geminiAiWriterAdmin.testingText || 'در حال آزمون...').css('color', 'blue');
-                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
-                    action: 'gemini_test_proxy',
-                    nonce: geminiAiWriterAdmin.testProxyNonce
-                }, function(response){
-                    if (response.success) {
-                        $testProxyStatus.text(geminiAiWriterAdmin.proxyTestSuccessText || 'موفق').css('color', 'green');
-                    } else {
-                        $testProxyStatus.text((response.data || geminiAiWriterAdmin.proxyTestErrorText || 'ناموفق')).css('color', 'red');
-                    }
-                }).fail(function(){
-                    $testProxyStatus.text(geminiAiWriterAdmin.proxyTestErrorText || 'خطا').css('color', 'red');
-                });
-            });
-        }
-
 
         var $internetUsageDropdown = $('#gemini_internet_usage_setting');
         var $internetUsageStatusSpan = $('#gemini-internet-usage-status-setting');
@@ -247,9 +204,7 @@
                     temperature: $tempInput.val(),
                     top_k: $topKInput.val(),
                     top_p: $topPInput.val(),
-                   max_tokens: $maxTokInput.val(),
-                    proxy_enabled: $proxyEnabled.is(':checked') ? 'yes' : '',
-                    proxy_list: $proxyList.val(),
+                    max_tokens: $maxTokInput.val(),
                     roles_with_cap: $rolesCheckboxes.filter(':checked').map(function(){ return $(this).val(); }).get(),
                 };
                 $saveSettingsStatus.text(geminiAiWriterAdmin.savingText || 'در حال ذخیره...').css('color', 'blue');

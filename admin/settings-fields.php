@@ -49,32 +49,3 @@ function gemini_ai_writer_render_google_fields() {
     <?php
 }
 
-/**
- * Render proxy settings fields.
- */
-function gemini_ai_writer_render_proxy_fields() {
-    $proxy_enabled = get_option( 'gemini_ai_writer_proxy_enabled', '' );
-    $proxy_list    = get_option( 'gemini_ai_writer_proxy_list', '' );
-    ?>
-    <tr valign="top">
-        <th scope="row">
-            <label for="gemini_proxy_enabled"><?php _e( 'پروکسی عمومی', 'gemini-ai-writer' ); ?></label>
-        </th>
-        <td>
-            <label>
-                <input type="checkbox" id="gemini_proxy_enabled" <?php checked( $proxy_enabled, 'yes' ); ?> />
-                <?php _e( 'فعال‌سازی', 'gemini-ai-writer' ); ?>
-            </label>
-            <p class="description"><?php _e( 'در صورت مشکل ارتباط با API این گزینه را فعال کنید.', 'gemini-ai-writer' ); ?></p>
-            <textarea id="gemini_proxy_list" rows="5" class="large-text code"><?php echo esc_textarea( $proxy_list ); ?></textarea>
-            <br />
-            <button type="button" class="button" id="gemini-update-proxies-btn"><?php _e( 'آپدیت پروکسی‌ها', 'gemini-ai-writer' ); ?></button>
-            <span id="gemini-update-proxies-status"></span>
-            <br />
-            <button type="button" class="button" id="gemini-test-proxy-btn"><?php _e( 'تست اتصال پروکسی', 'gemini-ai-writer' ); ?></button>
-            <span id="gemini-test-proxy-status"></span>
-        </td>
-    </tr>
-    <?php
-}
-
