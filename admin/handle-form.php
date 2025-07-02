@@ -437,7 +437,6 @@ function gemini_ai_writer_ajax_save_all_settings() {
     $ai_provider   = isset( $_POST['ai_provider'] ) ? sanitize_text_field( $_POST['ai_provider'] ) : get_option( 'gemini_ai_writer_ai_provider', 'google' );
     $google_model  = isset( $_POST['google_model'] ) ? sanitize_text_field( $_POST['google_model'] ) : get_option( 'gemini_ai_writer_google_model', 'gemini-2.5-flash' );
     $internet_usage = isset( $_POST['internet_usage'] ) ? sanitize_text_field( $_POST['internet_usage'] ) : get_option( 'gemini_ai_writer_internet_usage', 'enabled' );
-    $use_proxy     = isset( $_POST['use_proxy'] ) ? sanitize_text_field( $_POST['use_proxy'] ) : get_option( 'gemini_ai_writer_use_proxy', 'no' );
     $temperature   = isset( $_POST['temperature'] ) ? floatval( $_POST['temperature'] ) : get_option( 'gemini_ai_writer_temperature', 0.7 );
     $top_k         = isset( $_POST['top_k'] ) ? intval( $_POST['top_k'] ) : get_option( 'gemini_ai_writer_top_k', 40 );
     $top_p         = isset( $_POST['top_p'] ) ? floatval( $_POST['top_p'] ) : get_option( 'gemini_ai_writer_top_p', 0.95 );
@@ -451,14 +450,10 @@ function gemini_ai_writer_ajax_save_all_settings() {
     if ( ! in_array( $internet_usage, ['enabled', 'disabled'], true ) ) {
         $internet_usage = 'enabled';
     }
-    if ( ! in_array( $use_proxy, ['yes', 'no'], true ) ) {
-        $use_proxy = 'no';
-    }
 
     update_option( 'gemini_ai_writer_ai_provider', $ai_provider );
     update_option( 'gemini_ai_writer_google_model', $google_model );
     update_option( 'gemini_ai_writer_internet_usage', $internet_usage );
-    update_option( 'gemini_ai_writer_use_proxy', $use_proxy );
     update_option( 'gemini_ai_writer_temperature', $temperature );
     update_option( 'gemini_ai_writer_top_k', $top_k );
     update_option( 'gemini_ai_writer_top_p', $top_p );
@@ -534,78 +529,6 @@ function gemini_ai_writer_ajax_test_api_key() {
     wp_send_json( $response );
 }
 add_action( 'wp_ajax_gemini_test_api_key', 'gemini_ai_writer_ajax_test_api_key' );
-
-function gemini_ai_writer_ajax_update_proxy_list() {
-    $response = [
-        'success' => false,
-        'data'    => __( 'خطای ناشناخته.', 'gemini-ai-writer' ),
-    ];
-
-    if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'gemini-update-proxy-list-nonce' ) ) {
-        $response['data'] = __( 'خطای امنیتی! Nonce نامعتبر است.', 'gemini-ai-writer' );
-        wp_send_json( $response );
-    }
-    if ( ! gemini_ai_writer_user_can() ) {
-        $response['data'] = __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' );
-        wp_send_json( $response );
-    }
-
-    $url      = 'https://raw.githubusercontent.com/Vann-Dev/proxy-list/main/proxies/https-tested/google.txt';
-    $response_fetch = wp_remote_get( $url, [ 'timeout' => 20, 'sslverify' => true ] );
-    if ( is_wp_error( $response_fetch ) ) {
-        $response['data'] = __( 'خطا در دریافت فهرست پروکسی.', 'gemini-ai-writer' );
-        wp_send_json( $response );
-    }
-
-    $body = wp_remote_retrieve_body( $response_fetch );
-    update_option( 'gemini_ai_writer_proxy_list', $body );
-
-    $response['success'] = true;
-    $response['data']    = __( 'فهرست بروزرسانی شد.', 'gemini-ai-writer' );
-    $response['data_list'] = $body;
-    wp_send_json( $response );
-}
-add_action( 'wp_ajax_gemini_update_proxy_list', 'gemini_ai_writer_ajax_update_proxy_list' );
-
-function gemini_ai_writer_ajax_test_proxy() {
-    $response = [
-        'success' => false,
-        'data'    => __( 'خطای ناشناخته.', 'gemini-ai-writer' ),
-    ];
-
-    if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'gemini-test-proxy-nonce' ) ) {
-        $response['data'] = __( 'خطای امنیتی! Nonce نامعتبر است.', 'gemini-ai-writer' );
-        wp_send_json( $response );
-    }
-    if ( ! gemini_ai_writer_user_can() ) {
-        $response['data'] = __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' );
-        wp_send_json( $response );
-    }
-
-    $encrypted_api_key = get_option( 'gemini_ai_writer_api_key', '' );
-    $api_key = $encrypted_api_key ? gemini_ai_writer_decrypt( $encrypted_api_key ) : '';
-    if ( empty( $api_key ) ) {
-        $response['data'] = __( 'لطفاً ابتدا کلید API خود را ذخیره کنید.', 'gemini-ai-writer' );
-        wp_send_json( $response );
-    }
-
-    $list   = get_option( 'gemini_ai_writer_proxy_list', '' );
-    $proxies = array_filter( array_map( 'trim', explode( "\n", $list ) ) );
-    foreach ( $proxies as $proxy ) {
-        $result = gemini_ai_writer_test_api_key( $api_key, $proxy );
-        if ( true === $result ) {
-            update_option( 'gemini_ai_writer_active_proxy', $proxy );
-            $response['success'] = true;
-            $response['data']    = sprintf( __( 'پروکسی %s کار می‌کند.', 'gemini-ai-writer' ), esc_html( $proxy ) );
-            wp_send_json( $response );
-        }
-    }
-
-    update_option( 'gemini_ai_writer_active_proxy', '' );
-    $response['data'] = __( 'پروکسی مناسبی پیدا نشد.', 'gemini-ai-writer' );
-    wp_send_json( $response );
-}
-add_action( 'wp_ajax_gemini_test_proxy', 'gemini_ai_writer_ajax_test_proxy' );
 
 
 /**

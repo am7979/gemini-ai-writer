@@ -103,29 +103,6 @@ function gemini_ai_writer_render_settings_page() {
                         </td>
                     </tr>
                     <?php endif; ?>
-                    <tr valign="top">
-                        <th scope="row">
-                            <label for="gemini_use_proxy"><?php _e( 'استفاده از پروکسی', 'gemini-ai-writer' ); ?></label>
-                        </th>
-                        <td>
-                            <?php $use_proxy = get_option( 'gemini_ai_writer_use_proxy', 'no' ); ?>
-                            <label><input type="checkbox" id="gemini_use_proxy" <?php checked( $use_proxy, 'yes' ); ?> /> <?php _e( 'فعال', 'gemini-ai-writer' ); ?></label>
-                            <p class="description"><?php _e( 'اگر در ارتباط با API مشکل داشتید این تنظیمات را فعال کنید.', 'gemini-ai-writer' ); ?></p>
-                        </td>
-                    </tr>
-                    <tr valign="top" id="gemini-proxy-list-row">
-                        <th scope="row">
-                            <label for="gemini_proxy_list"><?php _e( 'لیست پروکسی', 'gemini-ai-writer' ); ?></label>
-                        </th>
-                        <td>
-                            <?php $proxy_list = get_option( 'gemini_ai_writer_proxy_list', '' ); ?>
-                            <textarea id="gemini_proxy_list" rows="5" class="large-text"><?php echo esc_textarea( $proxy_list ); ?></textarea>
-                            <br />
-                            <button type="button" class="button" id="gemini-update-proxy-list-btn"><?php _e( 'به‌روزرسانی لیست', 'gemini-ai-writer' ); ?></button>
-                            <button type="button" class="button" id="gemini-test-proxy-btn"><?php _e( 'تست پروکسی', 'gemini-ai-writer' ); ?></button>
-                            <span id="gemini-proxy-status"></span>
-                        </td>
-                    </tr>
                     <?php gemini_ai_writer_render_google_fields(); ?>
 
 
