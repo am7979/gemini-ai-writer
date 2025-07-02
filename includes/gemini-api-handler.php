@@ -29,12 +29,9 @@ function gemini_ai_writer_strip_code_fences( $text ) {
  * @param string $api_key API key to check.
  * @return true|WP_Error True on success or WP_Error on failure.
  */
-function gemini_ai_writer_test_api_key( $api_key, $proxy = '' ) {
-    $url  = 'https://generativelanguage.googleapis.com/v1beta/models?key=' . $api_key;
+function gemini_ai_writer_test_api_key( $api_key ) {
+    $url = 'https://generativelanguage.googleapis.com/v1beta/models?key=' . $api_key;
     $args = [ 'timeout' => 15, 'sslverify' => true ];
-    if ( ! empty( $proxy ) ) {
-        $args['proxy'] = 'http://' . $proxy;
-    }
     $response = wp_remote_get( $url, $args );
     if ( is_wp_error( $response ) ) {
         return new WP_Error( 'api_connection_error', __( 'خطای ارتباط با Gemini API: ', 'gemini-ai-writer' ) . $response->get_error_message() );
@@ -109,12 +106,6 @@ function gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request
         'timeout'   => 180,
         'sslverify' => true,
     ];
-    if ( 'enabled' === get_option( 'gemini_ai_writer_use_proxy', 'disabled' ) ) {
-        $active_proxy = get_option( 'gemini_ai_writer_active_proxy', '' );
-        if ( ! empty( $active_proxy ) ) {
-            $args['proxy'] = 'http://' . $active_proxy;
-        }
-    }
     $response = wp_remote_post( $api_url, $args );
 
     if ( is_wp_error( $response ) ) {

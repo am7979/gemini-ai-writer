@@ -129,47 +129,6 @@
             });
         }
 
-        var $useProxyDropdown = $('#gemini_use_proxy');
-        var $testProxyButton = $('#gemini-test-proxy-btn');
-        var $updateProxyButton = $('#gemini-update-proxy-btn');
-        var $proxyStatus = $('#gemini-proxy-status');
-
-        if ($testProxyButton.length) {
-            $testProxyButton.on('click', function(){
-                $proxyStatus.text(geminiAiWriterAdmin.proxyTestingText || 'در حال تست...').css('color','blue');
-                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
-                    action: 'gemini_test_proxy',
-                    nonce: geminiAiWriterAdmin.testProxyNonce
-                }, function(resp){
-                    if (resp.success && resp.data && resp.data.proxy) {
-                        $proxyStatus.text((geminiAiWriterAdmin.proxyWorkingText || 'پروکسی کار می‌کند.') + ' ' + resp.data.proxy).css('color','green');
-                    } else {
-                        $proxyStatus.text(resp.data || geminiAiWriterAdmin.proxyFailedText || 'پروکسی معتبری یافت نشد.').css('color','red');
-                    }
-                }).fail(function(){
-                    $proxyStatus.text(geminiAiWriterAdmin.proxyFailedText || 'پروکسی معتبری یافت نشد.').css('color','red');
-                });
-            });
-        }
-
-        if ($updateProxyButton.length) {
-            $updateProxyButton.on('click', function(){
-                $proxyStatus.text(geminiAiWriterAdmin.proxyUpdatingText || 'در حال به‌روزرسانی...').css('color','blue');
-                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
-                    action: 'gemini_update_proxy_list',
-                    nonce: geminiAiWriterAdmin.updateProxyNonce
-                }, function(resp){
-                    if (resp.success) {
-                        $proxyStatus.text(geminiAiWriterAdmin.proxyUpdatedText || 'لیست به‌روز شد.').css('color','green');
-                    } else {
-                        $proxyStatus.text(resp.data || geminiAiWriterAdmin.proxyUpdateErrorText || 'خطا در به‌روزرسانی لیست.').css('color','red');
-                    }
-                }).fail(function(){
-                    $proxyStatus.text(geminiAiWriterAdmin.proxyUpdateErrorText || 'خطا در به‌روزرسانی لیست.').css('color','red');
-                });
-            });
-        }
-
 
         var $internetUsageDropdown = $('#gemini_internet_usage_setting');
         var $internetUsageStatusSpan = $('#gemini-internet-usage-status-setting');
@@ -242,7 +201,6 @@
                     ai_provider: $aiProviderDropdown.val(),
                     google_model: $googleModelDropdown.val(),
                     internet_usage: $internetUsageDropdown.val(),
-                    use_proxy: $useProxyDropdown.val(),
                     temperature: $tempInput.val(),
                     top_k: $topKInput.val(),
                     top_p: $topPInput.val(),
