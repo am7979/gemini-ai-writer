@@ -1147,3 +1147,39 @@ msgstr ""
 msgid "مشاهده راهنما"
 msgstr ""
 
+#: admin/admin-page-content.php:104
+msgid "استفاده از پروکسی"
+msgstr ""
+
+#: admin/admin-page-content.php:108
+msgid "تست پروکسی"
+msgstr ""
+
+#: admin/admin-page-content.php:109
+msgid "به‌روزرسانی فهرست"
+msgstr ""
+
+#: admin/admin-page-content.php:111
+msgid "اگر در ارتباط با API مشکل داشتید این تنظیمات را فعال کنید."
+msgstr ""
+
+#: includes/enqueue-scripts.php:189
+msgid "پروکسی کار می‌کند."
+msgstr ""
+
+#: includes/enqueue-scripts.php:190
+msgid "پروکسی معتبری یافت نشد."
+msgstr ""
+
+#: includes/enqueue-scripts.php:191
+msgid "در حال به‌روزرسانی..."
+msgstr ""
+
+#: includes/enqueue-scripts.php:192
+msgid "لیست به‌روز شد."
+msgstr ""
+
+#: includes/enqueue-scripts.php:193
+msgid "خطا در به‌روزرسانی لیست."
+msgstr ""
+

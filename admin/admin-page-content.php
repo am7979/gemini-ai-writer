@@ -103,6 +103,22 @@ function gemini_ai_writer_render_settings_page() {
                         </td>
                     </tr>
                     <?php endif; ?>
+                    <tr valign="top">
+                        <th scope="row">
+                            <label for="gemini_use_proxy"><?php _e( 'استفاده از پروکسی', 'gemini-ai-writer' ); ?></label>
+                        </th>
+                        <td>
+                            <?php $use_proxy = get_option( 'gemini_ai_writer_use_proxy', 'disabled' ); ?>
+                            <select id="gemini_use_proxy" name="gemini_use_proxy">
+                                <option value="disabled" <?php selected( $use_proxy, 'disabled' ); ?>><?php _e( 'غیرفعال', 'gemini-ai-writer' ); ?></option>
+                                <option value="enabled" <?php selected( $use_proxy, 'enabled' ); ?>><?php _e( 'فعال', 'gemini-ai-writer' ); ?></option>
+                            </select>
+                            <button type="button" class="button" id="gemini-test-proxy-btn"><?php _e( 'تست پروکسی', 'gemini-ai-writer' ); ?></button>
+                            <button type="button" class="button" id="gemini-update-proxy-btn"><?php _e( 'به‌روزرسانی فهرست', 'gemini-ai-writer' ); ?></button>
+                            <span id="gemini-proxy-status"></span>
+                            <p class="description"><?php _e( 'اگر در ارتباط با API مشکل داشتید این تنظیمات را فعال کنید.', 'gemini-ai-writer' ); ?></p>
+                        </td>
+                    </tr>
                     <?php gemini_ai_writer_render_google_fields(); ?>
 
 
