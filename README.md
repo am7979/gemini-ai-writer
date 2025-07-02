@@ -9,6 +9,7 @@ MohtavaKav is a WordPress plugin by [Sinsatech](https://sinsatech.com) that lets
 - Supports multiple content types including blog posts, product descriptions, brand text, single paragraphs, and more.
 - Dynamic form fields show only the inputs required for the selected content type.
 - Optional Google Search integration to provide the model with fresh results.
+- Optional proxy support if you have connectivity issues.
 - AJAX based content generation with clear status messages.
 - Generated Markdown content is automatically converted to HTML using Parsedown.
 - Admin list filters and columns help you track AI‑generated posts.
