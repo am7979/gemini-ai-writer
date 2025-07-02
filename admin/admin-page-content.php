@@ -103,64 +103,6 @@ function gemini_ai_writer_render_settings_page() {
                         </td>
                     </tr>
                     <?php endif; ?>
-                    <?php if ( 'gemini-ai-writer' === $page_slug ) : ?>
-                    <?php
-                        $proxy_enabled = get_option( 'gemini_ai_writer_proxy_enabled', 'no' );
-                        $proxy_host    = get_option( 'gemini_ai_writer_proxy_host', '' );
-                        $proxy_port    = get_option( 'gemini_ai_writer_proxy_port', '' );
-                        $proxy_type    = get_option( 'gemini_ai_writer_proxy_type', 'http' );
-                        $default_proxies = [
-                            '199.102.104.70:4145|socks5'   => '199.102.104.70:4145 (SOCKS5 - US)',
-                            '174.77.111.198:49547|socks5'  => '174.77.111.198:49547 (SOCKS5 - US)',
-                            '192.252.215.2:4145|socks5'    => '192.252.215.2:4145 (SOCKS5 - US)',
-                            '152.26.229.52:9443|http'      => '152.26.229.52:9443 (HTTP - US)',
-                            '4.156.78.45:80|http'          => '4.156.78.45:80 (HTTP - US)',
-                            '193.31.27.11:80|http'         => '193.31.27.11:80 (HTTP - DE)',
-                            '91.99.78.151:80|http'         => '91.99.78.151:80 (HTTP - DE)',
-                            '4.195.16.140:80|http'         => '4.195.16.140:80 (HTTP - AU)',
-                        ];
-                        $current_key    = $proxy_host && $proxy_port ? $proxy_host . ':' . $proxy_port . '|' . $proxy_type : '';
-                        $selected_proxy = array_key_exists( $current_key, $default_proxies ) ? $current_key : 'custom';
-                    ?>
-                    <tr valign="top">
-                        <th scope="row">
-                            <label for="gemini_proxy_enabled"><?php _e( 'استفاده از پراکسی', 'gemini-ai-writer' ); ?></label>
-                        </th>
-                        <td>
-                            <select name="gemini_proxy_enabled" id="gemini_proxy_enabled">
-                                <option value="no" <?php selected( $proxy_enabled, 'no' ); ?>><?php _e( 'غیرفعال', 'gemini-ai-writer' ); ?></option>
-                                <option value="yes" <?php selected( $proxy_enabled, 'yes' ); ?>><?php _e( 'فعال', 'gemini-ai-writer' ); ?></option>
-                            </select>
-                            <p class="description"><?php _e( 'اگر در ارتباط با API مشکل داشتید این تنظیمات را فعال کنید.', 'gemini-ai-writer' ); ?></p>
-                        </td>
-                    </tr>
-                    <tr valign="top" id="gemini-proxy-settings-row" style="<?php echo ( 'yes' === $proxy_enabled ) ? '' : 'display:none;'; ?>">
-                        <th scope="row">
-                            <label for="gemini_proxy_choice"><?php _e( 'انتخاب پراکسی', 'gemini-ai-writer' ); ?></label>
-                        </th>
-                        <td>
-                            <select id="gemini_proxy_choice">
-                                <?php foreach ( $default_proxies as $key => $label ) : ?>
-                                    <option value="<?php echo esc_attr( $key ); ?>" <?php selected( $selected_proxy, $key ); ?>><?php echo esc_html( $label ); ?></option>
-                                <?php endforeach; ?>
-                                <option value="custom" <?php selected( $selected_proxy, 'custom' ); ?>><?php _e( 'سفارشی', 'gemini-ai-writer' ); ?></option>
-                            </select>
-                            <div id="gemini-custom-proxy-fields" style="margin-top:8px; <?php echo ( 'custom' === $selected_proxy ) ? '' : 'display:none;'; ?>">
-                                <input type="text" id="gemini_proxy_custom_host" value="<?php echo esc_attr( $proxy_host ); ?>" placeholder="<?php _e( 'هاست', 'gemini-ai-writer' ); ?>" class="regular-text" />
-                                <input type="text" id="gemini_proxy_custom_port" value="<?php echo esc_attr( $proxy_port ); ?>" placeholder="<?php _e( 'پورت', 'gemini-ai-writer' ); ?>" class="small-text" />
-                                <select id="gemini_proxy_custom_type">
-                                    <option value="http" <?php selected( $proxy_type, 'http' ); ?>>HTTP</option>
-                                    <option value="socks5" <?php selected( $proxy_type, 'socks5' ); ?>>SOCKS5</option>
-                                </select>
-                            </div>
-                            <button type="button" class="button" id="gemini-test-proxy-btn" style="margin-top:8px;">
-                                <?php _e( 'تست ارتباط', 'gemini-ai-writer' ); ?>
-                            </button>
-                            <span id="gemini-test-proxy-status"></span>
-                            <p class="description"><?php _e( 'پس از انتخاب، پراکسی به صورت خودکار آزمایش می‌شود.', 'gemini-ai-writer' ); ?></p>
-                        </td>
-                    </tr>
-                    <?php endif; ?>
                     <?php gemini_ai_writer_render_google_fields(); ?>
 
 
