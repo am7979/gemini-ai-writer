@@ -104,7 +104,6 @@ function gemini_ai_writer_render_settings_page() {
                     </tr>
                     <?php endif; ?>
                     <?php gemini_ai_writer_render_google_fields(); ?>
-                    <?php gemini_ai_writer_render_proxy_fields(); ?>
 
 
 

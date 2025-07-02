@@ -50,7 +50,7 @@ function gemini_ai_writer_test_api_key( $api_key ) {
 }
 
 // تغییر در امضای تابع: اضافه کردن $internet_usage_enabled
-function gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request_prompt, $internet_usage_setting = 'enabled', $model = '', $proxy = '' ) { // پیش‌فرض 'enabled'
+function gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request_prompt, $internet_usage_setting = 'enabled', $model = '' ) { // پیش‌فرض 'enabled'
     if ( empty( $model ) ) {
         $model = get_option( 'gemini_ai_writer_google_model', 'gemini-2.5-flash' );
     }
@@ -106,9 +106,6 @@ function gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request
         'timeout'   => 180,
         'sslverify' => true,
     ];
-    if ( ! empty( $proxy ) ) {
-        $args['proxy'] = $proxy;
-    }
     $response = wp_remote_post( $api_url, $args );
 
     if ( is_wp_error( $response ) ) {

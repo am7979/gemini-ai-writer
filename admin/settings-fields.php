@@ -49,39 +49,3 @@ function gemini_ai_writer_render_google_fields() {
     <?php
 }
 
-/**
- * Render proxy settings and table.
- */
-function gemini_ai_writer_render_proxy_fields() {
-    ?>
-    <tr valign="top">
-        <th scope="row">
-            <label for="gemini_use_proxies"><?php _e( 'استفاده از پراکسی', 'gemini-ai-writer' ); ?></label>
-        </th>
-        <td>
-            <?php $use_proxies = get_option( 'gemini_ai_writer_use_proxies', '' ); ?>
-            <label><input type="checkbox" id="gemini_use_proxies" <?php checked( $use_proxies, '1' ); ?> /> <?php _e( 'فعال', 'gemini-ai-writer' ); ?></label>
-            <p class="description"><?php _e( 'اگر در ارتباط با API مشکل داشتید این تنظیمات را فعال کنید.', 'gemini-ai-writer' ); ?></p>
-            <button type="button" class="button" id="gemini-proxy-update-btn"><?php _e( 'بروزرسانی فهرست', 'gemini-ai-writer' ); ?></button>
-            <span id="gemini-proxy-update-status"></span>
-            <?php $proxy_list = (array) get_option( 'gemini_ai_writer_proxy_list', [] );
-                  $selected_proxy = get_option( 'gemini_ai_writer_selected_proxy', '' ); ?>
-            <table class="widefat" id="gemini-proxy-table" style="margin-top:10px;">
-                <thead>
-                <tr><th><?php _e( 'انتخاب', 'gemini-ai-writer' ); ?></th><th>Proxy</th><th><?php _e( 'تست', 'gemini-ai-writer' ); ?></th></tr>
-                </thead>
-                <tbody>
-                <?php foreach ( $proxy_list as $proxy ) : ?>
-                    <tr>
-                        <td><input type="radio" name="gemini_selected_proxy" value="<?php echo esc_attr( $proxy ); ?>" <?php checked( $proxy, $selected_proxy ); ?> /></td>
-                        <td><?php echo esc_html( $proxy ); ?></td>
-                        <td><button type="button" class="button gemini-test-proxy-btn" data-proxy="<?php echo esc_attr( $proxy ); ?>"><?php _e( 'تست', 'gemini-ai-writer' ); ?></button> <span class="gemini-proxy-status"></span></td>
-                    </tr>
-                <?php endforeach; ?>
-                </tbody>
-            </table>
-        </td>
-    </tr>
-    <?php
-}
-

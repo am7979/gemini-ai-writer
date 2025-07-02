@@ -284,11 +284,7 @@ function gemini_ai_writer_generate_content_from_queue( $params ) {
     $generated_post_title = $params['generated_post_title'] ?? '';
     $meta_data_to_save = $params['meta_data_to_save'] ?? [];
 
-    $proxy = '';
-    if ( get_option( 'gemini_ai_writer_use_proxies' ) && get_option( 'gemini_ai_writer_selected_proxy' ) ) {
-        $proxy = get_option( 'gemini_ai_writer_selected_proxy' );
-    }
-    $markdown = gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request_prompt, $internet_usage_setting, $google_model, $proxy );
+    $markdown = gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request_prompt, $internet_usage_setting, $google_model );
     if ( is_wp_error( $markdown ) ) {
         $result['message'] = $markdown->get_error_message();
         return $result;
