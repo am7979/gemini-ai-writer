@@ -29,40 +29,10 @@ function gemini_ai_writer_strip_code_fences( $text ) {
  * @param string $api_key API key to check.
  * @return true|WP_Error True on success or WP_Error on failure.
  */
-function gemini_ai_writer_get_proxy_settings() {
-    $enabled = get_option( 'gemini_ai_writer_proxy_enabled', 'no' );
-    if ( 'yes' !== $enabled ) {
-        return null;
-    }
-    $host = get_option( 'gemini_ai_writer_proxy_host', '' );
-    $port = get_option( 'gemini_ai_writer_proxy_port', '' );
-    $type = get_option( 'gemini_ai_writer_proxy_type', 'http' );
-    if ( empty( $host ) || empty( $port ) ) {
-        return null;
-    }
-    return [ 'host' => $host, 'port' => $port, 'type' => $type ];
-}
-
-function gemini_ai_writer_set_socks5_proxy_type( $handle ) {
-    curl_setopt( $handle, CURLOPT_PROXYTYPE, CURLPROXY_SOCKS5 );
-}
-
-function gemini_ai_writer_test_api_key( $api_key, $proxy = null ) {
+function gemini_ai_writer_test_api_key( $api_key ) {
     $url = 'https://generativelanguage.googleapis.com/v1beta/models?key=' . $api_key;
     $args = [ 'timeout' => 15, 'sslverify' => true ];
-    if ( ! $proxy ) {
-        $proxy = gemini_ai_writer_get_proxy_settings();
-    }
-    if ( $proxy ) {
-        $args['proxy'] = $proxy['host'] . ':' . $proxy['port'];
-        if ( 'socks5' === $proxy['type'] ) {
-            add_action( 'http_api_curl', 'gemini_ai_writer_set_socks5_proxy_type' );
-        }
-    }
     $response = wp_remote_get( $url, $args );
-    if ( $proxy && 'socks5' === $proxy['type'] ) {
-        remove_action( 'http_api_curl', 'gemini_ai_writer_set_socks5_proxy_type' );
-    }
     if ( is_wp_error( $response ) ) {
         return new WP_Error( 'api_connection_error', __( 'خطای ارتباط با Gemini API: ', 'gemini-ai-writer' ) . $response->get_error_message() );
     }
@@ -136,17 +106,7 @@ function gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request
         'timeout'   => 180,
         'sslverify' => true,
     ];
-    $proxy = gemini_ai_writer_get_proxy_settings();
-    if ( $proxy ) {
-        $args['proxy'] = $proxy['host'] . ':' . $proxy['port'];
-        if ( 'socks5' === $proxy['type'] ) {
-            add_action( 'http_api_curl', 'gemini_ai_writer_set_socks5_proxy_type' );
-        }
-    }
     $response = wp_remote_post( $api_url, $args );
-    if ( $proxy && 'socks5' === $proxy['type'] ) {
-        remove_action( 'http_api_curl', 'gemini_ai_writer_set_socks5_proxy_type' );
-    }
 
     if ( is_wp_error( $response ) ) {
         gemini_ai_writer_log_message( 'Gemini API WP_Error: ' . $response->get_error_message() );
