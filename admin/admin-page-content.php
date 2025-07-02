@@ -102,27 +102,6 @@ function gemini_ai_writer_render_settings_page() {
                     <p class="description"><?php _e( 'کلید API خود را از Google AI Studio دریافت کنید.', 'gemini-ai-writer' ); ?></p>
                         </td>
                     </tr>
-                    <tr valign="top">
-                        <th scope="row">
-                            <label for="gemini_use_proxy_setting"><?php _e( 'استفاده از پروکسی عمومی', 'gemini-ai-writer' ); ?></label>
-                        </th>
-                        <td>
-                            <?php $use_proxy = get_option( 'gemini_ai_writer_use_proxy', 'disabled' ); ?>
-                            <select name="gemini_use_proxy_setting" id="gemini_use_proxy_setting">
-                                <option value="disabled" <?php selected( $use_proxy, 'disabled' ); ?>><?php _e( 'غیرفعال', 'gemini-ai-writer' ); ?></option>
-                                <option value="enabled" <?php selected( $use_proxy, 'enabled' ); ?>><?php _e( 'فعال', 'gemini-ai-writer' ); ?></option>
-                            </select>
-                            <p class="description"><?php _e( 'اگر در ارتباط با API مشکل داشتید این گزینه را فعال کنید.', 'gemini-ai-writer' ); ?></p>
-                            <?php $proxy_list = get_option( 'gemini_ai_writer_proxies', '' ); ?>
-                            <textarea id="gemini_proxy_list" name="gemini_proxy_list" rows="5" class="large-text code"><?php echo esc_textarea( $proxy_list ); ?></textarea>
-                            <p>
-                                <button type="button" class="button" id="gemini-update-proxies-btn"><?php _e( 'آپدیت پروکسی‌ها', 'gemini-ai-writer' ); ?></button>
-                                <span id="gemini-update-proxies-status"></span>
-                                <button type="button" class="button" id="gemini-test-proxy-btn"><?php _e( 'تست اتصال پروکسی', 'gemini-ai-writer' ); ?></button>
-                                <span id="gemini-test-proxy-status"></span>
-                            </p>
-                        </td>
-                    </tr>
                     <?php endif; ?>
                     <?php gemini_ai_writer_render_google_fields(); ?>
 
