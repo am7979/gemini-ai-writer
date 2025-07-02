@@ -44,6 +44,9 @@
         var $statusSpan = $('#gemini-api-key-status');
         var $testButton = $('#gemini-test-api-key-btn');
         var $testStatus = $('#gemini-test-api-key-status');
+        var $proxyUpdateBtn = $('#gemini-update-proxy-list-btn');
+        var $proxyTestBtn = $('#gemini-test-proxy-btn');
+        var $proxyStatus = $('#gemini-proxy-status');
 
         if ($apiKeyInput.length) {
             if ($apiKeyInput.val().trim() !== '') {
@@ -129,6 +132,43 @@
             });
         }
 
+        if ($proxyUpdateBtn.length) {
+            $proxyUpdateBtn.on('click', function(){
+                $proxyStatus.text(geminiAiWriterAdmin.proxyUpdatingText || 'در حال بروزرسانی...').css('color','blue');
+                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                    action: 'gemini_update_proxy_list',
+                    nonce: geminiAiWriterAdmin.updateProxyListNonce
+                }, function(response){
+                    if (response.success) {
+                        $proxyStatus.text(geminiAiWriterAdmin.proxyUpdatedText || 'فهرست بروزرسانی شد.').css('color','green');
+                        $('#gemini_proxy_list').val(response.data_list || $('#gemini_proxy_list').val());
+                    } else {
+                        $proxyStatus.text((response.data || geminiAiWriterAdmin.proxyUpdateErrorText || 'خطا در بروزرسانی لیست.')).css('color','red');
+                    }
+                }).fail(function(){
+                    $proxyStatus.text(geminiAiWriterAdmin.proxyUpdateErrorText || 'خطا در بروزرسانی لیست.').css('color','red');
+                });
+            });
+        }
+
+        if ($proxyTestBtn.length) {
+            $proxyTestBtn.on('click', function(){
+                $proxyStatus.text(geminiAiWriterAdmin.proxyTestingText || 'در حال تست...').css('color','blue');
+                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                    action: 'gemini_test_proxy',
+                    nonce: geminiAiWriterAdmin.testProxyNonce
+                }, function(response){
+                    if (response.success) {
+                        $proxyStatus.text(response.data || geminiAiWriterAdmin.proxyTestSuccessText || 'پروکسی فعال شد.').css('color','green');
+                    } else {
+                        $proxyStatus.text((response.data || geminiAiWriterAdmin.proxyTestFailText || 'پروکسی مناسبی پیدا نشد.')).css('color','red');
+                    }
+                }).fail(function(){
+                    $proxyStatus.text(geminiAiWriterAdmin.proxyTestFailText || 'پروکسی مناسبی پیدا نشد.').css('color','red');
+                });
+            });
+        }
+
 
         var $internetUsageDropdown = $('#gemini_internet_usage_setting');
         var $internetUsageStatusSpan = $('#gemini-internet-usage-status-setting');
@@ -201,6 +241,7 @@
                     ai_provider: $aiProviderDropdown.val(),
                     google_model: $googleModelDropdown.val(),
                     internet_usage: $internetUsageDropdown.val(),
+                    use_proxy: $('#gemini_use_proxy').is(':checked') ? 'yes' : 'no',
                     temperature: $tempInput.val(),
                     top_k: $topKInput.val(),
                     top_p: $topPInput.val(),
