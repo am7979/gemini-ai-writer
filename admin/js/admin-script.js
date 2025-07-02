@@ -141,10 +141,7 @@
        var $maxTokInput = $('#gemini_max_tokens_setting');
        var $saveSettingsButton = $('#gemini-save-settings-btn');
        var $saveSettingsStatus = $('#gemini-save-settings-status');
-       var $rolesCheckboxes = $('input[name="gemini_roles_with_cap[]"]');
-        var $proxyUpdateBtn = $('#gemini-proxy-update-btn');
-        var $proxyUpdateStatus = $('#gemini-proxy-update-status');
-        var $proxyTableBody = $('#gemini-proxy-table tbody');
+        var $rolesCheckboxes = $('input[name="gemini_roles_with_cap[]"]');
 
         // --- منطق نمایش/پنهان کردن مدل بر اساس ارائه‌دهنده ---
         var $aiProviderDropdown = $('#gemini_ai_provider_setting');
@@ -207,9 +204,7 @@
                     temperature: $tempInput.val(),
                     top_k: $topKInput.val(),
                     top_p: $topPInput.val(),
-                   max_tokens: $maxTokInput.val(),
-                    use_proxies: $('#gemini_use_proxies').is(':checked') ? '1' : '0',
-                    selected_proxy: $('input[name="gemini_selected_proxy"]:checked').val() || '',
+                    max_tokens: $maxTokInput.val(),
                     roles_with_cap: $rolesCheckboxes.filter(':checked').map(function(){ return $(this).val(); }).get(),
                 };
                 $saveSettingsStatus.text(geminiAiWriterAdmin.savingText || 'در حال ذخیره...').css('color', 'blue');
@@ -227,41 +222,6 @@
                 });
             });
         }
-
-        if ($proxyUpdateBtn.length) {
-            $proxyUpdateBtn.on('click', function(){
-                $proxyUpdateStatus.text(geminiAiWriterAdmin.savingText || 'در حال بروزرسانی...').css('color','blue');
-                $.post(geminiAiWriterAdmin.adminAjaxUrl,{ action:'gemini_update_proxy_list', nonce:geminiAiWriterAdmin.updateProxyListNonce },function(resp){
-                    if(resp.success && resp.data && resp.data.list){
-                        $proxyTableBody.empty();
-                        resp.data.list.forEach(function(p){
-                            var row='<tr><td><input type="radio" name="gemini_selected_proxy" value="'+p+'"></td><td>'+p+'</td><td><button type="button" class="button gemini-test-proxy-btn" data-proxy="'+p+'">'+(geminiAiWriterAdmin.testText||'تست')+'</button> <span class="gemini-proxy-status"></span></td></tr>';
-                            $proxyTableBody.append(row);
-                        });
-                        $proxyUpdateStatus.text(geminiAiWriterAdmin.listUpdatedText || 'بروزرسانی شد.').css('color','green');
-                    } else {
-                        $proxyUpdateStatus.text((resp.data || geminiAiWriterAdmin.listUpdateErrorText || 'خطا')).css('color','red');
-                    }
-                }).fail(function(){
-                    $proxyUpdateStatus.text(geminiAiWriterAdmin.listUpdateErrorText || 'خطا').css('color','red');
-                });
-            });
-        }
-
-        $(document).on('click','.gemini-test-proxy-btn',function(){
-            var $btn=$(this); var proxy=$btn.data('proxy');
-            var $stat=$btn.siblings('.gemini-proxy-status');
-            $stat.text(geminiAiWriterAdmin.testingText || 'در حال آزمون...').css('color','blue');
-            $.post(geminiAiWriterAdmin.adminAjaxUrl,{action:'gemini_test_proxy',nonce:geminiAiWriterAdmin.testProxyNonce,proxy:proxy},function(resp){
-                if(resp.success){
-                    $stat.text(geminiAiWriterAdmin.proxyTestSuccessText || 'موفق').css('color','green');
-                } else {
-                    $stat.text((resp.data || geminiAiWriterAdmin.proxyTestFailText || 'ناموفق')).css('color','red');
-                }
-            }).fail(function(){
-                $stat.text(geminiAiWriterAdmin.proxyTestFailText || 'ناموفق').css('color','red');
-            });
-        });
 
 
         // --- منطق نمایش/پنهان کردن فیلدهای فرم بر اساس نوع محتوا ---

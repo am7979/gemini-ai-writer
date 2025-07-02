@@ -261,14 +261,6 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             'getItemDetailsNonce'      => wp_create_nonce( 'gemini_ai_writer_get_item_details' ),
             'getItemResultNonce'       => wp_create_nonce( 'gemini_ai_writer_get_item_result' ),
             'elementorButtonText'       => __( 'تولید محتوا با AI', 'gemini-ai-writer' ),
-            // --- Proxy actions ---
-            'updateProxyListNonce' => wp_create_nonce( 'gemini_update_proxy_list' ),
-            'testProxyNonce'       => wp_create_nonce( 'gemini_test_proxy' ),
-            'listUpdatedText'      => __( 'فهرست بروزرسانی شد.', 'gemini-ai-writer' ),
-            'listUpdateErrorText'  => __( 'خطا در بروزرسانی فهرست.', 'gemini-ai-writer' ),
-            'proxyTestSuccessText' => __( 'موفق', 'gemini-ai-writer' ),
-            'proxyTestFailText'    => __( 'ناموفق', 'gemini-ai-writer' ),
-            'testText'             => __( 'تست', 'gemini-ai-writer' ),
         ]
     );
 }
