@@ -132,6 +132,52 @@
 
         var $internetUsageDropdown = $('#gemini_internet_usage_setting');
         var $internetUsageStatusSpan = $('#gemini-internet-usage-status-setting');
+        var $proxyListTextarea = $('#gemini_proxy_list');
+        var $updateProxiesBtn = $('#gemini-update-proxies-btn');
+        var $updateProxiesStatus = $('#gemini-update-proxies-status');
+        var $testProxyBtn = $('#gemini-test-proxy-btn');
+        var $testProxyStatus = $('#gemini-test-proxy-status');
+        var $useProxyDropdown = $('#gemini_use_proxy_setting');
+
+        if ($updateProxiesBtn.length) {
+            $updateProxiesBtn.on('click', function() {
+                $updateProxiesStatus.text(geminiAiWriterAdmin.updatingText || 'در حال دریافت...').css('color', 'blue');
+                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                    action: 'gemini_update_proxies',
+                    nonce: geminiAiWriterAdmin.updateProxiesNonce
+                }, function(response) {
+                    if (response.success) {
+                        if ($proxyListTextarea.length) {
+                            $proxyListTextarea.val(response.data);
+                        }
+                        $updateProxiesStatus.text(geminiAiWriterAdmin.proxiesUpdatedText || 'بروزرسانی شد.').css('color', 'green');
+                    } else {
+                        $updateProxiesStatus.text((response.data || geminiAiWriterAdmin.proxiesUpdateErrorText || 'خطا در بروزرسانی پروکسی‌ها.')).css('color', 'red');
+                    }
+                }).fail(function(){
+                    $updateProxiesStatus.text(geminiAiWriterAdmin.proxiesUpdateErrorText || 'خطا در بروزرسانی پروکسی‌ها.').css('color', 'red');
+                });
+            });
+        }
+
+        if ($testProxyBtn.length) {
+            $testProxyBtn.on('click', function(){
+                $testProxyStatus.text(geminiAiWriterAdmin.testingText || 'در حال آزمون...').css('color', 'blue');
+                $.post(geminiAiWriterAdmin.adminAjaxUrl, {
+                    action: 'gemini_test_proxy',
+                    nonce: geminiAiWriterAdmin.testProxyNonce,
+                    proxy_list: $proxyListTextarea.val()
+                }, function(response){
+                    if(response.success){
+                        $testProxyStatus.text(response.data || geminiAiWriterAdmin.proxyValidText || 'اتصال موفق بود.').css('color','green');
+                    } else {
+                        $testProxyStatus.text((response.data || geminiAiWriterAdmin.proxyInvalidText || 'اتصال ناموفق بود.')).css('color','red');
+                    }
+                }).fail(function(){
+                    $testProxyStatus.text(geminiAiWriterAdmin.proxyTestErrorText || 'خطا در تست اتصال پروکسی.').css('color','red');
+                });
+            });
+        }
 
         // --- تنظیمات مربوط به پارامترهای مدل ---
         var $genStatusSpan = $('#gemini-generation-config-status');
@@ -206,6 +252,8 @@
                     top_p: $topPInput.val(),
                     max_tokens: $maxTokInput.val(),
                     roles_with_cap: $rolesCheckboxes.filter(':checked').map(function(){ return $(this).val(); }).get(),
+                    use_proxy: $useProxyDropdown.val(),
+                    proxy_list: $proxyListTextarea.val(),
                 };
                 $saveSettingsStatus.text(geminiAiWriterAdmin.savingText || 'در حال ذخیره...').css('color', 'blue');
                 $saveSettingsButton.prop('disabled', true);

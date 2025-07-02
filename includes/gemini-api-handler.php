@@ -106,6 +106,14 @@ function gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request
         'timeout'   => 180,
         'sslverify' => true,
     ];
+    $use_proxy = get_option( 'gemini_ai_writer_use_proxy', 'disabled' );
+    if ( 'enabled' === $use_proxy ) {
+        $proxy_list = get_option( 'gemini_ai_writer_proxies', '' );
+        $proxy_arr  = array_filter( array_map( 'trim', preg_split( '/\r?\n/', $proxy_list ) ) );
+        if ( ! empty( $proxy_arr ) ) {
+            $args['proxy'] = $proxy_arr[ array_rand( $proxy_arr ) ];
+        }
+    }
     $response = wp_remote_post( $api_url, $args );
 
     if ( is_wp_error( $response ) ) {
