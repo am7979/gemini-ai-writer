@@ -442,6 +442,8 @@ function gemini_ai_writer_ajax_save_all_settings() {
     $top_p         = isset( $_POST['top_p'] ) ? floatval( $_POST['top_p'] ) : get_option( 'gemini_ai_writer_top_p', 0.95 );
     $max_tokens_raw = isset( $_POST['max_tokens'] ) ? sanitize_text_field( $_POST['max_tokens'] ) : get_option( 'gemini_ai_writer_max_output_tokens', '8192' );
     $max_tokens    = ( 'dynamic' === $max_tokens_raw ) ? 'dynamic' : intval( $max_tokens_raw );
+    $use_proxies   = isset( $_POST['use_proxies'] ) && '1' === $_POST['use_proxies'] ? '1' : '0';
+    $selected_proxy = isset( $_POST['selected_proxy'] ) ? sanitize_text_field( $_POST['selected_proxy'] ) : get_option( 'gemini_ai_writer_selected_proxy', '' );
 
     $supported_models = [ 'gemini-2.0-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-flash' ];
     if ( ! in_array( $google_model, $supported_models, true ) ) {
@@ -458,6 +460,8 @@ function gemini_ai_writer_ajax_save_all_settings() {
     update_option( 'gemini_ai_writer_top_k', $top_k );
     update_option( 'gemini_ai_writer_top_p', $top_p );
     update_option( 'gemini_ai_writer_max_output_tokens', $max_tokens );
+    update_option( 'gemini_ai_writer_use_proxies', $use_proxies );
+    update_option( 'gemini_ai_writer_selected_proxy', $selected_proxy );
 
     $response['success'] = true;
     $response['data']    = __( 'تنظیمات ذخیره شد.', 'gemini-ai-writer' );
@@ -529,6 +533,64 @@ function gemini_ai_writer_ajax_test_api_key() {
     wp_send_json( $response );
 }
 add_action( 'wp_ajax_gemini_test_api_key', 'gemini_ai_writer_ajax_test_api_key' );
+
+function gemini_ai_writer_ajax_update_proxy_list() {
+    $response = [ 'success' => false, 'data' => __( 'خطای ناشناخته.', 'gemini-ai-writer' ) ];
+    if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'gemini_update_proxy_list' ) ) {
+        $response['data'] = __( 'خطای امنیتی! Nonce نامعتبر است.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+    if ( ! gemini_ai_writer_user_can() ) {
+        $response['data'] = __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+    $url = 'https://github.com/Vann-Dev/proxy-list/raw/refs/heads/main/proxies/https-tested/google.txt';
+    $res = wp_remote_get( $url, [ 'timeout' => 20 ] );
+    if ( is_wp_error( $res ) ) {
+        $response['data'] = $res->get_error_message();
+        wp_send_json( $response );
+    }
+    $body = wp_remote_retrieve_body( $res );
+    $proxies = array_filter( array_map( 'trim', explode( "\n", $body ) ) );
+    update_option( 'gemini_ai_writer_proxy_list', $proxies );
+    $response['success'] = true;
+    $response['data'] = [ 'count' => count( $proxies ), 'list' => $proxies ];
+    wp_send_json( $response );
+}
+add_action( 'wp_ajax_gemini_update_proxy_list', 'gemini_ai_writer_ajax_update_proxy_list' );
+
+function gemini_ai_writer_ajax_test_proxy() {
+    $response = [ 'success' => false, 'data' => __( 'خطای ناشناخته.', 'gemini-ai-writer' ) ];
+    if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'gemini_test_proxy' ) ) {
+        $response['data'] = __( 'خطای امنیتی! Nonce نامعتبر است.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+    if ( ! gemini_ai_writer_user_can() ) {
+        $response['data'] = __( 'شما اجازه انجام این عملیات را ندارید.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+    $proxy = isset( $_POST['proxy'] ) ? sanitize_text_field( $_POST['proxy'] ) : '';
+    if ( '' === $proxy ) {
+        $response['data'] = __( 'پراکسی نامعتبر است.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+    $encrypted_api_key = get_option( 'gemini_ai_writer_api_key', '' );
+    $api_key = $encrypted_api_key ? gemini_ai_writer_decrypt( $encrypted_api_key ) : '';
+    if ( empty( $api_key ) ) {
+        $response['data'] = __( 'کلید API موجود نیست.', 'gemini-ai-writer' );
+        wp_send_json( $response );
+    }
+    $model = get_option( 'gemini_ai_writer_google_model', 'gemini-2.5-flash' );
+    $result = gemini_ai_writer_call_api( $api_key, 'ping', 'hello', 'disabled', $model, $proxy );
+    if ( is_wp_error( $result ) ) {
+        $response['data'] = $result->get_error_message();
+        wp_send_json( $response );
+    }
+    $response['success'] = true;
+    $response['data'] = __( 'موفقیت‌آمیز بود.', 'gemini-ai-writer' );
+    wp_send_json( $response );
+}
+add_action( 'wp_ajax_gemini_test_proxy', 'gemini_ai_writer_ajax_test_proxy' );
 
 
 /**
@@ -640,7 +702,11 @@ function gemini_ai_writer_ajax_generate_product_content() {
 
     $user_request_prompt = $prompt_goal_for_user_request . "\n\n" . "Details:\n" . $user_request_prompt_details;
 
-    $markdown_content_from_api = gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request_prompt, $internet_usage_setting, $google_model );
+    $proxy = '';
+    if ( get_option( 'gemini_ai_writer_use_proxies' ) && get_option( 'gemini_ai_writer_selected_proxy' ) ) {
+        $proxy = get_option( 'gemini_ai_writer_selected_proxy' );
+    }
+    $markdown_content_from_api = gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request_prompt, $internet_usage_setting, $google_model, $proxy );
 
     if ( is_wp_error( $markdown_content_from_api ) ) {
         $response['message'] = $markdown_content_from_api->get_error_message();
@@ -844,7 +910,11 @@ function gemini_ai_writer_ajax_rewrite_blog_post() {
     $user_request_prompt_details = "Title: {$post->post_title}\nExisting Content: {$existing_content}";
     $user_request_prompt = $prompt_goal_for_user_request . "\n\n" . "Details:\n" . $user_request_prompt_details;
 
-    $markdown = gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request_prompt, $internet_usage_setting, $google_model );
+    $proxy = '';
+    if ( get_option( 'gemini_ai_writer_use_proxies' ) && get_option( 'gemini_ai_writer_selected_proxy' ) ) {
+        $proxy = get_option( 'gemini_ai_writer_selected_proxy' );
+    }
+    $markdown = gemini_ai_writer_call_api( $api_key, $system_instruction, $user_request_prompt, $internet_usage_setting, $google_model, $proxy );
     if ( is_wp_error( $markdown ) ) {
         $response['message'] = $markdown->get_error_message();
         $error_data = $markdown->get_error_data();
