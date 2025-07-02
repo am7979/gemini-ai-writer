@@ -181,12 +181,6 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             'apiKeyValidText'   => __( 'کلید معتبر است.', 'gemini-ai-writer' ),
             'apiKeyInvalidText' => __( 'کلید نامعتبر است.', 'gemini-ai-writer' ),
             'apiKeyTestErrorText' => __( 'خطا در تست کلید.', 'gemini-ai-writer' ),
-            'updateProxiesNonce'   => wp_create_nonce( 'gemini-update-proxies-nonce' ),
-            'testProxyNonce'       => wp_create_nonce( 'gemini-test-proxy-nonce' ),
-            'proxiesUpdatedText'   => __( 'پروکسی‌ها بروز شد.', 'gemini-ai-writer' ),
-            'proxiesUpdateErrorText' => __( 'خطا در بروزرسانی پروکسی‌ها.', 'gemini-ai-writer' ),
-            'proxyTestSuccessText' => __( 'اتصال موفق بود.', 'gemini-ai-writer' ),
-            'proxyTestErrorText'   => __( 'اتصال ناموفق بود.', 'gemini-ai-writer' ),
 
             // --- NEW: پیام‌ها و Nonce برای تنظیمات استفاده از اینترنت ---
             'saveInternetUsageNonce' => wp_create_nonce( 'gemini-save-internet-usage-nonce' ),
