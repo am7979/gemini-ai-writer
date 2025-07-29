@@ -440,17 +440,8 @@
                 console.log('[MohtavaKav] .gemini-generate-product clicked', productId);
             }
 
-            var modalHtml = '<div id="gemini-product-modal-overlay" class="gemini-product-modal-overlay gemini-modal-overlay">' +
-                '<div id="gemini-product-modal" class="gemini-product-modal gemini-modal">' +
-                '<button class="gemini-product-close" type="button">×</button>' +
-                '<p>' + (geminiAiWriterAdmin.chooseProductActionText || 'یک گزینه را انتخاب کنید:') + '</p>' +
-                '<div class="gemini-product-actions">' +
-                    '<button class="gemini-product-action" data-mode="new" data-id="' + productId + '">' + (geminiAiWriterAdmin.newContentText || 'تولید محتوای جدید') + '</button>' +
-                    '<button class="gemini-product-action" data-mode="rewrite" data-id="' + productId + '">' + (geminiAiWriterAdmin.rewriteContentText || 'بازنویسی محتوای فعلی') + '</button>' +
-                '</div>' +
-                '<p class="gemini-product-manual-note">' + (geminiAiWriterAdmin.productManualNotice || '') + '</p>' +
-                '</div></div>';
-
+            var modalTemplate = templates.product_action || '';
+            var modalHtml = modalTemplate.replace(/__ID__/g, productId);
             $('body').append(modalHtml);
         });
 
@@ -499,27 +490,14 @@
             var brand = $trigger.data('brand') || '';
             var identifierReadonly = ($trigger.data('sku') && $trigger.data('sku').toString().trim() !== '') ? ' readonly' : '';
 
-            var detailHtml = '<div id="gemini-product-detail-overlay" class="gemini-product-modal-overlay gemini-modal-overlay">' +
-                '<div id="gemini-product-detail-modal" class="gemini-product-modal gemini-modal">' +
-                '<button class="gemini-product-close" type="button">×</button>' +
-                '<form id="gemini-product-detail-form">' +
-                '<label class="gemini-field-product-name">' + (geminiAiWriterAdmin.productNameLabel || 'نام محصول') + '<br><input type="text" name="product_name" value="' + name + '" class="regular-text" required></label>' +
-                '<label class="gemini-field-product-keywords">' + (geminiAiWriterAdmin.productKeywordsLabel || 'کلمه کلیدی محصول (اختیاری)') + '<br><input type="text" id="product_keyword_input_modal" class="regular-text gemini-tag-input" data-target="#product_keywords_hidden_modal"></label>' +
-                '<div class="gemini-tags-display" id="product_keywords_display_modal"></div>' +
-                '<input type="hidden" name="product_keywords" id="product_keywords_hidden_modal" value="" />' +
-                '<label class="gemini-field-brand-name">' + (geminiAiWriterAdmin.brandNameLabel || 'برند') + '<br><input type="text" name="brand_name" value="' + brand + '" class="regular-text" required></label>' +
-                '<label class="gemini-field-product-identifier">' + (geminiAiWriterAdmin.identifierLabel || 'شناسه/SKU') + '<br><input type="text" name="product_identifier" value="' + sku + '" class="regular-text"' + identifierReadonly + '></label>' +
-                '<label class="gemini-field-site-name">' + (geminiAiWriterAdmin.siteNameLabel || 'نام سایت شما(اختیاری)') + '<br><input type="text" name="product_site_name" value="' + (geminiAiWriterAdmin.defaultSiteName || '') + '" class="regular-text"></label>' +
-                /* AI provider, model and internet usage selections are managed
-                 * in the "تنظیمات API Gemini" section. The modal should only
-                 * contain fields specific to the product itself. */
-                '<label class="gemini-field-extra-instructions">' + (geminiAiWriterAdmin.extraInstructionsLabel || 'دستورالعمل اضافی (اختیاری)') + '<br><textarea name="prompt_instructions" rows="3" class="large-text code"></textarea></label>' +
-                '<input type="hidden" name="gemini_content_type" value="product">' +
-                '<input type="hidden" name="gemini_generate_nonce" value="' + geminiAiWriterAdmin.generateContentNonce + '">' +
-                '<input type="hidden" name="process_immediately" id="product_process_immediately" value="0">' +
-                '<button type="submit" class="button button-primary gemini-product-detail-submit">' + (geminiAiWriterAdmin.generateButtonDefaultText || 'افزودن به صف تولید') + '</button>' +
-                '<button type="button" class="button gemini-product-draft-submit">' + (geminiAiWriterAdmin.generateAndDraftButtonText || 'تولید و پیش‌نویس') + '</button>' +
-                '</form></div></div>';
+            var modalTemplate = templates.product_detail || '';
+            var detailHtml = modalTemplate
+                .replace('__PRODUCT_NAME__', name)
+                .replace('__BRAND_NAME__', brand)
+                .replace(/__SKU__/g, sku)
+                .replace('__READONLY__', identifierReadonly)
+                .replace('__DEFAULT_SITE_NAME__', geminiAiWriterAdmin.defaultSiteName || '')
+                .replace('__NONCE__', geminiAiWriterAdmin.generateContentNonce);
 
             $('body').append(detailHtml);
             initGeminiTagInput($('#product_keyword_input_modal'));
@@ -943,11 +921,8 @@
            $.post(geminiAiWriterAdmin.adminAjaxUrl, params, function(resp) {
                 if (debug && loggingEnabled) { console.log('[MohtavaKav] queue details response', resp); }
                 if (resp && resp.success) {
-                    var modalHtml = '<div id="gemini-queue-modal-overlay" class="gemini-product-modal-overlay gemini-modal-overlay">' +
-                        '<div id="gemini-queue-modal" class="gemini-product-modal gemini-modal">' +
-                        '<button type="button" class="gemini-queue-modal-close">×</button>' +
-                        resp.data +
-                        '</div></div>';
+                    var modalTemplate = templates.queue || '';
+                    var modalHtml = modalTemplate.replace('__CONTENT__', resp.data);
                     $('body').append(modalHtml);
                 } else {
                     alert((resp && resp.data) ? resp.data : (geminiAiWriterAdmin.unknownErrorText || 'خطای ناشناخته رخ داد.'));
