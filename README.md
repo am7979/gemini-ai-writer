@@ -36,6 +36,15 @@ Source code is located in this repository. Text prompts for each content type li
 
 Pull requests are welcome. Please open an issue first to discuss major changes.
 
+## Running tests
+
+This repository includes a small PHPUnit suite. To execute the tests run:
+
+```bash
+composer install
+vendor/bin/phpunit
+```
+
 ## Instruction Caching
 
 System instructions loaded from the `includes/system-instructions` folder are cached in WordPress transients for twelve hours. Each entry is stored under `gemini_instruction_<slug>`. Saving or resetting an instruction clears the related transient so your changes take effect immediately.
