@@ -58,7 +58,7 @@ One of the core functionalities is generating new content with AI. There are two
    * **Row Actions in Lists:** In the Posts list and Products list, each item has a **“تولید یا بازنویسی با AI”** (“Generate or Rewrite with AI”) quick action added. Clicking this also triggers the modal workflow described above, targeting that specific item. For products, if a product has an associated brand or SKU, those are preloaded for context.
    * **Elementor Integration:** If a page or post is being edited in Elementor, the plugin inserts an “AI Generate Content” button into Elementor’s panel footer. Clicking it opens the same modal (defaulting to blog-post type). This ensures users designing in Elementor can still leverage AI content generation easily.
 
-   **Docs to create:** A section on “**Inline AI Generation in Editors**” describing how to use the feature while editing content. This should explain the meta box/button in posts and products, the category editor integration, and how the modal works. Include steps for rewriting versus generating new content, with emphasis on how existing content can be replaced by AI suggestions. Mention the Elementor integration for completeness. This part of the documentation will help users understand they don’t always have to go to the main plugin page to use AI – they can do it contextually.
+  **See also:** The document [Inline AI Generation in Editors](inline-editor-buttons.md) provides step‑by‑step instructions for using these buttons and modals when editing posts, products and taxonomies in WordPress or Elementor.
 
 ## Viewing and Managing AI-Generated Content
 
