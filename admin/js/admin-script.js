@@ -1099,10 +1099,10 @@
             var modalHtml = '<div id="gemini-generic-overlay" class="gemini-product-modal-overlay gemini-modal-overlay">' +
                 '<div id="gemini-generic-modal" class="gemini-product-modal gemini-modal">' +
                 '<button class="gemini-generic-close" type="button">×</button>' +
-                '<p>' + (geminiAiWriterAdmin.chooseProductActionText || 'یک گزینه را انتخاب کنید:') + '</p>' +
+                '<p class="gemini-generic-title">' + (geminiAiWriterAdmin.chooseProductActionText || 'یک گزینه را انتخاب کنید:') + '</p>' +
                 '<div class="gemini-generic-actions">' +
-                    '<button class="gemini-generic-action" data-mode="new" data-type="' + type + '" data-rewrite-id="' + (rewriteId || '') + '" data-term-id="' + (termId || '') + '">' + (geminiAiWriterAdmin.newContentText || 'تولید محتوای جدید') + '</button>' +
-                    '<button class="gemini-generic-action" data-mode="rewrite" data-type="' + type + '" data-rewrite-id="' + (rewriteId || '') + '" data-term-id="' + (termId || '') + '">' + (geminiAiWriterAdmin.rewriteContentText || 'بازنویسی محتوای فعلی') + '</button>' +
+                    '<button class="gemini-generic-action gemini-action-new" data-mode="new" data-type="' + type + '" data-rewrite-id="' + (rewriteId || '') + '" data-term-id="' + (termId || '') + '">' + (geminiAiWriterAdmin.newContentText || 'تولید محتوای جدید') + '</button>' +
+                    '<button class="gemini-generic-action gemini-action-rewrite" data-mode="rewrite" data-type="' + type + '" data-rewrite-id="' + (rewriteId || '') + '" data-term-id="' + (termId || '') + '">' + (geminiAiWriterAdmin.rewriteContentText || 'بازنویسی محتوای فعلی') + '</button>' +
                 '</div></div></div>';
             $('body').append(modalHtml);
         });
