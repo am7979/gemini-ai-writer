@@ -3,6 +3,22 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
+/**
+ * Load a template from admin/templates directory and return its HTML.
+ *
+ * @param string $template Filename of the template.
+ * @return string Rendered HTML or empty string on failure.
+ */
+function gemini_ai_writer_get_template_html( $template ) {
+    $path = GEMINI_AI_WRITER_PATH . 'admin/templates/' . ltrim( $template, '/' );
+    if ( file_exists( $path ) ) {
+        ob_start();
+        include $path;
+        return ob_get_clean();
+    }
+    return '';
+}
+
 // includes/enqueue-scripts.php
 /**
  * بارگذاری اسکریپت‌ها و استایل‌های بخش مدیریت.
@@ -260,7 +276,11 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             'queuePausedText'          => __( 'صف شروع شد. به دلیل محدودیت نرخ، پردازش متوقف شد.', 'gemini-ai-writer' ),
             'getItemDetailsNonce'      => wp_create_nonce( 'gemini_ai_writer_get_item_details' ),
             'getItemResultNonce'       => wp_create_nonce( 'gemini_ai_writer_get_item_result' ),
-            'elementorButtonText'       => __( 'تولید محتوا با AI', 'gemini-ai-writer' ),
+        'elementorButtonText'       => __( 'تولید محتوا با AI', 'gemini-ai-writer' ),
+            'templates' => [
+                'action' => gemini_ai_writer_get_template_html( 'action-selection-modal.php' ),
+                'form'   => gemini_ai_writer_get_template_html( 'content-generation-modal.php' ),
+            ],
         ]
     );
 }

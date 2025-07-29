@@ -7,6 +7,7 @@
 
         var debug = geminiAiWriterAdmin && geminiAiWriterAdmin.debug;
         var loggingEnabled = geminiAiWriterAdmin && geminiAiWriterAdmin.loggingEnabled;
+        var templates = (geminiAiWriterAdmin && geminiAiWriterAdmin.templates) ? geminiAiWriterAdmin.templates : {};
         if (debug) {
             console.log('[MohtavaKav] admin script loaded');
         }
@@ -1038,20 +1039,16 @@
         window.geminiAiWriterOpenModal = function(type, rewriteId, termId) {
             type = type || 'blog-post';
 
-            var modalHtml = '<div id="gemini-ai-popup-overlay" class="gemini-product-modal-overlay gemini-modal-overlay">' +
-                '<div id="gemini-ai-popup-modal" class="gemini-product-modal gemini-modal">' +
-                '<button type="button" class="gemini-ai-popup-close">×</button>' +
-                '<form id="gemini-ai-generic-form">';
-
+            var fieldsHtml = '';
             if (type === 'blog-post') {
-                modalHtml +=
+                fieldsHtml +=
                     '<label class="gemini-field-blog-keywords">کلمه کلیدی<br><input type="text" id="blog_keyword_input_modal" class="regular-text gemini-tag-input" data-target="#blog_keywords_hidden_modal"></label>' +
                     '<div class="gemini-tags-display" id="blog_keywords_display_modal"></div>' +
                     '<input type="hidden" name="blog_keywords" id="blog_keywords_hidden_modal" value="">' +
-                    '<label class="gemini-field-suggested-title">عنوان پیشنهادی (اختیاری)<br><input type="text" name="blog_suggested_title" class="regular-text"></label>' +
+                    '<label class="gemini-field-suggested-title">عنوان پیشنهادی(اختیاری)<br><input type="text" name="blog_suggested_title" class="regular-text"></label>' +
                     '<label class="gemini-field-site-name">نام سایت شما(اختیاری)<br><input type="text" name="site_name" value="' + (geminiAiWriterAdmin.defaultSiteName || '') + '" class="regular-text"></label>';
             } else if (type === 'blog-category') {
-                modalHtml +=
+                fieldsHtml +=
                     '<label class="gemini-field-blog-keywords">کلمه کلیدی<br><input type="text" id="blog_keyword_input_modal" class="regular-text gemini-tag-input" data-target="#blog_keywords_hidden_modal"></label>' +
                     '<div class="gemini-tags-display" id="blog_keywords_display_modal"></div>' +
                     '<input type="hidden" name="blog_keywords" id="blog_keywords_hidden_modal" value="">' +
@@ -1059,7 +1056,7 @@
                     '<input type="hidden" name="blog_category_mode" value="' + (termId ? 'existing' : 'new') + '">' +
                     '<input type="hidden" name="existing_blog_category" value="' + (termId || '') + '">';
             } else if (type === 'product-category') {
-                modalHtml +=
+                fieldsHtml +=
                     '<label class="gemini-field-blog-keywords">کلمه کلیدی<br><input type="text" id="blog_keyword_input_modal" class="regular-text gemini-tag-input" data-target="#blog_keywords_hidden_modal"></label>' +
                     '<div class="gemini-tags-display" id="blog_keywords_display_modal"></div>' +
                     '<input type="hidden" name="blog_keywords" id="blog_keywords_hidden_modal" value="">' +
@@ -1067,7 +1064,7 @@
                     '<input type="hidden" name="product_category_mode" value="' + (termId ? 'existing' : 'new') + '">' +
                     '<input type="hidden" name="existing_product_category" value="' + (termId || '') + '">';
             } else if (type === 'brand-content') {
-                modalHtml +=
+                fieldsHtml +=
                     '<label class="gemini-field-brand-content-name">نام برند<br><input type="text" name="brand_content_name" class="regular-text"></label>' +
                     '<label class="gemini-field-brand-english-name">نام انگلیسی برند (اختیاری)<br><input type="text" name="brand_english_name" class="regular-text"></label>' +
                     '<label class="gemini-field-site-name">نام سایت شما(اختیاری)<br><input type="text" name="brand_site_name" value="' + (geminiAiWriterAdmin.defaultSiteName || '') + '" class="regular-text"></label>' +
@@ -1075,14 +1072,10 @@
                     '<input type="hidden" name="existing_brand" value="' + (termId || '') + '">';
             }
 
-            modalHtml +=
-                '<label class="gemini-field-extra-instructions">' + (geminiAiWriterAdmin.extraInstructionsLabel || 'دستورالعمل اضافی (اختیاری)') + '<br><textarea name="prompt_instructions" rows="3" class="large-text code"></textarea></label>' +
-                '<input type="hidden" name="gemini_content_type" value="' + type + '">' +
-                '<input type="hidden" name="gemini_generate_nonce" value="' + geminiAiWriterAdmin.generateContentNonce + '">' +
-                '<input type="hidden" name="process_immediately" id="generic_process_immediately" value="0">' +
-                '<button type="submit" class="button button-primary gemini-generic-submit">' + (geminiAiWriterAdmin.generateButtonDefaultText || 'افزودن به صف تولید') + '</button>' +
-                '<button type="button" class="button gemini-generic-draft-submit">' + (geminiAiWriterAdmin.generateAndDraftButtonText || 'تولید و پیش‌نویس') + '</button>' +
-                '</form></div></div>';
+            var modalTemplate = templates.form || '';
+            var modalHtml = modalTemplate.replace('__FIELDS__', fieldsHtml)
+                .replace(/__TYPE__/g, type)
+                .replace('__NONCE__', geminiAiWriterAdmin.generateContentNonce);
 
             $('body').append(modalHtml);
             if ($('#blog_keyword_input_modal').length) {
@@ -1096,14 +1089,10 @@
             var rewriteId = $(this).data('rewrite-id');
             var termId = $(this).data('term-id');
 
-            var modalHtml = '<div id="gemini-generic-overlay" class="gemini-product-modal-overlay gemini-modal-overlay">' +
-                '<div id="gemini-generic-modal" class="gemini-product-modal gemini-modal">' +
-                '<button class="gemini-generic-close" type="button">×</button>' +
-                '<p class="gemini-generic-title">' + (geminiAiWriterAdmin.chooseProductActionText || 'یک گزینه را انتخاب کنید:') + '</p>' +
-                '<div class="gemini-generic-actions">' +
-                    '<button class="gemini-generic-action gemini-action-new" data-mode="new" data-type="' + type + '" data-rewrite-id="' + (rewriteId || '') + '" data-term-id="' + (termId || '') + '">' + (geminiAiWriterAdmin.newContentText || 'تولید محتوای جدید') + '</button>' +
-                    '<button class="gemini-generic-action gemini-action-rewrite" data-mode="rewrite" data-type="' + type + '" data-rewrite-id="' + (rewriteId || '') + '" data-term-id="' + (termId || '') + '">' + (geminiAiWriterAdmin.rewriteContentText || 'بازنویسی محتوای فعلی') + '</button>' +
-                '</div></div></div>';
+            var modalHtml = (templates.action || '')
+                .replace(/__TYPE__/g, type)
+                .replace(/__REWRITE_ID__/g, rewriteId || '')
+                .replace(/__TERM_ID__/g, termId || '');
             $('body').append(modalHtml);
         });
 
