@@ -278,8 +278,11 @@ function gemini_ai_writer_admin_enqueue_scripts( $hook_suffix ) {
             'getItemResultNonce'       => wp_create_nonce( 'gemini_ai_writer_get_item_result' ),
         'elementorButtonText'       => __( 'تولید محتوا با AI', 'gemini-ai-writer' ),
             'templates' => [
-                'action' => gemini_ai_writer_get_template_html( 'action-selection-modal.php' ),
-                'form'   => gemini_ai_writer_get_template_html( 'content-generation-modal.php' ),
+                'action'         => gemini_ai_writer_get_template_html( 'action-selection-modal.php' ),
+                'form'           => gemini_ai_writer_get_template_html( 'content-generation-modal.php' ),
+                'product_action' => gemini_ai_writer_get_template_html( 'product-action-modal.php' ),
+                'product_detail' => gemini_ai_writer_get_template_html( 'product-detail-modal.php' ),
+                'queue'          => gemini_ai_writer_get_template_html( 'queue-modal.php' ),
             ],
         ]
     );
