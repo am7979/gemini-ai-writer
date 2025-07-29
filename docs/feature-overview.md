@@ -1,6 +1,7 @@
 # Gemini AI Writer – Feature Overview and Documentation
 
 Gemini AI Writer is a WordPress plugin (code name **MohtavaKav**) that generates content drafts using Google's Gemini AI API. This document provides a comprehensive overview of all plugin features and guidance on what documentation to include for each aspect of the project. It is intended for developers and maintainers, and it should reside in the project’s GitHub docs folder for easy reference.
+For installation and setup, see [Getting Started](getting-started.md).
 
 ## Overview of Plugin Capabilities
 
@@ -20,9 +21,9 @@ Gemini AI Writer is a WordPress plugin (code name **MohtavaKav**) that generates
 * **Compatibility:** Works with both Classic Editor and Gutenberg Block Editor, and even adds integration for Elementor to trigger AI generation. This ensures the content generation features are accessible in various editing environments without issues.
 * **Security & Cleanup:** Only authorized users (with specific roles/capabilities) can use the plugin features. API keys are stored encrypted. On uninstall, the plugin cleans up all its settings, queue items, and custom capabilities so no data is left behind.
 
-**Documentation to include:** Provide an introduction to Gemini AI Writer, covering the above capabilities. Emphasize how it generates content and mention secure API usage and multiple content types. Highlight integration points (WooCommerce, Elementor, SEO plugins, etc.) and the general architecture (admin UI, background queue, etc.). This section can serve as a high-level README.
 
 ## Generating New AI Content
+See [Content Generation](content-generation.md) and [Inline Editor Buttons](inline-editor-buttons.md) for usage details.
 
 One of the core functionalities is generating new content with AI. There are two primary ways a user can initiate content generation:
 
@@ -45,8 +46,6 @@ One of the core functionalities is generating new content with AI. There are two
    * **Status Feedback:** While processing, the user sees status messages (e.g., *"در حال پردازش..."* meaning “Processing...”) and the form is disabled to prevent duplicate submissions. If generation is successful and a draft is created, the user is redirected to the edit screen of the new draft. If the user chose to queue the content instead, a success message is shown indicating the request was queued.
    * **Error Handling:** Any validation errors (missing API key, no content type selected, etc.) or API errors are reported back to the user as admin notices or alert messages. For example, if the AI provider is not configured or the API key is missing, the user will be prompted to fix that before proceeding.
 
-   **Docs to create:** A guide for “**Using the Content Generator**” explaining how to access the generation page, select content types, fill in the form fields for each type, and choose between immediate generation vs. queuing. Include screenshots or code references for the form UI and field descriptions. Document the meaning of each field and option (especially for categories/products). Also describe what happens on success or error, so users know what to expect.
-
 2. **Via the Post/Product Editor (Meta Box and Modal):**
    Gemini AI Writer integrates directly into the editing screens for posts, products, and taxonomy terms, providing a convenient way to generate or update content without leaving the editor:
 
@@ -62,6 +61,7 @@ One of the core functionalities is generating new content with AI. There are two
 
 ## Viewing and Managing AI-Generated Content
 
+See [Tracking AI Content](tracking-ai-content.md) for more details.
 To help administrators manage AI-generated content, the plugin provides filtering and indicators in the post and product lists:
 
 * **“All AI Productions” Filter:** In the Posts admin menu, a submenu **“همه تولیدات AI”** (“All AI Productions”) is added. This is essentially a shortcut to the Posts list filtered to show only AI-generated posts. Clicking it opens the Posts list with a filter query (posts where a special meta key `_generated_by_gemini` exists).
@@ -74,10 +74,9 @@ To help administrators manage AI-generated content, the plugin provides filterin
 * **Quick Actions:** As mentioned, each row has a “Generate/Rewrite with AI” action for convenience. For WooCommerce products, the action is labelled similarly and will allow updating the product description or other fields via AI.
 * **Metadata Saved:** When AI generates a post or product, it saves a meta `_generated_by_gemini = true` on that post. It also records the content type (`_gemini_content_type`) and other details (like keywords used, brand name for products, etc.) as meta fields for reference. This metadata powers the filters and could be used in documentation to explain how the plugin distinguishes AI content.
 
-**Docs to create:** A section on “**Tracking AI Content**” or “Managing AI Outputs” that explains how AI-generated posts are labeled and can be viewed. Document the use of the *All AI Productions* menu and the filter dropdown (with translations of what each option means). Explain the AI indicator column icon. This documentation will guide users in finding content the AI created, which is especially useful if many drafts are generated. Also, mention that AI drafts are saved as normal WordPress drafts (or products, or terms) which can then be reviewed, edited, and published like any other content.
-
 ## Configuration and Settings
 
+See [Settings Reference](settings-reference.md) for all options.
 The plugin provides a comprehensive **Settings** section where administrators can configure API credentials and generation parameters. This is found under **محتواکاو → تنظیمات** (Content Explorer → Settings) – which is the main page of the plugin:
 
 * **AI Provider Selection:** A dropdown to choose the AI provider/backend. Currently, **Google** is the only option, and it is selected by default. (The UI hints that more models/providers may be added in the future, but other options are disabled for now.)
@@ -103,8 +102,6 @@ The plugin provides a comprehensive **Settings** section where administrators ca
 * **Save Settings:** A **“ذخیره تنظیمات”** (Save Settings) button to persist all the above configurations. The settings are saved via AJAX for a smooth experience (a “Saved” confirmation will appear next to the button on success).
 * **Settings Notices:** Any errors or important notices related to settings (for example, warnings if an unsupported model was selected or if certain libraries are missing) are shown as admin notices at the top of the page. For instance, if the Parsedown library were missing (for Markdown conversion), a notice would inform the admin, though the plugin includes this library by default.
 
-**Docs to create:** A detailed “**Configuration**” or “**Settings Reference**” document. List each setting field with its label (both Persian and English translation) and explain its purpose. For example:
-
 * *AI Provider:* (Currently only Google Gemini – explanation)
 * *API Key:* how to obtain from Google AI Studio and input, mention encryption.
 * *Model:* what each model means in terms of output or cost if known.
@@ -117,6 +114,7 @@ The plugin provides a comprehensive **Settings** section where administrators ca
 
 ## AI Production Queue
 
+See [Queue Management](queue-management.md) for full queue features.
 Gemini AI Writer features a background **Production Queue** system that can batch or delay content generation requests. This is useful for generating multiple pieces of content asynchronously or managing rate limits for the API. The **صف تولید** (Production Queue) page under the plugin menu provides a full interface for this queue.
 
 **How the Queue Works:** Whenever a user submits a generation request via the form or modal, if they choose *“Add to Queue”* (and in some automated cases), the job is saved as a **Queue Item** instead of being processed immediately. The plugin registers a custom post type `gemini_queue_item` to represent each job in the queue. These queue items are not visible on the front-end or in normal post lists (they're marked `public => false` and used internally).
@@ -170,8 +168,6 @@ Gemini AI Writer features a background **Production Queue** system that can batc
 
 * **Usage Counters & Rate Limit:** The **مصرف API امروز (Today's API usage)** progress bar fills as requests are processed. When it hits 100% of the daily limit (default 500), new requests will not be processed until the next day unless manually overridden. Similarly, a transient tracks per-minute usage (10 per minute). If the limit is hit, the queue will pause (the status column might show items stuck as pending and the stats would indicate daily usage is maxed). In the log or debug, a message would note the rate limit exceeded. Admin documentation should mention these limits so the user isn’t surprised by the queue “stalling” after heavy use. (Advanced users can adjust `GEMINI_AI_WRITER_DAILY_LIMIT` and `MINUTE_LIMIT` via constants if needed.)
 
-**Docs to create:** A section “**Using the Production Queue**” describing:
-
 * What the queue is and when items go there (explain choosing “Add to Queue” vs immediate generation).
 * The interface of the queue page: interpreting the stats, filtering items by type, understanding statuses.
 * How to manually run a pending item or retry a failed item (single and bulk).
@@ -182,6 +178,7 @@ Gemini AI Writer features a background **Production Queue** system that can batc
 
 ## Customizing AI Instructions (Prompt Templates)
 
+See [Custom Instructions](instructions.md) for editing prompt templates.
 Gemini AI Writer allows developers or power users to fine-tune the **system instructions (prompt templates)** that are sent to the AI for each content type. These instructions are the initial context given to the AI (in addition to the user inputs) and define how the content should be structured or written.
 
 On the **دستورالعمل‌ها** (Instructions) page in the plugin menu, you can manage these prompt templates:
@@ -194,16 +191,9 @@ On the **دستورالعمل‌ها** (Instructions) page in the plugin menu, y
 * **Effect on Generation:** These system instructions are prepended to every AI request. They define the style/structure. For example, the default instructions might include placeholders like “{{TITLE}}” or guidelines such as “Write an engaging introduction” depending on content type. The plugin caches these instructions for efficiency – each edited instruction is cached for 12 hours (and the cache is cleared when you save or reset). Document that if a user changes instructions, the new instructions apply to subsequent generations (and cached older ones are invalidated).
 * **Extensibility:** If developers add a new content type, they should also add a default instruction text file for it. This page automatically includes any new slug added via code (the tabs are generated from a function listing supported slugs). In the developer docs (AGENTS.md), steps are given on how to extend with new content types including adding instructions files. For now, the provided ones are those six types.
 
-**Docs to create:** “**Custom Instructions**” documentation:
-
-* Explain what system instructions are and how they influence AI output.
-* Walk through the Instructions page UI: selecting a type tab, editing the text, saving, resetting.
-* Possibly encourage the user (developer or advanced user) to only modify if they know what they are doing, since default prompts were tuned for good results.
-* Mention caching: changes take effect immediately (the plugin clears the cached version on save/reset).
-* If relevant, include an example snippet of an instruction prompt template so users recognize what they’re editing (if the files are not sensitive, maybe include a short example like how a blog post template might look).
-* For developers: mention that new content types can be added by adding a new `.txt` in system-instructions and updating code, as per developer guide. But this might be beyond scope for user docs and more for internal dev docs.
 
 ## Debugging and Logs
+See [Debugging Guide](debugging.md) for troubleshooting tips.
 
 For development and troubleshooting, Gemini AI Writer includes a **Debug mode** that logs detailed information about API calls and plugin operations. This is especially useful during development or if something isn’t working as expected.
 
@@ -232,15 +222,6 @@ For development and troubleshooting, Gemini AI Writer includes a **Debug mode** 
 * **Usage:** For developers working on the plugin or trying to diagnose issues (like the AI not producing output, or queue items failing), enabling debug mode and checking this log is extremely helpful. It’s recommended to only enable it in a development environment or temporarily, as the log can contain sensitive info (like portions of content or API keys if errors print them, although the plugin tries not to log the raw API key).
 * **Disabling Debug:** Simply set the constant back to false or remove it, and the log page will hide and logging will cease. (The log file will remain on disk until deleted; on uninstall the log file is not explicitly deleted, but since it’s in wp-content, it remains unless manually removed.)
 
-**Docs to create:** A “**Debugging & Logs**” section:
-
-* Explain how to enable debug mode (with code snippet).
-* Describe what the Logs page shows and how to use Copy/Download/Clear.
-* Emphasize this is for developers; regular users might not need it.
-* Possibly reassure that if debug is off, the plugin runs quietly (so performance isn’t impacted).
-* If needed, instruct to check browser console for `[MohtavaKav]` messages as well when debug is on.
-* Mention the log file location (in case they want to view it via FTP or terminal).
-* Encourage cleaning the log periodically (since it accumulates indefinitely until cleared or plugin removal triggers deletion of settings but not log file).
 
 ## Additional Features and Notes
 
